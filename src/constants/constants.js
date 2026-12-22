@@ -48,6 +48,46 @@ export const cta = {
 
 export const projects = [
   {
+    title: 'Moumentela',
+    tagline: 'An AI app that keeps goals alive between work sessions · In development',
+    description:
+      'People rarely drop a goal because they lack a plan. They lose the thread between one session and the next. You name a goal, answer a few one-tap questions and choose how often you want to hear about it. The app then sends small, specific nudges: a useful fact, a quick check or one tiny step. AI stays off until you turn it on.',
+    // A project with steps gets a full-width card. Six steps fill the grid at every width.
+    steps: [
+      {
+        name: 'Queue',
+        text: 'The free host sleeps when idle, so there is no background worker. Each piece of AI work waits as a row in a PostgreSQL queue.',
+      },
+      {
+        name: 'Lease',
+        text: 'When you open the app, your request claims one piece of work under a 120-second lease. No two requests run the same piece, and work that a crash cut off runs again when the lease ends.',
+      },
+      {
+        name: 'Workflow',
+        text: 'LangGraph runs a short, bounded workflow that asks a question, writes a nudge or scores an answer. Code picks the route and the purpose of each nudge. The model does not.',
+      },
+      {
+        name: 'Model call',
+        text: 'Gemini drafts the text from the facts you confirmed. Before each call, the server checks your AI consent, your daily limit and the limit for the whole app. It refuses to start if paid AI usage is enabled.',
+      },
+      {
+        name: 'Quality gate',
+        text: 'Fixed rules, not a second model, check every AI-written nudge. They block pressure, generic encouragement, repeats, unverified claims and anything not grounded in your facts. A draft that fails is stored with its reasons and never shown.',
+      },
+      {
+        name: 'Approval',
+        text: 'Your tap on an answer is the approval. The server checks a digest of the exact value you saw, and a database constraint rejects a confirmed fact without one. Row-level security covers all 29 tables of user data.',
+      },
+    ],
+    // Measured on 2026-12-22 on a local copy with the limits of the free plan; see docs/evidence/ig-31-2026-12-22.md in the repo.
+    metric:
+      'Load test: 20 new users in the same second with no errors, and 39 seconds for the slowest first question (simulated free hosting plan, stand-in model). About 600 automated tests, and CI blocks a change if any of 30 scripted AI scenarios fails.',
+    tags: ['Python', 'FastAPI', 'LangGraph', 'PostgreSQL', 'Supabase', 'Gemini', 'MCP', 'React', 'TypeScript', 'Tailwind CSS', 'PWA'],
+    // The repo is private.
+    code: '',
+    demo: 'https://moumentela.contexttrace.workers.dev/',
+  },
+  {
     title: 'ContextTrace',
     tagline: 'Semantic search over GitHub discussions',
     description:
