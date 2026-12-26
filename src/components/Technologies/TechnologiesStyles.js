@@ -12,6 +12,40 @@ export const Grid = styled.div`
   }
 `;
 
+export const Views = styled.div`
+  display: inline-flex;
+  margin-bottom: 32px;
+  border-radius: 999px;
+  background: ${(props) => props.theme.colors.surface};
+
+  label {
+    cursor: pointer;
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  span {
+    display: block;
+    padding: 0 20px;
+    border-radius: 999px;
+    line-height: 44px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  input:checked + span {
+    background: ${(props) => props.theme.colors.fillHover};
+    color: ${(props) => props.theme.colors.textStrong};
+  }
+
+  input:focus-visible + span {
+    outline: 2px solid ${(props) => props.theme.colors.accent1};
+    outline-offset: 2px;
+  }
+`;
+
 export const Groups = styled.div`
   display: flex;
   flex-direction: column;

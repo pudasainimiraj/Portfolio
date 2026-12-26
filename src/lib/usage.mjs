@@ -7,6 +7,22 @@ export const placesOf = (projects, experience) => [
   ...experience.map((r) => ({ id: slug(r.company), name: r.company, about: `${r.title}, ${r.period}`, skills: r.stack })),
 ];
 
+// The boxes of the map in pixels: a name for each place and for each skill, or only a point for
+// each skill on a small screen. The width follows the number of letters.
+export const mapBoxes = (skills, places, evidence, small) => {
+  const letter = small ? 6.6 : 7.9;
+  return {
+    hubs: places.map(({ id, name }) => ({ id, name, width: Math.ceil(name.length * letter * 1.1) + (small ? 16 : 28), height: small ? 32 : 40 })),
+    items: skills.map((name) => ({
+      id: `skill-${name}`,
+      name,
+      hubs: usedIn(name, places, evidence).map((place) => place.id),
+      width: small ? 24 : Math.ceil(name.length * letter) + 24,
+      height: small ? 24 : 32,
+    })),
+  };
+};
+
 // The other skills that were used in the same places as `skill`.
 export const neighbours = (skill, skills, places, evidence) => {
   if (!skill) return new Set();
