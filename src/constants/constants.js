@@ -269,6 +269,12 @@ export const education = [
   },
 ];
 
+// The months of the two degrees, for the bars of the timeline only. Source: docs/cv/cv.html.
+export const studyMonths = {
+  'MSc Computer Science': 'Feb 2021 – Feb 2023',
+  'BSc (Hons) Computer Science': 'Sept 2017 – July 2020',
+};
+
 export const skills = [
   {
     group: 'AI and ML',

@@ -14,6 +14,14 @@ export const RoleList = styled.ol`
 
 export const Role = styled.li`
   ${arrived}
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+
+  &[data-pointed] {
+    border-radius: 2px;
+    background: ${(props) => props.theme.colors.surface};
+    box-shadow: 0 0 0 16px ${(props) => props.theme.colors.surface};
+  }
+
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
   gap: 24px 48px;
