@@ -15,15 +15,21 @@ const GlobalStyles = createGlobalStyle`
 
     @media ${(props) => props.theme.breakpoints.md} {
       scroll-padding-top: ${(props) => props.theme.header.mobile};
+      scroll-padding-bottom: calc(${(props) => props.theme.dock} + env(safe-area-inset-bottom));
     }
   }
   body {
+    padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
     font-family: ${(props) => props.theme.fonts.main};
     font-size: 1rem;
     line-height: 1.65;
     background: ${(props) => props.theme.colors.background1};
     color: ${(props) => props.theme.colors.text};
     -webkit-font-smoothing: antialiased;
+
+    @media ${(props) => props.theme.breakpoints.md} {
+      padding-bottom: calc(${(props) => props.theme.dock} + env(safe-area-inset-bottom));
+    }
 
     @media ${(props) => props.theme.breakpoints.sm} {
       font-size: 1.0625rem;

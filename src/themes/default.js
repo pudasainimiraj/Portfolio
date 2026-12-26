@@ -30,4 +30,6 @@ export default {
     desktop: '85px',
     mobile: '70px',
   },
+  // Height of the section bar on phones.
+  dock: '60px',
 }

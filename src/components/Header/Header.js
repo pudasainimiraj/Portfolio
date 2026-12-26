@@ -2,10 +2,10 @@ import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
 import { FiGithub, FiLinkedin } from 'react-icons/fi';
 
-import { asset, site } from '../../constants/constants';
+import { asset, sections, site } from '../../constants/constants';
 import { Actions, Bar, Brand, CvLink, IconLink, Inner, Nav, NavLink } from './HeaderStyles';
 
-const Header = () => {
+const Header = ({ active }) => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -22,10 +22,11 @@ const Header = () => {
           <Brand>{site.name}</Brand>
         </Link>
         <Nav aria-label="Sections">
-          <NavLink href="#projects">Projects</NavLink>
-          <NavLink href="#skills">Skills</NavLink>
-          <NavLink href="#experience">Experience</NavLink>
-          <NavLink href="#contact">Contact</NavLink>
+          {sections.map(({ id, name }) => (
+            <NavLink key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>
+              {name}
+            </NavLink>
+          ))}
         </Nav>
         <Actions>
           <IconLink href={site.github} aria-label="GitHub" target="_blank" rel="noopener noreferrer">

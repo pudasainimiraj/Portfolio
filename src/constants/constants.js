@@ -21,6 +21,14 @@ export const site = {
   availability: 'Open to AI engineer roles',
 };
 
+// The sections of the page, in order, for the header, the footer and the bar on phones.
+export const sections = [
+  { id: 'projects', name: 'Projects' },
+  { id: 'skills', name: 'Skills' },
+  { id: 'experience', name: 'Experience' },
+  { id: 'contact', name: 'Contact' },
+];
+
 export const hero = {
   // Confirm this wording. Pattern: "AI engineer in London. I build [what] for [whom]."
   headline:

@@ -6,6 +6,7 @@ export const Bar = styled.header`
   left: 0;
   right: 0;
   z-index: 10;
+  padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
   height: ${(props) => props.theme.header.desktop};
   background: ${({ $scrolled }) => ($scrolled ? 'rgba(15, 22, 36, 0.92)' : 'rgba(15, 22, 36, 0.6)')};
   backdrop-filter: blur(10px);
@@ -65,6 +66,10 @@ export const NavLink = styled.a`
   font-weight: 500;
   color: ${(props) => props.theme.colors.textMuted};
   transition: color 0.2s ease, background 0.2s ease;
+
+  &[aria-current] {
+    color: ${(props) => props.theme.colors.accent1};
+  }
 
   @media (hover: hover) {
     &:hover {
