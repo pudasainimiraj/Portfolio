@@ -37,7 +37,7 @@ const Hero = () => {
             </Tertiary>
             <Note>
               {group
-                ? `Lit: the ${count(group.passages)} passages of ${group.repo}, the repository of this question. `
+                ? `Lit: passages of ${group.repo}, the repository of this question. The index has ${count(group.passages)} of them. `
                 : `Each point is one of the ${count(TOTAL)} passages in the evaluation index of 15 October 2026. `}
               <MotionSwitch />
             </Note>

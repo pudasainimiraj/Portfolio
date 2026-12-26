@@ -16,13 +16,18 @@ export const TOTAL = GROUPS.reduce((sum, group) => sum + group.passages, 0);
 export const makePoints = (every = 1) => {
   const random = seeded(1978);
   const normal = () => Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random());
+  // A place outside of the canvas is drawn again, so that every passage is in the picture.
+  const inside = (centre, spread) => {
+    const place = centre + normal() * spread;
+    return place > 0 && place < 1 ? place : inside(centre, spread);
+  };
   const points = [];
   GROUPS.forEach((group, index) => {
     for (let i = 0; i < group.passages; i++) {
       const point = {
         group: index,
-        x: group.x + normal() * group.spreadX,
-        y: group.y + normal() * group.spreadY,
+        x: inside(group.x, group.spreadX),
+        y: inside(group.y, group.spreadY),
         phase: random() * Math.PI * 2,
         pace: 0.25 + random() * 0.5,
       };

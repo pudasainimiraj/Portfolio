@@ -3,8 +3,11 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { asset, experience, projects, sections, site, skills } from '../../constants/constants';
 import evaluation from '../../data/evaluation.json';
 import { buildCommands, filterCommands } from '../../lib/commands.mjs';
+import { Hidden } from '../../styles/GlobalComponents';
 import { useSkill } from '../Skill/SkillContext';
 import { Box, Dialog, Empty, Field, List, Option } from './PaletteStyles';
+
+const NOTHING = 'Nothing on this page matches.';
 
 const commands = buildCommands({
   site,
@@ -68,7 +71,7 @@ const Palette = ({ onClose }) => {
           type="text"
           role="combobox"
           aria-label="Search this page"
-          aria-expanded="true"
+          aria-expanded={found.length > 0}
           aria-controls="palette-list"
           aria-activedescendant={found.length > 0 ? `palette-${selected}` : undefined}
           aria-autocomplete="list"
@@ -102,7 +105,8 @@ const Palette = ({ onClose }) => {
             </Option>
           ))}
         </List>
-        {found.length === 0 && <Empty role="status">Nothing on this page matches.</Empty>}
+        {found.length === 0 && <Empty aria-hidden="true">{NOTHING}</Empty>}
+        <Hidden role="status">{text && (found.length > 0 ? `Results: ${found.length}` : NOTHING)}</Hidden>
       </Box>
     </Dialog>
   );

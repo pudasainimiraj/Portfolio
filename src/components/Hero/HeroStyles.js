@@ -15,23 +15,27 @@ export const HeroSection = styled.section`
 // The content stands in front of the passage field.
 export const Front = styled(Container)`
   position: relative;
+  container-type: inline-size;
 `;
 
 // "Miraj Pudasaini" is 6.76em wide at this spacing, and "Pudasaini" is 4.33em. The name fills the
-// page column on one line, and on a phone on two lines.
+// page column on one line, and on a phone on two lines. "cqw" is the width of the column without
+// a scrollbar; the "vw" line is for a browser that does not know it.
 export const Title = styled.h1`
   width: max-content;
   max-width: 100%;
   /* The stem of the "M" stands on the left edge of the text below it. */
   margin: 0 0 0 -0.05em;
-  font-size: min(160px, calc((100vw - 64px) / 6.8));
+  font-size: min(160px, calc((100vw - 81px) / 6.8));
+  font-size: min(160px, calc(100cqw / 6.8));
   line-height: 0.95;
   font-weight: 700;
   color: ${(props) => props.theme.colors.textStrong};
   cursor: default;
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    font-size: calc((100vw - 32px) / 4.36);
+    font-size: calc((100vw - 49px) / 4.36);
+    font-size: calc(100cqw / 4.36);
   }
 `;
 

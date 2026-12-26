@@ -25,7 +25,8 @@ const Switch = styled.button`
   }
 `;
 
-// Stops everything on the page that moves by itself (WCAG 2.2.2).
+// Stops everything on the page that goes on moving by itself (WCAG 2.2.2). Only the entrance of
+// the name, shorter than 2 seconds, runs before the script knows the choice.
 const MotionSwitch = () => {
   const { paused, toggle } = useMotion();
 

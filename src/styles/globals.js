@@ -38,6 +38,11 @@ const GlobalStyles = createGlobalStyle`
       scroll-padding-bottom: calc(${(props) => props.theme.dock} + env(safe-area-inset-bottom));
     }
   }
+  /* The page stays in place behind an open dialog. The free space of the scrollbar stays too. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
   body {
     padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
     font-family: ${(props) => props.theme.fonts.main};

@@ -117,7 +117,7 @@ const createField = () => {
 // question that the visitor picked. `area` is the hero, for the pointer and for the places of
 // the text and of the results.
 const PassageField = ({ asked, area }) => {
-  const { canvas, scene, still } = useCanvas(createField);
+  const { canvas, scene, redraw } = useCanvas(createField);
   const { colors } = useTheme();
 
   useEffect(() => {
@@ -139,7 +139,7 @@ const PassageField = ({ asked, area }) => {
         y: passage.getBoundingClientRect().top - origin.top + 28,
       }));
       input.lit = asked ? GROUPS.findIndex((group) => group.repo === asked.repo) : -1;
-      still.current();
+      redraw.current();
     };
     // The results change the height of the hero, so their places are known after the resize.
     const observer = new ResizeObserver(measure);
@@ -161,7 +161,7 @@ const PassageField = ({ asked, area }) => {
       element.removeEventListener('pointermove', onMove);
       element.removeEventListener('pointerleave', onLeave);
     };
-  }, [area, asked, canvas, colors.accent1, scene, still]);
+  }, [area, asked, canvas, colors.accent1, redraw, scene]);
 
   return <Canvas ref={canvas} aria-hidden="true" />;
 };

@@ -70,6 +70,8 @@ const Threshold = () => {
 
   const drag = (event) => {
     cancelAnimationFrame(frame.current);
+    // The slider says its own value. An empty text lets the same preset speak again.
+    setSaid('');
     setLine(Number(event.target.value));
   };
 

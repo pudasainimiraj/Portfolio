@@ -4,19 +4,24 @@ import { useMotion } from '../components/Motion/MotionContext';
 
 // Runs a scene on a canvas. `create` gives { resize(width, height), draw(context, ms, now) }.
 // The scene moves only when the canvas is on the screen and motion is allowed; a browser also
-// stops it in a hidden tab. Without motion it draws one still frame, with `ms` 0.
+// stops it in a hidden tab. Without motion it draws one still frame: `ms` is 0, and the scene
+// shows the end of each movement.
 export const useCanvas = (create) => {
   const canvas = useRef(null);
   const scene = useRef(null);
-  const still = useRef(() => {});
+  // Draws the scene again after a change of its size or of its input.
+  const redraw = useRef(() => {});
   const { moves } = useMotion();
+  const moving = useRef(moves);
+  moving.current = moves;
 
   useEffect(() => {
     const element = canvas.current;
     const context = element.getContext('2d');
     scene.current = create();
-    still.current = () => {
-      if (element.width > 0) scene.current.draw(context, 0, performance.now());
+    redraw.current = () => {
+      // A moving scene keeps its place. The next frames show the movement.
+      scene.current.draw(context, moving.current ? 0.001 : 0, performance.now());
     };
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
@@ -25,7 +30,7 @@ export const useCanvas = (create) => {
       element.height = Math.round(height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
       scene.current.resize(width, height);
-      still.current();
+      redraw.current();
     });
     observer.observe(element);
     return () => observer.disconnect();
@@ -33,7 +38,7 @@ export const useCanvas = (create) => {
 
   useEffect(() => {
     if (!moves) {
-      still.current();
+      redraw.current();
       return undefined;
     }
     const context = canvas.current.getContext('2d');
@@ -57,5 +62,5 @@ export const useCanvas = (create) => {
     };
   }, [create, moves]);
 
-  return { canvas, scene, still };
+  return { canvas, scene, redraw };
 };
