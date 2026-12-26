@@ -18,6 +18,8 @@ export default {
     border: "rgba(255, 255, 255, 0.4)",
     // Lines and markers in the figures: opaque, so that a line ends at the edge of its marker.
     line: "#2A3347",
+    // The quiet cubes of the role figure.
+    cube: "#8C96AE",
     // Marks in the figures. The pair is safe for colour-blind readers (OKLab distance 27).
     right: "#D58A1B",
     miss: "#4B8FE8",

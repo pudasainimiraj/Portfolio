@@ -2,6 +2,28 @@ import styled from 'styled-components';
 
 import { arrived } from '../../styles/GlobalComponents';
 
+// Below this width the text needs the full column.
+const WIDE = 'screen and (min-width: 1140px)';
+
+export const Roles = styled.div`
+  @media ${WIDE} {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 48px;
+  }
+`;
+
+export const Figure = styled.div`
+  display: none;
+
+  @media ${WIDE} {
+    position: sticky;
+    top: calc(50vh - 170px);
+    display: block;
+    height: 340px;
+  }
+`;
+
 export const RoleList = styled.ol`
   display: flex;
   flex-direction: column;
@@ -23,7 +45,7 @@ export const Role = styled.li`
   }
 
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-columns: 230px minmax(0, 1fr);
   gap: 24px 48px;
 
   @media ${(props) => props.theme.breakpoints.md} {

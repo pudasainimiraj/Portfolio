@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react'
 import Dock from '../components/Dock/Dock'
 import Footer from '../components/Footer/Footer'
 import Header from '../components/Header/Header'
+import { sections } from '../constants/constants'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { Main, Page } from './LayoutStyles'
 
@@ -11,7 +12,7 @@ import { Main, Page } from './LayoutStyles'
 const Palette = dynamic(() => import('../components/Palette/Palette'), { ssr: false })
 
 export const Layout = ({children}) => {
-  const active = useActiveSection()
+  const active = useActiveSection(sections)
   const [searching, setSearching] = useState(false)
   const search = () => setSearching(true)
 
