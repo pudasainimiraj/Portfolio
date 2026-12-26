@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react'
 import Dock from '../components/Dock/Dock'
 import Footer from '../components/Footer/Footer'
 import Header from '../components/Header/Header'
+import Thread from '../components/Thread/Thread'
 import { sections } from '../constants/constants'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { Main, Page } from './LayoutStyles'
@@ -30,7 +31,10 @@ export const Layout = ({children}) => {
   return (
     <Page>
      <Header active={active} onSearch={search}/>
-     <Main>{children}</Main>
+     <Main>
+       {children}
+       <Thread/>
+     </Main>
      <Footer/>
      <Dock active={active} onSearch={search}/>
      {searching && <Palette onClose={() => setSearching(false)}/>}
