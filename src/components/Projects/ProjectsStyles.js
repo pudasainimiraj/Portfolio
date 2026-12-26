@@ -23,15 +23,24 @@ export const Stack = styled.div`
   gap: 16px;
 `;
 
-// The project text with its picture at the right, or below the text on a phone.
+// The project text with its picture at the right. The picture goes below the text on a phone, and
+// where the text has less than 320 px beside it.
 export const Beside = styled.div`
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
   gap: 32px 56px;
-  align-items: start;
+
+  > :first-child {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
 
   @media ${(props) => props.theme.breakpoints.md} {
-    grid-template-columns: minmax(0, 1fr);
+    > :first-child {
+      flex-basis: 100%;
+    }
   }
 `;
 

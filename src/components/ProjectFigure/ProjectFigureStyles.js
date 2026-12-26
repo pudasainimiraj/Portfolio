@@ -34,9 +34,19 @@ export const Phone = styled.a`
       animation: none;
     }
   }
+`;
 
-  @media ${(props) => props.theme.breakpoints.md} {
-    justify-self: center;
+// A page of an app on a computer, in the frame of the phone.
+export const Page = styled.figure`
+  width: 436px;
+  max-width: 100%;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 8px solid ${(props) => props.theme.colors.line};
+    border-radius: 16px;
   }
 `;
 

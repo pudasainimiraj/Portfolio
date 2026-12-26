@@ -22,7 +22,7 @@ test('every mark is in its sentence, in order, and the sentence stays equal', ()
 
 test('every citation opens a file at a fixed commit, and the page has the link', () => {
   const links = texts.flatMap(({ list }) => list).filter((m) => m.href).map((m) => m.href);
-  assert.equal(links.length, 9);
+  assert.equal(links.length, 16);
   for (const href of links) {
     assert.match(href, /\/(blob|tree)\/[0-9a-f]{40}\//);
     assert.equal(hrefs.filter((h) => h === href).length, 2, `${href}: in the text and in the list`);

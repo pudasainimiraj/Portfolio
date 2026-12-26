@@ -55,6 +55,11 @@ export const live = {
 export const projectFigures = {
   // public/images/moumentela-phone.webp, captured from the live app on 26 December 2026.
   moumentela: 'The start page of the Moumentela app on a phone. Opens the live demo.',
+  // public/images/lob-m-e-book.webp, captured on 26 December 2026 from a local run of commit 618b71b.
+  lobBook: {
+    description: 'The order book page of lob-m-e. It lists the best prices to buy and to sell, each with its quantity.',
+    caption: 'The order book page of the app, with demo orders',
+  },
   openAq: {
     // The soft hyphen lets the last name break where its column is too narrow.
     labels: ['OpenAQ API', 'Airflow DAGs', 'Repository and unit of work', 'Postgre\u00adSQL'],
@@ -194,6 +199,18 @@ export const projects = [
     tags: ['TypeScript', 'React', 'Cloudflare Workers', 'Workers AI', 'Supabase', 'pgvector'],
     code: 'https://github.com/pudasainimiraj/ContextTrace',
     demo: 'https://pudasainimiraj.github.io/ContextTrace/',
+  },
+  {
+    title: 'lob-m-e',
+    tagline: 'A limit order book and matching engine in C++20 · Showcase, not a live venue',
+    description:
+      'Matches buy and sell orders by best price, then by arrival time. A bounded queue feeds a single-threaded core that keeps every price as an integer. No report leaves before its order is in the event log. When the process is killed under load, no acknowledged order is lost. The operations layer stays at the edges, away from the matching: read-only MCP tools for AI agents, BM25 document search with a quality gate in CI, and an approval queue where a second person must approve an action before it runs.',
+    // Measured on 2026-12-24; see the two reports in docs/benchmarks/ in the repo.
+    metric:
+      'Core only: p50 125 ns and p99 542 ns per command. End to end: p50 38.9 µs at 100,000 commands a second. Balanced mix on an Apple M2 in normal use, build of 24 December 2026. A second book, built on an array, cut the core time per command by 11 to 20% in three order mixes but showed no gain end to end, so the engine runs the sorted map.',
+    tags: ['C++20', 'CMake', 'Python', 'MCP', 'React', 'TypeScript', 'WebSocket', 'Docker', 'Kafka'],
+    code: 'https://github.com/ProfMiraj/lob-m-e',
+    demo: '',
   },
   {
     title: 'OpenAQ Data Platform',

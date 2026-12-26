@@ -3,9 +3,9 @@ import React, { useRef } from 'react';
 import { asset, projectFigures } from '../../constants/constants';
 import { useEntrance } from '../../hooks/useEntrance';
 import { seeded } from '../../lib/random.mjs';
-import { Caption, Phone, Scene, Stations } from './ProjectFigureStyles';
+import { Caption, Page, Phone, Scene, Stations } from './ProjectFigureStyles';
 
-const { moumentela, openAq, tweets } = projectFigures;
+const { lobBook, moumentela, openAq, tweets } = projectFigures;
 
 // The real start page of the app. It scrolls in its frame on hover and on focus, and shows a
 // part of it one time when it comes on the screen.
@@ -19,6 +19,14 @@ export const MoumentelaScreen = ({ href }) => {
     </Phone>
   );
 };
+
+// The real order book page of the app. A script sent the orders.
+export const LobBook = () => (
+  <Page>
+    <img src={asset('/images/lob-m-e-book.webp')} width="960" height="1022" alt={lobBook.description} loading="lazy" decoding="async" />
+    <Caption as="figcaption">{lobBook.caption}</Caption>
+  </Page>
+);
 
 const random = seeded(11);
 const STATIONS = Array.from({ length: 12 }, (_, i) => ({

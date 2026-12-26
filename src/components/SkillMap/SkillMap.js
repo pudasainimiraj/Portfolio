@@ -7,7 +7,7 @@ import { mapBoxes } from '../../lib/usage.mjs';
 import { useSkill } from '../Skill/SkillContext';
 
 // Below this width a skill is a point, because the names have no room.
-const SMALL = 900;
+const SMALL = 940;
 
 const Frame = styled.div`
   position: relative;

@@ -12,15 +12,15 @@ const places = placesOf(constants.projects, constants.experience);
 const skills = constants.skills.flatMap((group) => group.items);
 
 const draw = (width) => {
-  const { hubs, items } = mapBoxes(skills, places, evidence, width < 900);
+  const { hubs, items } = mapBoxes(skills, places, evidence, width < 940);
   const map = layoutMap(hubs, items, width, 620);
   return [...hubs, ...items].map((box) => ({ ...box, ...map.get(box.id) }));
 };
 
-test('the map has 41 boxes, and at no width from 288 to 1088 px do two of them overlap', () => {
+test('the map has 42 boxes, and at no width from 288 to 1088 px do two of them overlap', () => {
   for (let width = 288; width <= 1088; width += 8) {
     const boxes = draw(width);
-    assert.equal(boxes.length, 41);
+    assert.equal(boxes.length, 42);
     const overlaps = boxes.flatMap((a, i) =>
       boxes
         .slice(i + 1)

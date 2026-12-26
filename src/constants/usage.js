@@ -6,7 +6,10 @@ export const evidence = {
     'Zola Analytics': 'an agentic LLM that runs RAG over macro time series',
   },
   'Hybrid search': { 'I Tech Care': 'a hybrid BM25 and Titan-embedding search' },
-  BM25: { 'I Tech Care': 'a hybrid BM25 and Titan-embedding search' },
+  BM25: {
+    'lob-m-e': 'BM25 document search',
+    'I Tech Care': 'a hybrid BM25 and Titan-embedding search',
+  },
   Embeddings: {
     ContextTrace: 'feeds Workers AI embeddings into Supabase pgvector',
     'I Tech Care': 'a hybrid BM25 and Titan-embedding search',
@@ -14,6 +17,7 @@ export const evidence = {
   Titan: { 'I Tech Care': 'a hybrid BM25 and Titan-embedding search' },
   'Retrieval evals': {
     ContextTrace: 'on a frozen 25-question set',
+    'lob-m-e': 'document search with a quality gate in CI',
     'I Tech Care': 'gated on nDCG@10 and P@12',
   },
   'nDCG@10': { 'I Tech Care': 'gated on nDCG@10 and P@12' },

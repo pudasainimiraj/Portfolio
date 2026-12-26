@@ -6,7 +6,7 @@ import { marks } from '../../constants/marks';
 import { slug } from '../../lib/usage.mjs';
 import Blueprint from '../Blueprint/Blueprint';
 import MarkedText from '../MarkedText/MarkedText';
-import { MoumentelaScreen, OpenAqRoute, TweetSample } from '../ProjectFigure/ProjectFigure';
+import { LobBook, MoumentelaScreen, OpenAqRoute, TweetSample } from '../ProjectFigure/ProjectFigure';
 import RetrievalPath from '../RetrievalPath/RetrievalPath';
 import SkillChips from '../Skill/SkillChips';
 import Threshold from '../Threshold/Threshold';
@@ -16,6 +16,7 @@ import { Beside, Description, Grid, Links, Metric, Sources, Stack, WideCard } fr
 const FIGURES = {
   Moumentela: { wide: true, Screen: MoumentelaScreen },
   ContextTrace: { wide: true, Below: [RetrievalPath, Threshold] },
+  'lob-m-e': { wide: true, Screen: LobBook },
   'OpenAQ Data Platform': { Below: [OpenAqRoute] },
   Frameprov: { Below: [TweetSample] },
 };
