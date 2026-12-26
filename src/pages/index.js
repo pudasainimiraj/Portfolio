@@ -13,6 +13,7 @@ import { site } from '../constants/constants';
 const Home = () => {
   return (
 
+    <SkillProvider>
     <Layout>
       <Head>
         <title>{site.title}</title>
@@ -26,13 +27,12 @@ const Home = () => {
         <meta name="twitter:card" content="summary_large_image" />
       </Head>
       <Hero />
-      <SkillProvider>
-        <Projects />
-        <Technologies />
-        <Experience />
-      </SkillProvider>
+      <Projects />
+      <Technologies />
+      <Experience />
       <CtaBand />
     </Layout>
+    </SkillProvider>
 
   );
 };

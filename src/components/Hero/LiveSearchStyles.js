@@ -1,6 +1,7 @@
 import styled, { keyframes } from 'styled-components';
 
 export const Box = styled.div`
+  scroll-margin-top: 24px;
   width: 100%;
   max-width: 880px;
   padding: 24px;

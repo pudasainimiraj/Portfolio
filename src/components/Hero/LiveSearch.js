@@ -105,6 +105,13 @@ const LiveSearch = () => {
     }
   };
 
+  // The command palette asks a recorded question from any place on the page.
+  useEffect(() => {
+    const onAsk = (event) => ask(evaluation.questions.find((q) => q.id === event.detail));
+    window.addEventListener('ask-question', onAsk);
+    return () => window.removeEventListener('ask-question', onAsk);
+  }, []);
+
   const onSubmit = async (event) => {
     event.preventDefault();
     const q = query.trim();
@@ -157,7 +164,7 @@ const LiveSearch = () => {
   }[state.kind];
 
   return (
-    <Box data-live data-ui>
+    <Box id="ask" data-live data-ui>
       <Form action={`${live.demo}/r/${live.fallbackRepo}`} method="get" onSubmit={onSubmit}>
         <Label htmlFor="live-query">Ask ContextTrace about a repository’s issues and pull requests</Label>
         <Field>

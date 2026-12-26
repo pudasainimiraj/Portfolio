@@ -103,6 +103,18 @@ export const IconLink = styled.a`
   }
 `;
 
+// On a phone the search is in the bar at the bottom.
+export const SearchButton = styled(IconLink).attrs({ as: 'button' })`
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  @media ${(props) => props.theme.breakpoints.md} {
+    display: none;
+  }
+`;
+
 export const CvLink = styled.a`
   display: inline-flex;
   align-items: center;

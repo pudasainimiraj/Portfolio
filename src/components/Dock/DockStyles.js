@@ -10,7 +10,7 @@ export const Bar = styled.nav`
     left: 0;
     z-index: 10;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     background: ${(props) => props.theme.colors.surface};
   }
@@ -23,6 +23,10 @@ export const Item = styled.a`
   justify-content: center;
   gap: 4px;
   height: ${(props) => props.theme.dock};
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
   font-size: 0.75rem;
   line-height: 1;
   font-weight: 500;

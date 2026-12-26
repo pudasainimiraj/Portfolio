@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
-import { FiGithub, FiLinkedin } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiSearch } from 'react-icons/fi';
 
 import { asset, sections, site } from '../../constants/constants';
-import { Actions, Bar, Brand, CvLink, IconLink, Inner, Nav, NavLink } from './HeaderStyles';
+import { Actions, Bar, Brand, CvLink, IconLink, Inner, Nav, NavLink, SearchButton } from './HeaderStyles';
 
-const Header = ({ active }) => {
+const Header = ({ active, onSearch }) => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -29,6 +29,9 @@ const Header = ({ active }) => {
           ))}
         </Nav>
         <Actions>
+          <SearchButton type="button" aria-label="Search this page" aria-keyshortcuts="Meta+K Control+K" title="Search this page (⌘K or Ctrl K)" onClick={onSearch}>
+            <FiSearch size={22} />
+          </SearchButton>
           <IconLink href={site.github} aria-label="GitHub" target="_blank" rel="noopener noreferrer">
             <FiGithub size={22} />
           </IconLink>
