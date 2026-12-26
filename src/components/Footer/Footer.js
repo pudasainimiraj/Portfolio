@@ -1,7 +1,8 @@
 import React from 'react';
 
 import { Container } from '../../styles/GlobalComponents';
-import { asset, site } from '../../constants/constants';
+import { asset, sections, site } from '../../constants/constants';
+import MotionSwitch from '../Motion/MotionSwitch';
 import { Bottom, Column, ColumnTitle, FooterGrid, FooterLink, FooterWrap } from './FooterStyles';
 
 const Footer = () => (
@@ -20,13 +21,15 @@ const Footer = () => (
         </Column>
         <Column>
           <ColumnTitle>On this page</ColumnTitle>
-          <FooterLink href="#projects">Projects</FooterLink>
-          <FooterLink href="#skills">Skills</FooterLink>
-          <FooterLink href="#experience">Experience</FooterLink>
-          <FooterLink href="#contact">Contact</FooterLink>
+          {sections.map(({ id, name }) => (
+            <FooterLink key={id} href={`#${id}`}>{name}</FooterLink>
+          ))}
         </Column>
       </FooterGrid>
-      <Bottom>© {new Date().getFullYear()} {site.name}</Bottom>
+      <Bottom>
+        <span>© {new Date().getFullYear()} {site.name}</span>
+        <MotionSwitch />
+      </Bottom>
     </Container>
   </FooterWrap>
 );

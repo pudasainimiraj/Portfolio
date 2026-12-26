@@ -7,7 +7,8 @@
     "dev": "next dev",
     "build": "next build && next export",
     "start": "next start",
-    "deploy": "NEXT_PUBLIC_BASE_PATH=/Portfolio npm run build && gh-pages -d out -t"
+    "deploy": "NEXT_PUBLIC_BASE_PATH=/Portfolio npm run build && gh-pages -d out -t",
+    "test": "node --test"
   },
   "dependencies": {
     "@babel/core": "^7.23.7",

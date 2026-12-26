@@ -4,15 +4,11 @@ import { Card } from '../../styles/GlobalComponents';
 
 export const Grid = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 
-  @media ${(props) => props.theme.breakpoints.lg} {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   @media ${(props) => props.theme.breakpoints.md} {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 
@@ -20,54 +16,30 @@ export const WideCard = styled(Card)`
   grid-column: 1 / -1;
 `;
 
-export const Description = styled.p`
+export const Stack = styled.div`
+  display: flex;
   flex: 1;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: ${(props) => props.theme.colors.textMuted};
-
-  @media ${(props) => props.theme.breakpoints.sm} {
-    font-size: 1.0625rem;
-  }
+  flex-direction: column;
+  gap: 16px;
 `;
 
-export const StepsTitle = styled.h4`
-  margin: 8px 0 16px;
-  font-size: 1.125rem;
-  line-height: 1.3;
-  font-weight: 700;
-  color: ${(props) => props.theme.colors.textStrong};
-`;
-
-export const Steps = styled.ol`
+// The project text with its picture at the right, or below the text on a phone.
+export const Beside = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px 32px;
-  counter-reset: step;
-
-  @media ${(props) => props.theme.breakpoints.lg} {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px 56px;
+  align-items: start;
 
   @media ${(props) => props.theme.breakpoints.md} {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 
-export const Step = styled.li`
-  counter-increment: step;
+export const Description = styled.p`
+  max-width: 65ch;
   font-size: 1rem;
   line-height: 1.6;
   color: ${(props) => props.theme.colors.textMuted};
-
-  strong {
-    color: ${(props) => props.theme.colors.textStrong};
-
-    &::before {
-      content: counter(step) '. ';
-      color: ${(props) => props.theme.colors.accent1};
-    }
-  }
 
   @media ${(props) => props.theme.breakpoints.sm} {
     font-size: 1.0625rem;
@@ -75,12 +47,75 @@ export const Step = styled.li`
 `;
 
 export const Metric = styled.p`
-  padding: 12px 16px;
+  padding: 16px 20px;
   border-radius: 10px;
   background: rgba(254, 197, 118, 0.1);
-  font-size: 1rem;
-  line-height: 1.5;
-  color: ${(props) => props.theme.colors.accent1};
+  font-size: 1.125rem;
+  /* The same height for a line with a figure and a line without one. */
+  line-height: 2.5rem;
+  color: ${(props) => props.theme.colors.textStrong};
+
+  strong {
+    font-family: ${(props) => props.theme.fonts.title};
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: ${(props) => props.theme.colors.accent1};
+  }
+
+  @media ${(props) => props.theme.breakpoints.sm} {
+    padding: 12px 16px;
+    font-size: 1.0625rem;
+    line-height: 2.25rem;
+
+    strong {
+      font-size: 2.125rem;
+    }
+  }
+`;
+
+export const Sources = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 0.875rem;
+  color: ${(props) => props.theme.colors.textMuted};
+
+  p {
+    font-weight: 600;
+    line-height: 32px;
+    color: ${(props) => props.theme.colors.text};
+  }
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    counter-reset: source;
+  }
+
+  li {
+    counter-increment: source;
+    transition: color 0.2s ease;
+
+    &::before {
+      content: counter(source);
+      margin-right: 6px;
+      font-weight: 600;
+      color: ${(props) => props.theme.colors.accent1};
+    }
+
+    &[data-lit] {
+      color: ${(props) => props.theme.colors.textStrong};
+    }
+  }
+
+  a {
+    display: inline-block;
+    line-height: 32px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 `;
 
 export const Links = styled.div`

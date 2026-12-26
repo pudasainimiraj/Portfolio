@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
-import { FiGithub, FiLinkedin } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiSearch } from 'react-icons/fi';
 
-import { asset, site } from '../../constants/constants';
-import { Actions, Bar, Brand, CvLink, IconLink, Inner, Nav, NavLink } from './HeaderStyles';
+import { asset, sections, site } from '../../constants/constants';
+import { EmblemMark } from '../Emblem/Emblem';
+import { Actions, Bar, Brand, CvLink, IconLink, Inner, Nav, NavLink, SearchButton } from './HeaderStyles';
 
-const Header = () => {
+const Header = ({ active, onSearch }) => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -16,18 +17,25 @@ const Header = () => {
   }, []);
 
   return (
-    <Bar $scrolled={scrolled}>
+    <Bar data-scrolled={scrolled || undefined}>
       <Inner>
         <Link href="/" passHref>
-          <Brand>{site.name}</Brand>
+          <Brand>
+            <EmblemMark />
+            {site.name}
+          </Brand>
         </Link>
         <Nav aria-label="Sections">
-          <NavLink href="#projects">Projects</NavLink>
-          <NavLink href="#skills">Skills</NavLink>
-          <NavLink href="#experience">Experience</NavLink>
-          <NavLink href="#contact">Contact</NavLink>
+          {sections.map(({ id, name }) => (
+            <NavLink key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>
+              {name}
+            </NavLink>
+          ))}
         </Nav>
         <Actions>
+          <SearchButton type="button" aria-label="Search this page" aria-keyshortcuts="Meta+K Control+K" title="Search this page (⌘K or Ctrl K)" onClick={onSearch}>
+            <FiSearch size={22} />
+          </SearchButton>
           <IconLink href={site.github} aria-label="GitHub" target="_blank" rel="noopener noreferrer">
             <FiGithub size={22} />
           </IconLink>

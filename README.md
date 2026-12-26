@@ -11,6 +11,20 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Test
+
+```
+npm run build && npm test
+```
+
+`tests/content-lock.json` holds the text, the headings, the links and the metadata of the page. The test fails when one of them is lost or changed, so a design change cannot change the content by accident. New text is allowed. To record a wanted content change:
+
+```
+npm run build && UPDATE_CONTENT_LOCK=1 npm test
+```
+
+A second test keeps the first-load JavaScript at 140 KB gzipped or less.
+
 ## Build and deploy
 
 ```

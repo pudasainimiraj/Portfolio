@@ -6,11 +6,18 @@ export const Bar = styled.header`
   left: 0;
   right: 0;
   z-index: 10;
+  padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
   height: ${(props) => props.theme.header.desktop};
-  background: ${({ $scrolled }) => ($scrolled ? 'rgba(15, 22, 36, 0.92)' : 'rgba(15, 22, 36, 0.6)')};
+  background: rgba(15, 22, 36, 0.6);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   transition: background 0.2s ease;
+
+  /* An attribute and not a prop: a prop adds a rule during the scroll, and the browser then
+     computes the style of the full page again. */
+  &[data-scrolled] {
+    background: rgba(15, 22, 36, 0.92);
+  }
 
   @media ${(props) => props.theme.breakpoints.md} {
     height: ${(props) => props.theme.header.mobile};
@@ -18,7 +25,7 @@ export const Bar = styled.header`
 `;
 
 export const Inner = styled.div`
-  max-width: 1400px;
+  max-width: 1152px;
   height: 100%;
   margin: 0 auto;
   padding: 0 32px;
@@ -27,22 +34,40 @@ export const Inner = styled.div`
   justify-content: space-between;
   gap: 24px;
 
+  /* The name, the four links and the four actions fill a small tablet. */
+  @media screen and (max-width: 860px) {
+    gap: 12px;
+  }
+
   @media ${(props) => props.theme.breakpoints.sm} {
     padding: 0 16px;
-    gap: 12px;
+    gap: 8px;
   }
 `;
 
 export const Brand = styled.a`
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   min-height: 44px;
   font-family: ${(props) => props.theme.fonts.title};
   font-size: 1.125rem;
   font-weight: 700;
+  /* With large browser text the name takes two lines. */
+  line-height: 1.15;
   letter-spacing: -0.01em;
   color: ${(props) => props.theme.colors.textStrong};
-  white-space: nowrap;
+
+  svg {
+    flex: none;
+  }
+
+  /* The smallest phones, and the smallest screens with the section links, have no room for the mark. */
+  @media screen and (max-width: 350px), screen and (min-width: 769px) and (max-width: 860px) {
+    svg {
+      display: none;
+    }
+  }
 `;
 
 export const Nav = styled.nav`
@@ -65,6 +90,14 @@ export const NavLink = styled.a`
   font-weight: 500;
   color: ${(props) => props.theme.colors.textMuted};
   transition: color 0.2s ease, background 0.2s ease;
+
+  @media screen and (max-width: 860px) {
+    padding: 0 8px;
+  }
+
+  &[aria-current] {
+    color: ${(props) => props.theme.colors.accent1};
+  }
 
   @media (hover: hover) {
     &:hover {
@@ -95,6 +128,18 @@ export const IconLink = styled.a`
       color: ${(props) => props.theme.colors.textStrong};
       background: ${(props) => props.theme.colors.fillSubtle};
     }
+  }
+`;
+
+// On a phone the search is in the bar at the bottom.
+export const SearchButton = styled(IconLink).attrs({ as: 'button' })`
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  @media ${(props) => props.theme.breakpoints.md} {
+    display: none;
   }
 `;
 

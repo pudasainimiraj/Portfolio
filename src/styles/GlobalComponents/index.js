@@ -1,10 +1,10 @@
-import styled from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
 // Shared layout primitives. Sections share one vertical rhythm, one container
 // width per content type, one heading pattern and one card anatomy.
 
 export const Section = styled.section`
-  padding: 64px 0;
+  padding: 80px 0;
   background: ${({ band, theme }) => (band ? theme.colors.surface : 'transparent')};
 
   @media ${(props) => props.theme.breakpoints.md} {
@@ -14,7 +14,7 @@ export const Section = styled.section`
 
 export const Container = styled.div`
   width: 100%;
-  max-width: ${({ narrow }) => (narrow ? '896px' : '1152px')};
+  max-width: 1152px;
   margin: 0 auto;
   padding: 0 32px;
 
@@ -23,10 +23,19 @@ export const Container = styled.div`
   }
 `;
 
+// For a screen reader only.
+export const Hidden = styled.p`
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+`;
+
 export const SectionHeader = styled.div`
   max-width: 720px;
-  margin: 0 auto 40px;
-  text-align: center;
+  margin: 0 0 40px;
 
   @media ${(props) => props.theme.breakpoints.md} {
     margin-bottom: 32px;
@@ -34,19 +43,20 @@ export const SectionHeader = styled.div`
 `;
 
 export const SectionTitle = styled.h2`
-  font-size: 3rem;
-  line-height: 1.15;
+  font-size: 4rem;
+  line-height: 1.05;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: ${(props) => props.theme.colors.textStrong};
   margin-bottom: 16px;
 
   @media ${(props) => props.theme.breakpoints.md} {
-    font-size: 2.25rem;
+    font-size: 3rem;
   }
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    font-size: 1.875rem;
+    /* "Experience" also fits a small phone with large browser text. */
+    font-size: min(2.5rem, 15vw);
     margin-bottom: 12px;
   }
 `;
@@ -61,7 +71,27 @@ export const SectionText = styled.p`
   }
 `;
 
+const flash = keyframes`
+  from {
+    outline-color: var(--flash);
+  }
+`;
+
+// A card or a role that a link inside the page points at shows itself for a moment.
+export const arrived = css`
+  scroll-margin-top: 24px;
+
+  &:target {
+    --flash: ${(props) => props.theme.colors.accent1};
+    border-radius: 16px;
+    outline: 2px solid transparent;
+    outline-offset: 8px;
+    animation: ${flash} 1.8s ease-out;
+  }
+`;
+
 export const Card = styled.div`
+  ${arrived}
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -69,6 +99,7 @@ export const Card = styled.div`
   padding: 32px;
   background: ${(props) => props.theme.colors.surface};
   border-radius: 16px;
+  counter-reset: citation;
 
   @media ${(props) => props.theme.breakpoints.sm} {
     padding: 24px;
@@ -101,6 +132,12 @@ export const Chip = styled.li`
   border-radius: 999px;
   background: ${(props) => props.theme.colors.fillSubtle};
   color: ${(props) => props.theme.colors.textMuted};
+  transition: background 0.3s ease, color 0.3s ease;
+
+  &[data-lit] {
+    background: ${(props) => props.theme.colors.accent1};
+    color: ${(props) => props.theme.colors.background1};
+  }
 `;
 
 export const TextLink = styled.a`

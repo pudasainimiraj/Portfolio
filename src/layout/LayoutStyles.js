@@ -7,5 +7,6 @@ export const Page = styled.div`
 `;
 
 export const Main = styled.main`
+  position: relative;
   flex: 1;
 `;

@@ -21,6 +21,14 @@ export const site = {
   availability: 'Open to AI engineer roles',
 };
 
+// The sections of the page, in order, for the header, the footer and the bar on phones.
+export const sections = [
+  { id: 'projects', name: 'Projects' },
+  { id: 'skills', name: 'Skills' },
+  { id: 'experience', name: 'Experience' },
+  { id: 'contact', name: 'Contact' },
+];
+
 export const hero = {
   // Confirm this wording. Pattern: "AI engineer in London. I build [what] for [whom]."
   headline:
@@ -39,6 +47,62 @@ export const live = {
   caption:
     'ContextTrace is my retrieval service over GitHub issues and pull requests. Hit@3 0.65 and thread Hit@5 0.95 on a frozen 25-question set; the keyword baseline scores 0.05.',
   evaluation: 'https://github.com/pudasainimiraj/ContextTrace/blob/main/docs/EVALUATION.md',
+  // The answers come from the evaluation run of that day; see src/data/recordedAnswers.json.
+  recorded: 'Or pick a question. These answers were recorded on 15 October 2026.',
+};
+
+// Texts of the project pictures.
+export const projectFigures = {
+  // public/images/moumentela-phone.webp, captured from the live app on 26 December 2026.
+  moumentela: 'The start page of the Moumentela app on a phone. Opens the live demo.',
+  openAq: {
+    // The soft hyphen lets the last name break where its column is too narrow.
+    labels: ['OpenAQ API', 'Airflow DAGs', 'Repository and unit of work', 'Postgre\u00adSQL'],
+    description:
+      'Measurements from the OpenAQ API go through Airflow DAGs and a repository and unit-of-work layer into PostgreSQL.',
+  },
+  tweets: {
+    caption: 'A sample of 100 tweets, read one by one',
+    description: 'A sample of 100 tweets on one topic. Each tweet is read in turn.',
+  },
+};
+
+// The drawing of the two paths through ContextTrace. Each label is one or two lines.
+export const retrievalPath = {
+  title: 'How a comment becomes an answer',
+  again: 'Play again',
+  description:
+    'Index: a comment from GitHub goes through Cloudflare Queues, becomes an embedding with Workers AI, and is stored in Supabase pgvector. Ask: a question becomes an embedding with the same model, and the nearest passages come back, each with a link to its source.',
+  labels: {
+    source: ['GitHub issues and', 'pull requests'],
+    queue: ['Cloudflare Queues'],
+    embed: ['Workers AI', 'embeddings'],
+    question: ['A question'],
+    embedQuestion: ['The same', 'model'],
+    field: ['Supabase pgvector'],
+    passages: ['Passages with', 'their source'],
+  },
+};
+
+// The figure in the ContextTrace card. It reads src/data/evaluation.json.
+export const threshold = {
+  title: 'When should ContextTrace refuse to answer?',
+  intro:
+    'Each mark is the best score of one recorded question. Move the line: below it, ContextTrace gives no answer.',
+  answerable: '20 questions that the discussions answer',
+  unanswerable: '5 questions that they do not answer',
+  slider: 'Refuse below this score',
+  hint: 'Point at a mark to read its question.',
+  // The service shows nothing below 0.70 and marks an answer as weak below 0.80.
+  today: 0.7,
+  presets: [
+    { at: 0.7, text: 'Today: 0.70' },
+    { at: 0.8, text: 'Weak below: 0.80' },
+    { at: 0.813, text: 'Refuse all five: 0.813' },
+  ],
+  table: 'Show the 25 questions as a table',
+  source:
+    'Recorded on 15 October 2026. The line is explored on the same 25 questions, so this is not a tuned result.',
 };
 
 export const cta = {
@@ -77,6 +141,39 @@ export const projects = [
       {
         name: 'Approval',
         text: 'Your tap on an answer is the approval. The server checks a digest of the exact value you saw, and a database constraint rejects a confirmed fact without one. Row-level security covers all 29 tables of user data.',
+      },
+    ],
+    // The real routes through the steps above (0 is Queue); see docs/sequence.md in the repo.
+    passes: [
+      {
+        name: 'A question',
+        stops: [
+          { step: 0, text: 'You name a goal. The work to ask a question about it waits in the queue.' },
+          { step: 1, text: 'You open the app. Your request takes the work under a lease.' },
+          { step: 2, text: 'The workflow asks the model for a question about the goal.' },
+          { step: 3, text: 'The server checks your consent and the limits. Then the model writes the question.' },
+          { step: 5, text: 'You tap an answer. The tap confirms the fact, and the next nudge can use it.' },
+        ],
+      },
+      {
+        name: 'A draft that fails',
+        stops: [
+          { step: 0, text: 'A nudge is due. It waits in the queue.' },
+          { step: 1, text: 'Your next visit takes the work under a lease.' },
+          { step: 2, text: 'The workflow reads the facts that you confirmed.' },
+          { step: 3, text: 'The model writes one draft.' },
+          { step: 4, outcome: 'refused', text: 'The gate refuses the draft. It is stored with its reasons, and you get no nudge.' },
+        ],
+      },
+      {
+        name: 'A draft that passes',
+        stops: [
+          { step: 0, text: 'The next nudge is due. It waits in the queue.' },
+          { step: 1, text: 'Your next visit takes the work under a lease.' },
+          { step: 2, text: 'The workflow reads the facts that you confirmed.' },
+          { step: 3, text: 'The model writes one draft.' },
+          { step: 4, outcome: 'passed', text: 'The draft passes every rule, and you get the nudge.' },
+        ],
       },
     ],
     // Measured on 2026-12-22 on a local copy with the limits of the free plan; see docs/evidence/ig-31-2026-12-22.md in the repo.
@@ -172,6 +269,12 @@ export const education = [
     period: '2017 – 2020',
   },
 ];
+
+// The months of the two degrees, for the bars of the timeline only. Source: docs/cv/cv.html.
+export const studyMonths = {
+  'MSc Computer Science': 'Feb 2021 – Feb 2023',
+  'BSc (Hons) Computer Science': 'Sept 2017 – July 2020',
+};
 
 export const skills = [
   {

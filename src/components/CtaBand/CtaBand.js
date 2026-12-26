@@ -1,11 +1,15 @@
 import React from 'react';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 import { ButtonLink, ButtonLinkSecondary, Container, Section } from '../../styles/GlobalComponents';
 import { asset, cta, site } from '../../constants/constants';
+import Emblem from '../Emblem/Emblem';
+import FlowField from '../FlowField/FlowField';
 
 // One contrasting statement band before the footer: a single sentence and the primary action.
 const Band = styled(Section)`
+  position: relative;
+  isolation: isolate;
   padding: 96px 0;
 
   @media ${(props) => props.theme.breakpoints.md} {
@@ -13,12 +17,18 @@ const Band = styled(Section)`
   }
 `;
 
+const Row = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+`;
+
 const Inner = styled.div`
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 32px;
-  text-align: center;
 
   @media ${(props) => props.theme.breakpoints.sm} {
     gap: 24px;
@@ -26,6 +36,7 @@ const Inner = styled.div`
 `;
 
 const Statement = styled.p`
+  max-width: 32ch;
   font-family: ${(props) => props.theme.fonts.title};
   font-size: 2.25rem;
   line-height: 1.25;
@@ -45,7 +56,6 @@ const Statement = styled.p`
 const Actions = styled.div`
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 16px;
   width: 100%;
 
@@ -55,18 +65,53 @@ const Actions = styled.div`
   }
 `;
 
+const turn = keyframes`
+  from {
+    transform: rotate(-90deg);
+  }
+
+  to {
+    transform: rotate(90deg);
+  }
+`;
+
+const Mark = styled.div`
+  flex: none;
+  width: 380px;
+
+  @media ${(props) => props.theme.breakpoints.lg} {
+    display: none;
+  }
+
+  /* The scroll turns the mark, so it stands still when the visitor stops. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: ${turn} 1s linear both;
+      animation-timeline: view();
+    }
+  }
+`;
+
 const CtaBand = () => (
   <Band band id="contact">
-    <Container narrow>
-      <Inner>
-        <Statement>{cta.line}</Statement>
-        <Actions>
-          <ButtonLink href={`mailto:${site.email}`}>{cta.button}</ButtonLink>
-          <ButtonLinkSecondary href={asset(site.cv)} download>
-            Download CV
-          </ButtonLinkSecondary>
-        </Actions>
-      </Inner>
+    <FlowField />
+    <Container>
+      <Row>
+        <Inner>
+          <Statement data-around>{cta.line}</Statement>
+          <Actions>
+            <ButtonLink href={`mailto:${site.email}`} data-around>
+              {cta.button}
+            </ButtonLink>
+            <ButtonLinkSecondary href={asset(site.cv)} download data-around>
+              Download CV
+            </ButtonLinkSecondary>
+          </Actions>
+        </Inner>
+        <Mark data-around="circle">
+          <Emblem />
+        </Mark>
+      </Row>
     </Container>
   </Band>
 );
