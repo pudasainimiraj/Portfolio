@@ -2,7 +2,10 @@ import React from 'react';
 
 import { Chip, ChipList, Container, Section, SectionHeader, SectionText, SectionTitle } from '../../styles/GlobalComponents';
 import { education, experience } from '../../constants/constants';
+import MarkedText from '../MarkedText/MarkedText';
 import { Bullets, Company, Meta, Period, Role, RoleList, RoleTitle, StackRow, SubTitle } from './ExperienceStyles';
+
+const percentages = (text) => (text.match(/\d+%/g) || []).map((figure) => ({ text: figure }));
 
 const Experience = () => (
   <Section id="experience">
@@ -23,7 +26,9 @@ const Experience = () => (
             <div>
               <Bullets>
                 {role.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
+                  <li key={bullet}>
+                    <MarkedText text={bullet} marks={percentages(bullet)} />
+                  </li>
                 ))}
               </Bullets>
               {role.stack.length > 0 && (

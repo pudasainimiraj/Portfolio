@@ -68,6 +68,11 @@ export const Bullets = styled.ul`
       border-radius: 50%;
       background: ${(props) => props.theme.colors.accent1};
     }
+
+    strong {
+      font-weight: 700;
+      color: ${(props) => props.theme.colors.textStrong};
+    }
   }
 
   @media ${(props) => props.theme.breakpoints.sm} {

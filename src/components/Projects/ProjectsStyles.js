@@ -28,12 +28,74 @@ export const Description = styled.p`
 `;
 
 export const Metric = styled.p`
-  padding: 12px 16px;
+  padding: 16px 20px;
   border-radius: 10px;
   background: rgba(254, 197, 118, 0.1);
-  font-size: 1rem;
-  line-height: 1.5;
-  color: ${(props) => props.theme.colors.accent1};
+  font-size: 1.0625rem;
+  /* The same height for a line with a figure and a line without one. */
+  line-height: 2.5rem;
+  color: ${(props) => props.theme.colors.textStrong};
+
+  strong {
+    font-family: ${(props) => props.theme.fonts.title};
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: ${(props) => props.theme.colors.accent1};
+  }
+
+  @media ${(props) => props.theme.breakpoints.sm} {
+    padding: 12px 16px;
+    line-height: 2.25rem;
+
+    strong {
+      font-size: 2.125rem;
+    }
+  }
+`;
+
+export const Sources = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 0.875rem;
+  color: ${(props) => props.theme.colors.textMuted};
+
+  p {
+    font-weight: 600;
+    line-height: 32px;
+    color: ${(props) => props.theme.colors.text};
+  }
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    counter-reset: source;
+  }
+
+  li {
+    counter-increment: source;
+    transition: color 0.2s ease;
+
+    &::before {
+      content: counter(source);
+      margin-right: 6px;
+      font-weight: 600;
+      color: ${(props) => props.theme.colors.accent1};
+    }
+
+    &[data-lit] {
+      color: ${(props) => props.theme.colors.textStrong};
+    }
+  }
+
+  a {
+    display: inline-block;
+    line-height: 32px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 `;
 
 export const Links = styled.div`

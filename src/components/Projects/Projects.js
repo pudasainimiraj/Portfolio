@@ -1,16 +1,22 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { Card, CardTitle, Chip, ChipList, Container, Kicker, Section, SectionHeader, SectionText, SectionTitle, TextLink } from '../../styles/GlobalComponents';
 import { projects } from '../../constants/constants';
+import { marks } from '../../constants/marks';
 import Blueprint from '../Blueprint/Blueprint';
+import MarkedText from '../MarkedText/MarkedText';
 import Threshold from '../Threshold/Threshold';
-import { Description, Grid, Links, Metric, WideCard } from './ProjectsStyles';
+import { Description, Grid, Links, Metric, Sources, WideCard } from './ProjectsStyles';
 
 const FIGURES = { ContextTrace: Threshold };
 
 // A project with steps or with a figure gets a full-width card.
 const Project = ({ project: p }) => {
   const Figure = FIGURES[p.title];
+  // The source that the visitor points at, in the text or in the list.
+  const [lit, setLit] = useState('');
+  const { description = [], metric = [] } = marks[p.title] || {};
+  const sources = [...description, ...metric].filter((mark) => mark.href);
 
   return (
     <Card as={(p.steps || Figure) && WideCard}>
@@ -18,9 +24,38 @@ const Project = ({ project: p }) => {
         <CardTitle>{p.title}</CardTitle>
         <Kicker>{p.tagline}</Kicker>
       </div>
-      <Description>{p.description}</Description>
+      <Description>
+        <MarkedText text={p.description} marks={description} lit={lit} onLit={setLit} />
+      </Description>
       {p.steps && <Blueprint steps={p.steps} passes={p.passes} />}
-      {p.metric && <Metric>{p.metric}</Metric>}
+      {p.metric && (
+        <Metric>
+          <MarkedText text={p.metric} marks={metric} lit={lit} onLit={setLit} />
+        </Metric>
+      )}
+      {sources.length > 0 && (
+        <Sources>
+          <p>Sources</p>
+          <ol>
+            {sources.map((source) => (
+              <li key={source.href} data-lit={lit === source.href || undefined}>
+                <a
+                  href={source.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${source.file}, source of "${source.text}"`}
+                  onPointerEnter={() => setLit(source.href)}
+                  onPointerLeave={() => setLit('')}
+                  onFocus={() => setLit(source.href)}
+                  onBlur={() => setLit('')}
+                >
+                  {source.file}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </Sources>
+      )}
       {Figure && <Figure />}
       <ChipList aria-label="Stack">
         {p.tags.map((t) => (

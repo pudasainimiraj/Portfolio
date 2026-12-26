@@ -69,6 +69,7 @@ export const Card = styled.div`
   padding: 32px;
   background: ${(props) => props.theme.colors.surface};
   border-radius: 16px;
+  counter-reset: citation;
 
   @media ${(props) => props.theme.breakpoints.sm} {
     padding: 24px;
