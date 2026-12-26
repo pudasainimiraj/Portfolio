@@ -2,6 +2,7 @@ import React from 'react';
 
 import { Container } from '../../styles/GlobalComponents';
 import { asset, sections, site } from '../../constants/constants';
+import MotionSwitch from '../Motion/MotionSwitch';
 import { Bottom, Column, ColumnTitle, FooterGrid, FooterLink, FooterWrap } from './FooterStyles';
 
 const Footer = () => (
@@ -25,7 +26,10 @@ const Footer = () => (
           ))}
         </Column>
       </FooterGrid>
-      <Bottom>© {new Date().getFullYear()} {site.name}</Bottom>
+      <Bottom>
+        <span>© {new Date().getFullYear()} {site.name}</span>
+        <MotionSwitch />
+      </Bottom>
     </Container>
   </FooterWrap>
 );

@@ -46,7 +46,12 @@ export const FooterLink = styled.a`
 `;
 
 export const Bottom = styled.div`
-  padding: 0 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+  margin-bottom: 24px;
   font-size: 0.875rem;
   color: ${(props) => props.theme.colors.textSubtle};
 `;

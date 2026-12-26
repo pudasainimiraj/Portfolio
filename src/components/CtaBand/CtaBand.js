@@ -4,9 +4,12 @@ import styled, { keyframes } from 'styled-components';
 import { ButtonLink, ButtonLinkSecondary, Container, Section } from '../../styles/GlobalComponents';
 import { asset, cta, site } from '../../constants/constants';
 import Emblem from '../Emblem/Emblem';
+import FlowField from '../FlowField/FlowField';
 
 // One contrasting statement band before the footer: a single sentence and the primary action.
 const Band = styled(Section)`
+  position: relative;
+  isolation: isolate;
   padding: 96px 0;
 
   @media ${(props) => props.theme.breakpoints.md} {
@@ -91,18 +94,21 @@ const Mark = styled.div`
 
 const CtaBand = () => (
   <Band band id="contact">
+    <FlowField />
     <Container>
       <Row>
         <Inner>
-          <Statement>{cta.line}</Statement>
+          <Statement data-around>{cta.line}</Statement>
           <Actions>
-            <ButtonLink href={`mailto:${site.email}`}>{cta.button}</ButtonLink>
-            <ButtonLinkSecondary href={asset(site.cv)} download>
+            <ButtonLink href={`mailto:${site.email}`} data-around>
+              {cta.button}
+            </ButtonLink>
+            <ButtonLinkSecondary href={asset(site.cv)} download data-around>
               Download CV
             </ButtonLinkSecondary>
           </Actions>
         </Inner>
-        <Mark>
+        <Mark data-around="circle">
           <Emblem />
         </Mark>
       </Row>
