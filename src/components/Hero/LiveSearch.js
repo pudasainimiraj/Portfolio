@@ -38,22 +38,30 @@ const verdict = ({ answerable, rank, score }) => {
   return `A hit: the labelled answer is at rank ${rank}.`;
 };
 
-async function search(repositoryId, query, mode) {
-  const body = { repositoryId, query, limit: 3 };
-  if (mode) body.mode = mode;
-  const res = await fetch(`${live.api}/api/search`, {
+// A call to the service. No reply in time counts as a failure of the service.
+const TIMEOUT = 6000;
+async function call(path, init) {
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), TIMEOUT);
+  try {
+    const res = await fetch(`${live.api}${path}`, { ...init, signal: abort.signal });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data) return data;
+    throw Object.assign(new Error((data && data.message) || ''), { status: res.status });
+  } catch (error) {
+    if (abort.signal.aborted) error.status = 504;
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const search = (repositoryId, query, mode) =>
+  call('/api/search', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(body),
+    body: JSON.stringify({ repositoryId, query, limit: 3, ...(mode && { mode }) }),
   });
-  const data = await res.json().catch(() => null);
-  if (!res.ok) {
-    const error = new Error((data && data.message) || '');
-    error.status = res.status;
-    throw error;
-  }
-  return data;
-}
 
 const Questions = ({ questions, asked, onAsk }) => (
   <QuestionList>
@@ -73,6 +81,8 @@ const Questions = ({ questions, asked, onAsk }) => (
 // same search on the ContextTrace demo.
 const LiveSearch = () => {
   const service = useRef(null);
+  // The number of the last request. A reply to an older one must not replace a newer answer.
+  const turn = useRef(0);
   const [repos, setRepos] = useState([]);
   const [repoId, setRepoId] = useState('');
   const [query, setQuery] = useState('');
@@ -81,9 +91,8 @@ const LiveSearch = () => {
   useEffect(() => {
     let active = true;
     // An empty list means that the service does not answer.
-    service.current = fetch(`${live.api}/api/repositories`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => (data ? data.repositories.filter(searchable) : []))
+    service.current = call('/api/repositories')
+      .then((data) => data.repositories.filter(searchable))
       .catch(() => []);
     service.current.then((list) => {
       if (!active || list.length === 0) return;
@@ -95,13 +104,23 @@ const LiveSearch = () => {
     };
   }, []);
 
+  // Starts a request and gives the function that shows its result, if no newer request started.
+  const begin = () => {
+    turn.current += 1;
+    const mine = turn.current;
+    return (next) => {
+      if (mine === turn.current) setState(next);
+    };
+  };
+
   const ask = async (question) => {
+    const show = begin();
     setQuery(question.question);
     try {
       const { default: answers } = await import('../../data/recordedAnswers.json');
-      setState({ kind: 'recorded', question, results: answers[question.id] });
+      show({ kind: 'recorded', question, results: answers[question.id] });
     } catch (error) {
-      setState({ kind: 'error', message: 'Unable to load the recorded answers. Try again.' });
+      show({ kind: 'error', message: 'Unable to load the recorded answers. Try again.' });
     }
   };
 
@@ -122,11 +141,12 @@ const LiveSearch = () => {
       return;
     }
     const offline = { kind: 'offline', questions: closestQuestions(q, evaluation.questions) };
-    setState({ kind: 'loading' });
+    const show = begin();
+    show({ kind: 'loading' });
     const list = await service.current;
     const repo = list.find((r) => String(r.id) === repoId) || list[0];
     if (!repo) {
-      setState(offline);
+      show(offline);
       return;
     }
     try {
@@ -140,10 +160,10 @@ const LiveSearch = () => {
         response = await search(repo.id, q, 'keyword');
         fallback = true;
       }
-      setState({ kind: 'done', response, fallback });
+      show({ kind: 'done', response, fallback });
     } catch (error) {
       // A 4xx message from the API says what to change in the query.
-      setState(error.status < 500 && error.message ? { kind: 'error', message: error.message } : offline);
+      show(error.status < 500 && error.message ? { kind: 'error', message: error.message } : offline);
     }
   };
 

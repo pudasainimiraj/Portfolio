@@ -47,7 +47,7 @@ const Blueprint = ({ steps, passes }) => {
   }, []);
 
   useEffect(() => {
-    if (phase === 'play') dispatch({ type: 'play' });
+    if (phase === 'play') dispatch({ type: 'start' });
   }, [phase]);
 
   useEffect(() => {

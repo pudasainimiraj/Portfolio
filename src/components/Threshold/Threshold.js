@@ -4,6 +4,7 @@ import { live, threshold } from '../../constants/constants';
 import evaluation from '../../data/evaluation.json';
 import { useEntrance } from '../../hooks/useEntrance';
 import { counts, lanes, result } from '../../lib/threshold.mjs';
+import { Hidden } from '../../styles/GlobalComponents';
 import {
   Axis,
   Counter,
@@ -43,6 +44,11 @@ const describe = (q) => {
   return q.rank ? `labelled answer at rank ${q.rank}` : 'labelled answer not in the first five';
 };
 
+const sentence = (line) => {
+  const { right, refused, lost } = counts(evaluation.questions, line);
+  return `${line.toFixed(4)}: ${right} of 20 right, ${refused} of 5 refused, ${lost} of 20 lost`;
+};
+
 const Threshold = () => {
   const figure = useRef(null);
   const plot = useRef(null);
@@ -51,6 +57,7 @@ const Threshold = () => {
   const [width, setWidth] = useState(900);
   const [line, setLine] = useState(threshold.today);
   const [shown, setShown] = useState(null);
+  const [said, setSaid] = useState('');
 
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
@@ -66,18 +73,27 @@ const Threshold = () => {
     setLine(Number(event.target.value));
   };
 
-  // A preset moves the line slowly, so that the visitor sees which marks it passes.
+  // A preset moves the line slowly, so that the visitor sees which marks it passes. A screen
+  // reader hears the result one time, when the line stands still.
   const sweep = (target) => {
     cancelAnimationFrame(frame.current);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const arrive = () => {
       setLine(target);
+      setSaid(sentence(target));
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      arrive();
       return;
     }
     const start = performance.now();
     const step = (now) => {
       const t = Math.min((now - start) / 700, 1);
-      setLine(t === 1 ? target : line + (target - line) * (1 - (1 - t) ** 3));
-      if (t < 1) frame.current = requestAnimationFrame(step);
+      if (t === 1) {
+        arrive();
+        return;
+      }
+      setLine(line + (target - line) * (1 - (1 - t) ** 3));
+      frame.current = requestAnimationFrame(step);
     };
     frame.current = requestAnimationFrame(step);
   };
@@ -146,7 +162,7 @@ const Threshold = () => {
           value={line}
           onChange={drag}
           aria-label={threshold.slider}
-          aria-valuetext={`${line.toFixed(4)}: ${right} of 20 right, ${refused} of 5 refused, ${lost} of 20 lost`}
+          aria-valuetext={sentence(line)}
         />
         <Axis aria-hidden="true">
           {[0.7, 0.75, 0.8, 0.85, 0.9].map((tick) => (
@@ -175,6 +191,7 @@ const Threshold = () => {
         ))}
       </Presets>
 
+      <Hidden role="status">{said}</Hidden>
       <Counters>
         <Counter>
           <strong>{right}</strong> of 20 get the labelled answer in the top 3

@@ -22,6 +22,9 @@ export const createReducer = (passes) => {
         const after = next(state);
         return after.cycles >= MAX_CYCLES ? { ...after, playing: false, cycles: 0 } : after;
       }
+      case 'start':
+        // The figure comes on the screen. It plays only when the visitor did not use a control yet.
+        return state.manual ? state : { ...state, playing: true, cycles: 0 };
       case 'play':
         return { ...state, playing: true, manual: false, cycles: 0 };
       case 'pause':

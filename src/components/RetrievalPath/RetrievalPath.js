@@ -67,7 +67,8 @@ const Vector = ({ at: [x, y], lit }) => (
 );
 
 const Drawing = ({ size: [width, height], places, field, index, ask, out }) => {
-  const at = (point) => [field.x + point.x * field.width, field.y + point.y * field.height];
+  const round = (value) => Math.round(value * 10) / 10;
+  const at = (point) => [round(field.x + point.x * field.width), round(field.y + point.y * field.height)];
   const below = ([x, y], gap = 46) => [x, y + gap];
   const [qx, qy] = at(QUERY);
 

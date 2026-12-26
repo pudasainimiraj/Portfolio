@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { CardTitle, ChipList, Container, Section, SectionHeader, SectionText, SectionTitle } from '../../styles/GlobalComponents';
+import { CardTitle, ChipList, Container, Hidden, Section, SectionHeader, SectionText, SectionTitle } from '../../styles/GlobalComponents';
 import { experience, projects, skills } from '../../constants/constants';
 import { evidence } from '../../constants/usage';
 import { placesOf, usedIn } from '../../lib/usage.mjs';
@@ -8,6 +8,10 @@ import { useSkill } from '../Skill/SkillContext';
 import { Grid, Group, Panel, SkillButton } from './TechnologiesStyles';
 
 const places = placesOf(projects, experience);
+const summary = (skill) => {
+  const count = usedIn(skill, places, evidence).length;
+  return `${skill}: used in ${count === 1 ? 'one place' : `${count} places`}`;
+};
 
 // The answer to "where was this used?", next to the skill that the visitor selected.
 const Used = ({ skill }) => {
@@ -15,9 +19,7 @@ const Used = ({ skill }) => {
 
   return (
     <Panel>
-      <p role="status">
-        {skill}: used in {used.length === 1 ? 'one place' : `${used.length} places`}
-      </p>
+      <p>{summary(skill)}</p>
       <ul>
         {used.map(({ id, name, about, proof }) => (
           <li key={id}>
@@ -50,6 +52,8 @@ const Technologies = () => {
           <SectionText>What I use at work and in my own projects.</SectionText>
           <SectionText>Pick a skill to see where.</SectionText>
         </SectionHeader>
+        {/* Always on the page: a screen reader does not announce a region that arrives with its text. */}
+        <Hidden role="status">{skill && summary(skill)}</Hidden>
         <Grid onKeyDown={onKeyDown}>
           {skills.map((group) => (
             <Group key={group.group}>

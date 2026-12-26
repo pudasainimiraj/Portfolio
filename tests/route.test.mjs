@@ -22,6 +22,12 @@ test('the controls go through all passes and pause the automatic play', () => {
   assert.deepEqual([run(START, 'previous').pass, run(START, 'previous').stop], [2, 4]);
 });
 
+test('the figure does not start by itself after a manual action', () => {
+  assert.equal(run(START, 'start').playing, true);
+  assert.equal(run(START, 'next', 'start').playing, false);
+  assert.equal(run(START, 'next', 'play').playing, true);
+});
+
 test('the automatic play stops after two full cycles', () => {
   const state = run(START, 'play', ...Array(29).fill('tick'));
   assert.equal(state.playing, true);

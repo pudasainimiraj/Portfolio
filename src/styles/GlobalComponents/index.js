@@ -23,6 +23,16 @@ export const Container = styled.div`
   }
 `;
 
+// For a screen reader only.
+export const Hidden = styled.p`
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+`;
+
 export const SectionHeader = styled.div`
   max-width: 720px;
   margin: 0 0 40px;

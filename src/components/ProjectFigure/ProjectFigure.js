@@ -21,7 +21,10 @@ export const MoumentelaScreen = ({ href }) => {
 };
 
 const random = seeded(11);
-const STATIONS = Array.from({ length: 12 }, (_, i) => ({ x: 8 + random() * 70, y: 10 + ((i * 7) % 12) * 9 + random() * 6 }));
+const STATIONS = Array.from({ length: 12 }, (_, i) => ({
+  x: Math.round(8 + random() * 70),
+  y: Math.round(10 + ((i * 7) % 12) * 9 + random() * 6),
+}));
 const CELLS = Array.from({ length: 24 }, (_, i) => ({ x: 356 + (i % 4) * 21, y: 14 + Math.floor(i / 4) * 17 }));
 
 // The route that the project text states: measurements from many stations go through Airflow
@@ -34,7 +37,7 @@ export const OpenAqRoute = () => {
     <Scene ref={figure} role="img" aria-label={openAq.description} data-phase={phase}>
       <svg viewBox="0 0 440 120" aria-hidden="true">
         {STATIONS.map(({ x, y }, i) => (
-          <g key={x}>
+          <g key={i}>
             <path className="route" d={`M${x} ${y} C110 ${y} 110 60 150 60`} />
             <circle className="station" cx={x} cy={y} r="4" />
             <circle
