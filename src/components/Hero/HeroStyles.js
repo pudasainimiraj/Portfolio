@@ -78,9 +78,10 @@ export const Intro = styled.div`
 export const Sub = styled.p`
   max-width: 34ch;
   font-family: ${(props) => props.theme.fonts.title};
-  font-size: 1.625rem;
+  font-size: 1.5rem;
   line-height: 1.35;
   font-weight: 500;
+  text-wrap: balance;
   color: ${(props) => props.theme.colors.textStrong};
 
   @media ${(props) => props.theme.breakpoints.lg} {
@@ -94,9 +95,13 @@ export const Sub = styled.p`
 
 export const Body = styled.p`
   max-width: 65ch;
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.7;
   color: ${(props) => props.theme.colors.text};
+
+  @media ${(props) => props.theme.breakpoints.sm} {
+    font-size: 1.0625rem;
+  }
 `;
 
 export const Actions = styled.div`

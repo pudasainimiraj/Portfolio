@@ -111,7 +111,7 @@ export const Stations = styled.div`
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1.2fr) minmax(0, 1.1fr);
   gap: 8px;
   margin-top: 12px;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.35;
   color: ${(props) => props.theme.colors.textMuted};
 
@@ -135,7 +135,7 @@ export const Stations = styled.div`
 
 export const Caption = styled.p`
   margin-top: 12px;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.35;
   color: ${(props) => props.theme.colors.textMuted};
 `;

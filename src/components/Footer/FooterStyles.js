@@ -6,7 +6,7 @@ export const FooterWrap = styled.footer`
 
 export const FooterGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(max-content, 1fr));
   gap: 32px;
   max-width: 900px;
   padding: 48px 0 32px;

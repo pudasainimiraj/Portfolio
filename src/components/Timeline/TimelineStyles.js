@@ -113,7 +113,7 @@ export const Bar = styled.a`
 
   @media ${(props) => props.theme.breakpoints.lg} {
     padding: 0 10px;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
 
   @media ${phone} {
@@ -163,7 +163,7 @@ export const Years = styled.div`
 export const Year = styled.span`
   position: absolute;
   left: var(--start);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 24px;
   font-variant-numeric: tabular-nums;
   color: ${(props) => props.theme.colors.textMuted};

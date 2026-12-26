@@ -192,7 +192,7 @@ export const Labelled = styled.span`
   padding: 2px 8px;
   border-radius: 6px;
   background: ${(props) => props.theme.colors.accent1};
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: ${(props) => props.theme.colors.background1};
 `;

@@ -73,7 +73,7 @@ export const Option = styled.a`
 
   small {
     flex: none;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     color: ${(props) => props.theme.colors.textMuted};
   }
 

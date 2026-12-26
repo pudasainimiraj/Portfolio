@@ -36,6 +36,7 @@ export const Beside = styled.div`
 `;
 
 export const Description = styled.p`
+  max-width: 65ch;
   font-size: 1rem;
   line-height: 1.6;
   color: ${(props) => props.theme.colors.textMuted};
@@ -49,7 +50,7 @@ export const Metric = styled.p`
   padding: 16px 20px;
   border-radius: 10px;
   background: rgba(254, 197, 118, 0.1);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   /* The same height for a line with a figure and a line without one. */
   line-height: 2.5rem;
   color: ${(props) => props.theme.colors.textStrong};
@@ -64,6 +65,7 @@ export const Metric = styled.p`
 
   @media ${(props) => props.theme.breakpoints.sm} {
     padding: 12px 16px;
+    font-size: 1.0625rem;
     line-height: 2.25rem;
 
     strong {

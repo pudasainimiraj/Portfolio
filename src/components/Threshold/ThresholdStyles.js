@@ -195,7 +195,7 @@ export const Axis = styled.div`
 
 export const Tick = styled.span`
   position: absolute;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   color: ${(props) => props.theme.colors.textMuted};
   transform: translateX(-50%);
@@ -312,6 +312,7 @@ export const Table = styled.details`
 `;
 
 export const Source = styled.p`
+  max-width: 65ch;
   margin-top: 8px;
   font-size: 0.875rem;
   color: ${(props) => props.theme.colors.textMuted};
