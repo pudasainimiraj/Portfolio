@@ -1,8 +1,8 @@
 export default {
   // Display face for headings, a plain readable face for everything else.
   fonts: {
-    title: "'Space Grotesk', 'Helvetica Neue', Arial, sans-serif",
-    main: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+    title: "'Space Grotesk', 'Space Grotesk Fallback', Arial, sans-serif",
+    main: "'Inter', 'Inter Fallback', Arial, sans-serif",
   },
   // One accent colour (amber). Everything else is the page navy and white at four strengths.
   colors: {

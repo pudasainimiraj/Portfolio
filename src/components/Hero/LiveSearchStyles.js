@@ -3,11 +3,9 @@ import styled, { keyframes } from 'styled-components';
 export const Box = styled.div`
   scroll-margin-top: 24px;
   width: 100%;
-  max-width: 880px;
   padding: 24px;
   border-radius: 16px;
   background: ${(props) => props.theme.colors.surface};
-  text-align: left;
 
   @media ${(props) => props.theme.breakpoints.sm} {
     padding: 16px;

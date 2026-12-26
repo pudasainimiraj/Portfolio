@@ -1,7 +1,27 @@
 import { createGlobalStyle } from 'styled-components';
 import { normalize } from 'styled-normalize';
 
+// Arial with the widths of the web fonts, measured on the text of this page. It stands in until the
+// web fonts arrive, so no line breaks in a new place and nothing moves.
+const standIn = (family, weight, local, size, ascent, descent) => `
+  @font-face {
+    font-family: '${family} Fallback';
+    font-weight: ${weight};
+    src: ${local.map((name) => `local('${name}')`).join(', ')};
+    size-adjust: ${size}%;
+    ascent-override: ${ascent}%;
+    descent-override: ${descent}%;
+    line-gap-override: 0%;
+  }
+`;
+const REGULAR = ['Arial', 'ArialMT'];
+const BOLD = ['Arial Bold', 'Arial-BoldMT'];
+
 const GlobalStyles = createGlobalStyle`
+  ${standIn('Inter', '100 500', REGULAR, 106.5, 91.1, 22.5)}
+  ${standIn('Inter', '600 900', BOLD, 101.2, 95.9, 23.7)}
+  ${standIn('Space Grotesk', '100 500', REGULAR, 108.7, 90.2, 26.7)}
+  ${standIn('Space Grotesk', '600 900', BOLD, 101.4, 96.7, 28.6)}
   ${normalize};
 
   * {

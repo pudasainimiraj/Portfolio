@@ -4,7 +4,7 @@ import styled, { css, keyframes } from 'styled-components';
 // width per content type, one heading pattern and one card anatomy.
 
 export const Section = styled.section`
-  padding: 64px 0;
+  padding: 80px 0;
   background: ${({ band, theme }) => (band ? theme.colors.surface : 'transparent')};
 
   @media ${(props) => props.theme.breakpoints.md} {
@@ -14,7 +14,7 @@ export const Section = styled.section`
 
 export const Container = styled.div`
   width: 100%;
-  max-width: ${({ narrow }) => (narrow ? '896px' : '1152px')};
+  max-width: 1152px;
   margin: 0 auto;
   padding: 0 32px;
 
@@ -25,8 +25,7 @@ export const Container = styled.div`
 
 export const SectionHeader = styled.div`
   max-width: 720px;
-  margin: 0 auto 40px;
-  text-align: center;
+  margin: 0 0 40px;
 
   @media ${(props) => props.theme.breakpoints.md} {
     margin-bottom: 32px;
@@ -34,19 +33,19 @@ export const SectionHeader = styled.div`
 `;
 
 export const SectionTitle = styled.h2`
-  font-size: 3rem;
-  line-height: 1.15;
+  font-size: 4rem;
+  line-height: 1.05;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: ${(props) => props.theme.colors.textStrong};
   margin-bottom: 16px;
 
   @media ${(props) => props.theme.breakpoints.md} {
-    font-size: 2.25rem;
+    font-size: 3rem;
   }
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    font-size: 1.875rem;
+    font-size: 2.5rem;
     margin-bottom: 12px;
   }
 `;

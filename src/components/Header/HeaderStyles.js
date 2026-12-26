@@ -19,7 +19,7 @@ export const Bar = styled.header`
 `;
 
 export const Inner = styled.div`
-  max-width: 1400px;
+  max-width: 1152px;
   height: 100%;
   margin: 0 auto;
   padding: 0 32px;

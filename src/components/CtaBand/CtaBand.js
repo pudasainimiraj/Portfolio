@@ -16,9 +16,8 @@ const Band = styled(Section)`
 const Inner = styled.div`
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 32px;
-  text-align: center;
 
   @media ${(props) => props.theme.breakpoints.sm} {
     gap: 24px;
@@ -26,6 +25,7 @@ const Inner = styled.div`
 `;
 
 const Statement = styled.p`
+  max-width: 32ch;
   font-family: ${(props) => props.theme.fonts.title};
   font-size: 2.25rem;
   line-height: 1.25;
@@ -45,7 +45,6 @@ const Statement = styled.p`
 const Actions = styled.div`
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 16px;
   width: 100%;
 
@@ -57,7 +56,7 @@ const Actions = styled.div`
 
 const CtaBand = () => (
   <Band band id="contact">
-    <Container narrow>
+    <Container>
       <Inner>
         <Statement>{cta.line}</Statement>
         <Actions>
