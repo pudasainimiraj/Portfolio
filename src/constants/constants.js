@@ -9,7 +9,7 @@ export const asset = (path) => `${basePath}${path}`;
 export const site = {
   name: 'Miraj Pudasaini',
   location: 'London',
-  url: 'https://pudasainimiraj.github.io/Portfolio',
+  url: 'https://miraj.com.np',
   title: 'Miraj Pudasaini | AI engineer in London',
   description:
     'AI engineer in London. RAG agents and hybrid search over financial time series, and the data pipelines that feed them. Projects with measured results, experience and CV.',

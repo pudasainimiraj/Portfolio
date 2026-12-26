@@ -2,7 +2,7 @@
   "name": "portfolio",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://pudasainimiraj.github.io/Portfolio",
+  "homepage": "https://miraj.com.np",
   "scripts": {
     "dev": "next dev",
     "build": "next build && next export",
