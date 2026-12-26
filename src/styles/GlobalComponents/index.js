@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
 // Shared layout primitives. Sections share one vertical rhythm, one container
 // width per content type, one heading pattern and one card anatomy.
@@ -61,7 +61,27 @@ export const SectionText = styled.p`
   }
 `;
 
+const flash = keyframes`
+  from {
+    outline-color: var(--flash);
+  }
+`;
+
+// A card or a role that a link inside the page points at shows itself for a moment.
+export const arrived = css`
+  scroll-margin-top: 24px;
+
+  &:target {
+    --flash: ${(props) => props.theme.colors.accent1};
+    border-radius: 16px;
+    outline: 2px solid transparent;
+    outline-offset: 8px;
+    animation: ${flash} 1.8s ease-out;
+  }
+`;
+
 export const Card = styled.div`
+  ${arrived}
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -102,6 +122,12 @@ export const Chip = styled.li`
   border-radius: 999px;
   background: ${(props) => props.theme.colors.fillSubtle};
   color: ${(props) => props.theme.colors.textMuted};
+  transition: background 0.3s ease, color 0.3s ease;
+
+  &[data-lit] {
+    background: ${(props) => props.theme.colors.accent1};
+    color: ${(props) => props.theme.colors.background1};
+  }
 `;
 
 export const TextLink = styled.a`

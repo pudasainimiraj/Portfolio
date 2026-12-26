@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 
-import { Card, CardTitle, Chip, ChipList, Container, Kicker, Section, SectionHeader, SectionText, SectionTitle, TextLink } from '../../styles/GlobalComponents';
+import { Card, CardTitle, Container, Kicker, Section, SectionHeader, SectionText, SectionTitle, TextLink } from '../../styles/GlobalComponents';
 import { projects } from '../../constants/constants';
 import { marks } from '../../constants/marks';
+import { slug } from '../../lib/usage.mjs';
 import Blueprint from '../Blueprint/Blueprint';
 import MarkedText from '../MarkedText/MarkedText';
+import SkillChips from '../Skill/SkillChips';
 import Threshold from '../Threshold/Threshold';
 import { Description, Grid, Links, Metric, Sources, WideCard } from './ProjectsStyles';
 
@@ -19,7 +21,7 @@ const Project = ({ project: p }) => {
   const sources = [...description, ...metric].filter((mark) => mark.href);
 
   return (
-    <Card as={(p.steps || Figure) && WideCard}>
+    <Card id={slug(p.title)} as={(p.steps || Figure) && WideCard}>
       <div>
         <CardTitle>{p.title}</CardTitle>
         <Kicker>{p.tagline}</Kicker>
@@ -57,11 +59,7 @@ const Project = ({ project: p }) => {
         </Sources>
       )}
       {Figure && <Figure />}
-      <ChipList aria-label="Stack">
-        {p.tags.map((t) => (
-          <Chip key={t}>{t}</Chip>
-        ))}
-      </ChipList>
+      <SkillChips items={p.tags} />
       {(p.code || p.demo) && (
         <Links>
           {p.code && (

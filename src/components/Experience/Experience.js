@@ -1,8 +1,10 @@
 import React from 'react';
 
-import { Chip, ChipList, Container, Section, SectionHeader, SectionText, SectionTitle } from '../../styles/GlobalComponents';
+import { Container, Section, SectionHeader, SectionText, SectionTitle } from '../../styles/GlobalComponents';
 import { education, experience } from '../../constants/constants';
+import { slug } from '../../lib/usage.mjs';
 import MarkedText from '../MarkedText/MarkedText';
+import SkillChips from '../Skill/SkillChips';
 import { Bullets, Company, Meta, Period, Role, RoleList, RoleTitle, StackRow, SubTitle } from './ExperienceStyles';
 
 const percentages = (text) => (text.match(/\d+%/g) || []).map((figure) => ({ text: figure }));
@@ -17,7 +19,7 @@ const Experience = () => (
 
       <RoleList>
         {experience.map((role) => (
-          <Role key={`${role.title}-${role.company}`}>
+          <Role key={`${role.title}-${role.company}`} id={slug(role.company)}>
             <Meta>
               <RoleTitle>{role.title}</RoleTitle>
               <Company>{role.company}</Company>
@@ -33,11 +35,7 @@ const Experience = () => (
               </Bullets>
               {role.stack.length > 0 && (
                 <StackRow>
-                  <ChipList aria-label="Stack">
-                    {role.stack.map((item) => (
-                      <Chip key={item}>{item}</Chip>
-                    ))}
-                  </ChipList>
+                  <SkillChips items={role.stack} />
                 </StackRow>
               )}
             </div>

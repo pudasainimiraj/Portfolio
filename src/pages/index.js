@@ -4,6 +4,7 @@ import CtaBand from '../components/CtaBand/CtaBand';
 import Experience from '../components/Experience/Experience';
 import Hero from '../components/Hero/Hero';
 import Projects from '../components/Projects/Projects';
+import { SkillProvider } from '../components/Skill/SkillContext';
 import Technologies from '../components/Technologies/Technologies';
 import { Layout } from '../layout/Layout';
 import { site } from '../constants/constants';
@@ -25,9 +26,11 @@ const Home = () => {
         <meta name="twitter:card" content="summary_large_image" />
       </Head>
       <Hero />
-      <Projects />
-      <Technologies />
-      <Experience />
+      <SkillProvider>
+        <Projects />
+        <Technologies />
+        <Experience />
+      </SkillProvider>
       <CtaBand />
     </Layout>
 

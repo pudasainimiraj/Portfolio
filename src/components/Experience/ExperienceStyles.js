@@ -1,5 +1,7 @@
 import styled from 'styled-components';
 
+import { arrived } from '../../styles/GlobalComponents';
+
 export const RoleList = styled.ol`
   display: flex;
   flex-direction: column;
@@ -11,6 +13,7 @@ export const RoleList = styled.ol`
 `;
 
 export const Role = styled.li`
+  ${arrived}
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
   gap: 24px 48px;
