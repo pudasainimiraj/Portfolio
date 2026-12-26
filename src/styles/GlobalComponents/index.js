@@ -55,7 +55,8 @@ export const SectionTitle = styled.h2`
   }
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    font-size: 2.5rem;
+    /* "Experience" also fits a small phone with large browser text. */
+    font-size: min(2.5rem, 15vw);
     margin-bottom: 12px;
   }
 `;

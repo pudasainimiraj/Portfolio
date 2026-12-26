@@ -41,6 +41,7 @@ export const Inner = styled.div`
 
   @media ${(props) => props.theme.breakpoints.sm} {
     padding: 0 16px;
+    gap: 8px;
   }
 `;
 
@@ -52,9 +53,14 @@ export const Brand = styled.a`
   font-family: ${(props) => props.theme.fonts.title};
   font-size: 1.125rem;
   font-weight: 700;
+  /* With large browser text the name takes two lines. */
+  line-height: 1.15;
   letter-spacing: -0.01em;
   color: ${(props) => props.theme.colors.textStrong};
-  white-space: nowrap;
+
+  svg {
+    flex: none;
+  }
 
   /* The smallest phones, and the smallest screens with the section links, have no room for the mark. */
   @media screen and (max-width: 350px), screen and (min-width: 769px) and (max-width: 860px) {

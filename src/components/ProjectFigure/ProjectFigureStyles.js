@@ -115,6 +115,13 @@ export const Stations = styled.div`
   line-height: 1.35;
   color: ${(props) => props.theme.colors.textMuted};
 
+  /* Four names stand below the drawing, also on a phone. */
+  @media ${(props) => props.theme.breakpoints.sm} {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1.15fr) minmax(0, 1.2fr);
+    gap: 6px;
+    font-size: 0.8125rem;
+  }
+
   @media screen and (max-width: 360px) {
     font-size: 0.75rem;
     gap: 4px;

@@ -7,7 +7,7 @@ import MotionSwitch from '../Motion/MotionSwitch';
 import PassageField from '../PassageField/PassageField';
 import LiveSearch from './LiveSearch';
 import LivingName from './LivingName';
-import { Actions, Body, Columns, Front, HeroSection, Intro, Note, Sub, Tertiary } from './HeroStyles';
+import { Actions, Body, Columns, Front, HeroSection, Intro, Note, Sub, Tertiary, WorkLink } from './HeroStyles';
 
 const count = (number) => number.toLocaleString('en-GB');
 
@@ -27,7 +27,7 @@ const Hero = () => {
             <Sub>{hero.headline}</Sub>
             <Body>{hero.body}</Body>
             <Actions>
-              <ButtonLinkSecondary href="#projects">View work</ButtonLinkSecondary>
+              <WorkLink href="#projects">View work</WorkLink>
               <ButtonLinkSecondary href={asset(site.cv)} download>
                 Download CV
               </ButtonLinkSecondary>

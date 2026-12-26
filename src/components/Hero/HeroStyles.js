@@ -1,6 +1,6 @@
 import styled, { keyframes } from 'styled-components';
 
-import { Container } from '../../styles/GlobalComponents';
+import { ButtonLinkSecondary, Container } from '../../styles/GlobalComponents';
 
 export const HeroSection = styled.section`
   position: relative;
@@ -113,6 +113,18 @@ export const Actions = styled.div`
 
   @media ${(props) => props.theme.breakpoints.sm} {
     flex-direction: column;
+  }
+`;
+
+// The amber button of the first screen is "Search". On a phone it is further down, so this link
+// takes the colour there.
+export const WorkLink = styled(ButtonLinkSecondary)`
+  @media ${(props) => props.theme.breakpoints.sm} {
+    &,
+    &:hover {
+      color: ${(props) => props.theme.colors.background1};
+      background: ${(props) => props.theme.colors.accent1};
+    }
   }
 `;
 

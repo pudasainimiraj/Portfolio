@@ -100,7 +100,7 @@ const open = keyframes`
 `;
 
 export const Panel = styled.div`
-  /* After a jump from the palette, the selected skill above the panel is on the screen too. */
+  /* After a jump from the palette, the skills just above the panel are on the screen too. */
   scroll-margin-top: 140px;
   padding: 16px;
   border-radius: 12px;

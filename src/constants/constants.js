@@ -56,7 +56,8 @@ export const projectFigures = {
   // public/images/moumentela-phone.webp, captured from the live app on 26 December 2026.
   moumentela: 'The start page of the Moumentela app on a phone. Opens the live demo.',
   openAq: {
-    labels: ['OpenAQ API', 'Airflow DAGs', 'Repository and unit of work', 'PostgreSQL'],
+    // The soft hyphen lets the last name break where its column is too narrow.
+    labels: ['OpenAQ API', 'Airflow DAGs', 'Repository and unit of work', 'Postgre\u00adSQL'],
     description:
       'Measurements from the OpenAQ API go through Airflow DAGs and a repository and unit-of-work layer into PostgreSQL.',
   },

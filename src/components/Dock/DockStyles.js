@@ -27,7 +27,8 @@ export const Item = styled.a`
   border: 0;
   background: none;
   font-family: inherit;
-  font-size: 0.75rem;
+  /* Larger browser text grows until the five names touch. */
+  font-size: min(0.75rem, 3.75vw);
   line-height: 1;
   font-weight: 500;
   color: ${(props) => props.theme.colors.textMuted};
