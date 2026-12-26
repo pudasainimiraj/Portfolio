@@ -1,13 +1,15 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 
 import { CardTitle, ChipList, Container, Hidden, Section, SectionHeader, SectionText, SectionTitle } from '../../styles/GlobalComponents';
 import { experience, projects, skills } from '../../constants/constants';
 import { evidence } from '../../constants/usage';
-import { placesOf, usedIn } from '../../lib/usage.mjs';
+import { neighbours, placesOf, usedIn } from '../../lib/usage.mjs';
 import { useSkill } from '../Skill/SkillContext';
-import { Grid, Group, Panel, SkillButton } from './TechnologiesStyles';
+import SkillLayers from '../SkillLayers/SkillLayers';
+import { Grid, Group, Groups, Panel, SkillButton } from './TechnologiesStyles';
 
 const places = placesOf(projects, experience);
+const all = skills.flatMap((group) => group.items);
 const summary = (skill) => {
   const count = usedIn(skill, places, evidence).length;
   return `${skill}: used in ${count === 1 ? 'one place' : `${count} places`}`;
@@ -40,6 +42,9 @@ const Used = ({ skill }) => {
 
 const Technologies = () => {
   const [skill, setSkill] = useSkill();
+  // The group that the visitor points at. Its layer gets lighter.
+  const [lifted, setLifted] = useState('');
+  const near = useMemo(() => neighbours(skill, all, places, evidence), [skill]);
   const onKeyDown = (event) => {
     if (event.key === 'Escape') setSkill('');
   };
@@ -54,22 +59,31 @@ const Technologies = () => {
         </SectionHeader>
         {/* Always on the page: a screen reader does not announce a region that arrives with its text. */}
         <Hidden role="status">{skill && summary(skill)}</Hidden>
-        <Grid onKeyDown={onKeyDown}>
-          {skills.map((group) => (
-            <Group key={group.group}>
-              <CardTitle>{group.group}</CardTitle>
-              <ChipList>
-                {group.items.map((item) => (
-                  <li key={item}>
-                    <SkillButton type="button" aria-pressed={item === skill} onClick={() => setSkill(item === skill ? '' : item)}>
-                      {item}
-                    </SkillButton>
-                  </li>
-                ))}
-              </ChipList>
-              {group.items.includes(skill) && <Used skill={skill} />}
-            </Group>
-          ))}
+        <Grid>
+          <SkillLayers groups={skills} lifted={lifted} near={near} />
+          <Groups onKeyDown={onKeyDown}>
+            {skills.map((group) => (
+              <Group
+                key={group.group}
+                onPointerEnter={() => setLifted(group.group)}
+                onPointerLeave={() => setLifted('')}
+                onFocus={() => setLifted(group.group)}
+                onBlur={() => setLifted('')}
+              >
+                <CardTitle>{group.group}</CardTitle>
+                <ChipList>
+                  {group.items.map((item) => (
+                    <li key={item}>
+                      <SkillButton type="button" aria-pressed={item === skill} onClick={() => setSkill(item === skill ? '' : item)}>
+                        {item}
+                      </SkillButton>
+                    </li>
+                  ))}
+                </ChipList>
+                {group.items.includes(skill) && <Used skill={skill} />}
+              </Group>
+            ))}
+          </Groups>
         </Grid>
       </Container>
     </Section>

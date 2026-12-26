@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { placesOf, slug, usedIn } from '../src/lib/usage.mjs';
+import { neighbours, placesOf, slug, usedIn } from '../src/lib/usage.mjs';
 import { constants, ids } from './page.mjs';
 
 const source = readFileSync(new URL('../src/constants/usage.js', import.meta.url), 'utf8');
@@ -34,6 +34,12 @@ test('the match is exact', () => {
   const names = (skill) => usedIn(skill, places, evidence).map((p) => p.name);
   assert.deepEqual(names('Airflow'), ['OpenAQ Data Platform', 'I Tech Care']);
   assert.deepEqual(names('SQL'), ['I Tech Care', 'Zola Analytics']);
+});
+
+test('neighbours share a place with the skill', () => {
+  const near = neighbours('Java', all, places, evidence);
+  assert.deepEqual([...near].sort(), ['AWS', 'Next.js', 'Node.js', 'React', 'Serverless CI/CD', 'Spring Boot']);
+  assert.equal(neighbours('', all, places, evidence).size, 0);
 });
 
 test('every place has a target on the page', () => {

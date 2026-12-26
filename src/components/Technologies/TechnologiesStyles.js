@@ -1,17 +1,21 @@
 import styled, { keyframes } from 'styled-components';
 
+// The picture of the layers beside the groups, or above them on a phone.
 export const Grid = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px 32px;
-
-  @media ${(props) => props.theme.breakpoints.lg} {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 32px 64px;
+  align-items: start;
 
   @media ${(props) => props.theme.breakpoints.md} {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
+`;
+
+export const Groups = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
 `;
 
 export const Group = styled.div`

@@ -7,6 +7,13 @@ export const placesOf = (projects, experience) => [
   ...experience.map((r) => ({ id: slug(r.company), name: r.company, about: `${r.title}, ${r.period}`, skills: r.stack })),
 ];
 
+// The other skills that were used in the same places as `skill`.
+export const neighbours = (skill, skills, places, evidence) => {
+  if (!skill) return new Set();
+  const own = new Set(usedIn(skill, places, evidence).map((place) => place.id));
+  return new Set(skills.filter((s) => s !== skill && usedIn(s, places, evidence).some((place) => own.has(place.id))));
+};
+
 // The places of one skill, each with its proof. The match is exact: "SQL" is not "PostgreSQL".
 export const usedIn = (skill, places, evidence) => {
   const proofs = evidence[skill] || {};
