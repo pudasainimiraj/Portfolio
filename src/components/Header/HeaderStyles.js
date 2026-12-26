@@ -37,6 +37,7 @@ export const Inner = styled.div`
 export const Brand = styled.a`
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   min-height: 44px;
   font-family: ${(props) => props.theme.fonts.title};
   font-size: 1.125rem;
@@ -44,6 +45,13 @@ export const Brand = styled.a`
   letter-spacing: -0.01em;
   color: ${(props) => props.theme.colors.textStrong};
   white-space: nowrap;
+
+  /* The smallest phones have no room for the mark. */
+  @media screen and (max-width: 350px) {
+    svg {
+      display: none;
+    }
+  }
 `;
 
 export const Nav = styled.nav`

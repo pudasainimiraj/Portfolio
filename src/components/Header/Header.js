@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { FiGithub, FiLinkedin, FiSearch } from 'react-icons/fi';
 
 import { asset, sections, site } from '../../constants/constants';
+import { EmblemMark } from '../Emblem/Emblem';
 import { Actions, Bar, Brand, CvLink, IconLink, Inner, Nav, NavLink, SearchButton } from './HeaderStyles';
 
 const Header = ({ active, onSearch }) => {
@@ -19,7 +20,10 @@ const Header = ({ active, onSearch }) => {
     <Bar $scrolled={scrolled}>
       <Inner>
         <Link href="/" passHref>
-          <Brand>{site.name}</Brand>
+          <Brand>
+            <EmblemMark />
+            {site.name}
+          </Brand>
         </Link>
         <Nav aria-label="Sections">
           {sections.map(({ id, name }) => (

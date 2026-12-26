@@ -1,8 +1,9 @@
 import React from 'react';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 import { ButtonLink, ButtonLinkSecondary, Container, Section } from '../../styles/GlobalComponents';
 import { asset, cta, site } from '../../constants/constants';
+import Emblem from '../Emblem/Emblem';
 
 // One contrasting statement band before the footer: a single sentence and the primary action.
 const Band = styled(Section)`
@@ -11,6 +12,13 @@ const Band = styled(Section)`
   @media ${(props) => props.theme.breakpoints.md} {
     padding: 64px 0;
   }
+`;
+
+const Row = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
 `;
 
 const Inner = styled.div`
@@ -54,18 +62,50 @@ const Actions = styled.div`
   }
 `;
 
+const turn = keyframes`
+  from {
+    transform: rotate(-90deg);
+  }
+
+  to {
+    transform: rotate(90deg);
+  }
+`;
+
+const Mark = styled.div`
+  flex: none;
+  width: 380px;
+
+  @media ${(props) => props.theme.breakpoints.lg} {
+    display: none;
+  }
+
+  /* The scroll turns the mark, so it stands still when the visitor stops. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: ${turn} 1s linear both;
+      animation-timeline: view();
+    }
+  }
+`;
+
 const CtaBand = () => (
   <Band band id="contact">
     <Container>
-      <Inner>
-        <Statement>{cta.line}</Statement>
-        <Actions>
-          <ButtonLink href={`mailto:${site.email}`}>{cta.button}</ButtonLink>
-          <ButtonLinkSecondary href={asset(site.cv)} download>
-            Download CV
-          </ButtonLinkSecondary>
-        </Actions>
-      </Inner>
+      <Row>
+        <Inner>
+          <Statement>{cta.line}</Statement>
+          <Actions>
+            <ButtonLink href={`mailto:${site.email}`}>{cta.button}</ButtonLink>
+            <ButtonLinkSecondary href={asset(site.cv)} download>
+              Download CV
+            </ButtonLinkSecondary>
+          </Actions>
+        </Inner>
+        <Mark>
+          <Emblem />
+        </Mark>
+      </Row>
     </Container>
   </Band>
 );
