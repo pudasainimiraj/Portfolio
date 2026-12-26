@@ -3,45 +3,37 @@ import styled, { keyframes } from 'styled-components';
 import { ButtonLinkSecondary, Container } from '../../styles/GlobalComponents';
 
 export const HeroSection = styled.section`
-  display: flex;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: calc(${(props) => props.theme.header.desktop} + 1rem) 0 3rem;
+  position: relative;
+  overflow: hidden;
+  padding: 112px 0 64px;
 
   @media ${(props) => props.theme.breakpoints.md} {
-    min-height: 0;
-    padding: calc(${(props) => props.theme.header.mobile} + 1.75rem) 0 3rem;
+    padding: 98px 0 48px;
   }
 `;
 
-// The name stands at the top of the window and the two columns at its end.
+// The content stands in front of the passage field.
 export const Front = styled(Container)`
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 2rem;
+  position: relative;
   container-type: inline-size;
 `;
 
 // "Miraj Pudasaini" is 6.76em wide at this spacing, and "Pudasaini" is 4.33em. The name fills the
-// window on one line, and on a phone on two lines. "cqw" is the width without the margins; the
-// "vw" line is for a browser that does not know it. In a low window the name leaves room for the
-// text below it.
+// page column on one line, and on a phone on two lines. "cqw" is the width of the column without
+// a scrollbar; the "vw" line is for a browser that does not know it.
 export const Title = styled.h1`
   width: max-content;
   max-width: 100%;
-  white-space: nowrap;
   /* The stem of the "M" stands on the left edge of the text below it. */
   margin: 0 0 0 -0.05em;
-  font-size: min(34vh, calc(88vw / 6.72));
-  font-size: min(34svh, calc(100cqw / 6.72));
+  font-size: min(160px, calc((100vw - 81px) / 6.8));
+  font-size: min(160px, calc(100cqw / 6.8));
   line-height: 0.95;
   font-weight: 700;
   color: ${(props) => props.theme.colors.textStrong};
   cursor: default;
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    white-space: normal;
     font-size: calc((100vw - 49px) / 4.36);
     font-size: calc(100cqw / 4.36);
   }
@@ -65,12 +57,14 @@ export const Letter = styled.span`
 
 export const Columns = styled.div`
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem 5vw;
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 48px 64px;
+  align-items: start;
+  margin-top: 40px;
 
   @media ${(props) => props.theme.breakpoints.lg} {
     grid-template-columns: minmax(0, 1fr);
+    margin-top: 32px;
   }
 `;
 
@@ -78,17 +72,21 @@ export const Intro = styled.div`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 20px;
 `;
 
 export const Sub = styled.p`
-  max-width: 44ch;
+  max-width: 34ch;
   font-family: ${(props) => props.theme.fonts.title};
-  font-size: 1.75rem;
-  line-height: 1.3;
+  font-size: 1.5rem;
+  line-height: 1.35;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  text-wrap: balance;
   color: ${(props) => props.theme.colors.textStrong};
+
+  @media ${(props) => props.theme.breakpoints.lg} {
+    max-width: 48ch;
+  }
 
   @media ${(props) => props.theme.breakpoints.sm} {
     font-size: 1.25rem;
@@ -97,17 +95,21 @@ export const Sub = styled.p`
 
 export const Body = styled.p`
   max-width: 65ch;
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  color: ${(props) => props.theme.colors.textMuted};
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: ${(props) => props.theme.colors.text};
+
+  @media ${(props) => props.theme.breakpoints.sm} {
+    font-size: 1.0625rem;
+  }
 `;
 
 export const Actions = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 12px;
   width: 100%;
-  margin-top: 0.5rem;
+  margin-top: 8px;
 
   @media ${(props) => props.theme.breakpoints.sm} {
     flex-direction: column;
@@ -126,6 +128,13 @@ export const WorkLink = styled(ButtonLinkSecondary)`
   }
 `;
 
+export const Note = styled.p`
+  max-width: 48ch;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: ${(props) => props.theme.colors.textMuted};
+`;
+
 export const Tertiary = styled.p`
   font-size: 1rem;
   color: ${(props) => props.theme.colors.textMuted};
@@ -134,7 +143,6 @@ export const Tertiary = styled.p`
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    overflow-wrap: anywhere;
     text-decoration: underline;
     text-underline-offset: 4px;
 

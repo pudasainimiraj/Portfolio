@@ -3,10 +3,9 @@ import React, { useRef } from 'react';
 import { asset, projectFigures } from '../../constants/constants';
 import { useEntrance } from '../../hooks/useEntrance';
 import { seeded } from '../../lib/random.mjs';
-import PassageField from '../PassageField/PassageField';
-import { Caption, Note, Page, Phone, Scene, Stage, Stations } from './ProjectFigureStyles';
+import { Caption, Page, Phone, Scene, Stations } from './ProjectFigureStyles';
 
-const { lobBook, moumentela, openAq, passages, tweets } = projectFigures;
+const { lobBook, moumentela, openAq, tweets } = projectFigures;
 
 // The real start page of the app. It scrolls in its frame on hover and on focus, and shows a
 // part of it one time when it comes on the screen.
@@ -15,28 +14,18 @@ export const MoumentelaScreen = ({ href }) => {
   const phase = useEntrance(frame);
 
   return (
-    <Stage $ground="paper">
-      <Phone ref={frame} href={href} target="_blank" rel="noopener noreferrer" data-phase={phase}>
-        <img src={asset('/images/moumentela-phone.webp')} width="546" height="5040" alt={moumentela} loading="lazy" decoding="async" />
-      </Phone>
-    </Stage>
+    <Phone ref={frame} href={href} target="_blank" rel="noopener noreferrer" data-phase={phase}>
+      <img src={asset('/images/moumentela-phone.webp')} width="546" height="5040" alt={moumentela} loading="lazy" decoding="async" />
+    </Phone>
   );
 };
 
-// The real index behind the evaluation of ContextTrace.
-export const PassageIndex = () => (
-  <Stage $ground="accent1">
-    <PassageField />
-    <Note>{passages}</Note>
-  </Stage>
-);
-
 // The real order book page of the app. A script sent the orders.
 export const LobBook = () => (
-  <Stage $ground="sky" $note>
-    <Page src={asset('/images/lob-m-e-book.webp')} width="1440" height="1533" alt={lobBook.description} loading="lazy" decoding="async" />
-    <Note>{lobBook.caption}</Note>
-  </Stage>
+  <Page>
+    <img src={asset('/images/lob-m-e-book.webp')} width="960" height="1022" alt={lobBook.description} loading="lazy" decoding="async" />
+    <Caption as="figcaption">{lobBook.caption}</Caption>
+  </Page>
 );
 
 const random = seeded(11);

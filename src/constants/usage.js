@@ -25,12 +25,4 @@ export const evidence = {
   MRR: { ContextTrace: 'https://github.com/pudasainimiraj/ContextTrace/blob/main/docs/EVALUATION.md' },
   'LLM APIs': { Moumentela: 'Gemini drafts the text from the facts you confirmed' },
   'Serverless CI/CD': { 'Green Codes': 'Moved the AWS CI/CD pipeline to serverless' },
-  SQLAlchemy: { 'Zola Analytics': 'the Python, SQLAlchemy, Neo4j and TimescaleDB platform' },
-  ETL: {
-    ContextTrace: 'An incremental, idempotent ETL on Cloudflare Queues',
-    'OpenAQ Data Platform': 'ETL platform for live air-quality data',
-  },
-  'Data modelling': { 'Zola Analytics': 'a dimensional time-series model' },
-  'Azure Data Lake': { 'I Tech Care': 'into Azure Data Lake Storage' },
-  'Cloudflare Queues': { ContextTrace: 'ETL on Cloudflare Queues' },
 };
