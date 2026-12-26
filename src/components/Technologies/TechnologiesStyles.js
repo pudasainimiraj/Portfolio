@@ -1,94 +1,60 @@
 import styled, { keyframes } from 'styled-components';
 
-// The picture of the layers beside the groups, or above them on a phone.
-export const Grid = styled.div`
+// Three groups across the window, one below the other on a phone.
+export const Groups = styled.div`
   display: grid;
-  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
-  gap: 32px 64px;
-  align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem 5vw;
 
-  @media ${(props) => props.theme.breakpoints.md} {
+  @media ${(props) => props.theme.breakpoints.lg} {
     grid-template-columns: minmax(0, 1fr);
   }
 `;
 
-export const Views = styled.div`
-  display: inline-flex;
-  margin-bottom: 32px;
-  border-radius: 999px;
-  background: ${(props) => props.theme.colors.surface};
-
-  label {
-    cursor: pointer;
-  }
-
-  input {
-    position: absolute;
-    opacity: 0;
-  }
-
-  span {
-    display: block;
-    padding: 0 20px;
-    border-radius: 999px;
-    line-height: 44px;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-
-  input:checked + span {
-    background: ${(props) => props.theme.colors.fillHover};
-    color: ${(props) => props.theme.colors.textStrong};
-  }
-
-  input:focus-visible + span {
-    outline: 2px solid ${(props) => props.theme.colors.accent1};
-    outline-offset: 2px;
-  }
-`;
-
-export const Groups = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-`;
-
 export const Group = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  h3 {
+    margin-bottom: 1rem;
+    color: ${(props) => props.theme.colors.accent1};
+  }
+`;
+
+// Two names on each line, and three on a tablet.
+export const List = styled.ul`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(10.5rem, 46%), 1fr));
+  column-gap: 1.5rem;
 `;
 
 export const SkillButton = styled.button`
-  position: relative;
-  min-height: 36px;
-  padding: 0 14px;
+  display: block;
+  width: 100%;
+  min-height: min(2.5rem, 4.8vh);
+  padding: 0;
   border: 0;
-  border-radius: 999px;
-  background: ${(props) => props.theme.colors.fill};
+  background: none;
   font-family: ${(props) => props.theme.fonts.main};
-  font-size: 0.9375rem;
-  line-height: 1.2;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  text-align: left;
   color: ${(props) => props.theme.colors.text};
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
-
-  /* The target reaches half of the space to the next button. */
-  &::after {
-    content: '';
-    position: absolute;
-    inset: -4px;
-  }
+  transition: color 0.2s ease;
 
   @media (hover: hover) {
     &:hover {
-      background: ${(props) => props.theme.colors.fillHover};
-      transform: translateY(-2px);
+      color: ${(props) => props.theme.colors.accent1};
+      text-decoration: underline;
+      text-underline-offset: 5px;
     }
   }
 
   &[aria-pressed='true'] {
-    background: ${(props) => props.theme.colors.accent1};
-    color: ${(props) => props.theme.colors.background1};
+    font-weight: 600;
+    color: ${(props) => props.theme.colors.accent1};
+  }
+
+  @media ${(props) => props.theme.breakpoints.lg} {
+    min-height: 2.75rem;
   }
 `;
 
@@ -101,8 +67,9 @@ const open = keyframes`
 
 export const Panel = styled.div`
   /* After a jump from the palette, the skills just above the panel are on the screen too. */
-  scroll-margin-top: 140px;
-  padding: 16px;
+  scroll-margin-top: 9rem;
+  margin-top: 1rem;
+  padding: 1.25rem;
   border-radius: 12px;
   background: ${(props) => props.theme.colors.surface};
   animation: ${open} 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -116,8 +83,8 @@ export const Panel = styled.div`
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    margin-top: 12px;
-    font-size: 0.875rem;
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
     line-height: 1.5;
     color: ${(props) => props.theme.colors.textMuted};
   }

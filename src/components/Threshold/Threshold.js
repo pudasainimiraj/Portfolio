@@ -9,8 +9,6 @@ import {
   Axis,
   Counter,
   Counters,
-  Figure,
-  Heading,
   Intro,
   Key,
   Legend,
@@ -113,8 +111,7 @@ const Threshold = () => {
   const { right, refused, lost } = counts(evaluation.questions, line);
 
   return (
-    <Figure ref={figure} data-phase={phase} style={{ '--line': `${percent(line)}%` }}>
-      <Heading>{threshold.title}</Heading>
+    <div ref={figure} data-phase={phase} style={{ '--line': `${percent(line)}%` }}>
       <Intro>{threshold.intro}</Intro>
 
       <Legend>
@@ -238,7 +235,7 @@ const Threshold = () => {
           How it was measured
         </a>
       </Source>
-    </Figure>
+    </div>
   );
 };
 

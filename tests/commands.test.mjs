@@ -29,7 +29,7 @@ test('the best match for a few letters is first', () => {
 });
 
 test('the list has every skill, project, role and question, and each target is on the page', () => {
-  assert.equal(commands.length, 8 + 4 + 3 + 34 + 25);
+  assert.equal(commands.length, 8 + 5 + 3 + 53 + 25);
   // The panel of a skill is not in the static page. It arrives when a skill is selected.
   const missing = commands.filter((c) => !c.skill && c.href.startsWith('#') && !ids.includes(c.href.slice(1)));
   assert.deepEqual(missing, []);

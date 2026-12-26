@@ -4,21 +4,21 @@ import styled, { keyframes } from 'styled-components';
 const phone = (props) => props.theme.breakpoints.md;
 
 export const Frame = styled.div`
-  margin-bottom: 64px;
+  margin-bottom: 5rem;
 
   @media ${phone} {
     display: grid;
     grid-template-columns: 44px repeat(2, minmax(0, 1fr));
     gap: 0 12px;
-    margin-bottom: 48px;
+    margin-bottom: 3rem;
   }
 `;
 
 export const Lane = styled.div`
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-columns: 5rem minmax(0, 1fr);
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: 0.5rem;
 
   @media ${phone} {
     grid-template-columns: minmax(0, 1fr);
@@ -34,7 +34,7 @@ export const LaneName = styled.p`
 
 export const Track = styled.ol`
   position: relative;
-  height: 52px;
+  height: 3.5rem;
   /* The arrow of the open entry ends at the margin of the page. */
   margin-right: 14px;
 
@@ -63,13 +63,13 @@ export const Bar = styled.a`
   width: calc(var(--long) - 2px);
   display: flex;
   align-items: center;
-  padding: 0 14px;
+  padding: 0 1rem;
   border-radius: 8px;
   background: ${(props) => props.theme.colors.line};
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.25;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   color: ${(props) => props.theme.colors.textStrong};
   transition: background 0.2s ease, color 0.2s ease;
 
@@ -149,8 +149,8 @@ export const Bar = styled.a`
 
 export const Years = styled.div`
   position: relative;
-  height: 24px;
-  margin: 4px 14px 0 72px;
+  height: 1.5rem;
+  margin: 0.25rem 14px 0 5rem;
 
   @media ${phone} {
     grid-row: 1;
@@ -163,8 +163,8 @@ export const Years = styled.div`
 export const Year = styled.span`
   position: absolute;
   left: var(--start);
-  font-size: 0.875rem;
-  line-height: 24px;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
   font-variant-numeric: tabular-nums;
   color: ${(props) => props.theme.colors.textMuted};
 

@@ -1,6 +1,6 @@
 # Portfolio
 
-The personal site of Miraj Pudasaini, an AI engineer in London. It is a one-page Next.js 12 site with styled-components, exported as static HTML and served from GitHub Pages at https://pudasainimiraj.github.io/Portfolio/. Every line of text on the page comes from one file, `src/constants/constants.js`, so a content change never touches a component.
+The personal site of Miraj Pudasaini, an AI engineer in London. It is a one-page Next.js 12 site with styled-components, exported as static HTML. DigitalOcean builds `main` on each push and serves the site at https://miraj.com.np. Every line of text on the page comes from one file, `src/constants/constants.js`, so a content change never touches a component.
 
 ## Run it
 

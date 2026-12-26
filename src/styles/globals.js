@@ -30,6 +30,9 @@ const GlobalStyles = createGlobalStyle`
     padding: 0;
   }
   html {
+    /* The text grows with the window, so the content fills a large screen. It never gets smaller
+       than the text size that the visitor chose in the browser. */
+    font-size: clamp(100%, 50% + min(0.55vw, 1vh), 150%);
     scroll-behavior: smooth;
     scroll-padding-top: ${(props) => props.theme.header.desktop};
 

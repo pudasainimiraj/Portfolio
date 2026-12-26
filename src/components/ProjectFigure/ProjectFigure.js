@@ -3,9 +3,10 @@ import React, { useRef } from 'react';
 import { asset, projectFigures } from '../../constants/constants';
 import { useEntrance } from '../../hooks/useEntrance';
 import { seeded } from '../../lib/random.mjs';
-import { Caption, Phone, Scene, Stations } from './ProjectFigureStyles';
+import PassageField from '../PassageField/PassageField';
+import { Caption, Note, Page, Phone, Scene, Stage, Stations } from './ProjectFigureStyles';
 
-const { moumentela, openAq, tweets } = projectFigures;
+const { lobBook, moumentela, openAq, passages, tweets } = projectFigures;
 
 // The real start page of the app. It scrolls in its frame on hover and on focus, and shows a
 // part of it one time when it comes on the screen.
@@ -14,11 +15,29 @@ export const MoumentelaScreen = ({ href }) => {
   const phase = useEntrance(frame);
 
   return (
-    <Phone ref={frame} href={href} target="_blank" rel="noopener noreferrer" data-phase={phase}>
-      <img src={asset('/images/moumentela-phone.webp')} width="546" height="5040" alt={moumentela} loading="lazy" decoding="async" />
-    </Phone>
+    <Stage $ground="paper">
+      <Phone ref={frame} href={href} target="_blank" rel="noopener noreferrer" data-phase={phase}>
+        <img src={asset('/images/moumentela-phone.webp')} width="546" height="5040" alt={moumentela} loading="lazy" decoding="async" />
+      </Phone>
+    </Stage>
   );
 };
+
+// The real index behind the evaluation of ContextTrace.
+export const PassageIndex = () => (
+  <Stage $ground="accent1">
+    <PassageField />
+    <Note>{passages}</Note>
+  </Stage>
+);
+
+// The real order book page of the app. A script sent the orders.
+export const LobBook = () => (
+  <Stage $ground="sky" $note>
+    <Page src={asset('/images/lob-m-e-book.webp')} width="1440" height="1533" alt={lobBook.description} loading="lazy" decoding="async" />
+    <Note>{lobBook.caption}</Note>
+  </Stage>
+);
 
 const random = seeded(11);
 const STATIONS = Array.from({ length: 12 }, (_, i) => ({
