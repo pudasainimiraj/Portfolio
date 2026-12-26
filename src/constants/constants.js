@@ -51,6 +51,27 @@ export const live = {
   recorded: 'Or pick a question. These answers were recorded on 15 October 2026.',
 };
 
+// The figure in the ContextTrace card. It reads src/data/evaluation.json.
+export const threshold = {
+  title: 'When should ContextTrace refuse to answer?',
+  intro:
+    'Each mark is the best score of one recorded question. Move the line: below it, ContextTrace gives no answer.',
+  answerable: '20 questions that the discussions answer',
+  unanswerable: '5 questions that they do not answer',
+  slider: 'Refuse below this score',
+  hint: 'Point at a mark to read its question.',
+  // The service shows nothing below 0.70 and marks an answer as weak below 0.80.
+  today: 0.7,
+  presets: [
+    { at: 0.7, text: 'Today: 0.70' },
+    { at: 0.8, text: 'Weak below: 0.80' },
+    { at: 0.813, text: 'Refuse all five: 0.813' },
+  ],
+  table: 'Show the 25 questions as a table',
+  source:
+    'Recorded on 15 October 2026. The line is explored on the same 25 questions, so this is not a tuned result.',
+};
+
 export const cta = {
   line: 'Hiring an AI engineer who ships retrieval systems with evals, and the pipelines behind them?',
   button: 'Email me',
