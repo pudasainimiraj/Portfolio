@@ -51,6 +51,8 @@ const GlobalStyles = createGlobalStyle`
     *, *::before, *::after {
       transition-duration: 0.01ms !important;
       animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
     }
   }
 `;

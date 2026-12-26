@@ -39,6 +39,8 @@ export const live = {
   caption:
     'ContextTrace is my retrieval service over GitHub issues and pull requests. Hit@3 0.65 and thread Hit@5 0.95 on a frozen 25-question set; the keyword baseline scores 0.05.',
   evaluation: 'https://github.com/pudasainimiraj/ContextTrace/blob/main/docs/EVALUATION.md',
+  // The answers come from the evaluation run of that day; see src/data/recordedAnswers.json.
+  recorded: 'Or pick a question. These answers were recorded on 15 October 2026.',
 };
 
 export const cta = {

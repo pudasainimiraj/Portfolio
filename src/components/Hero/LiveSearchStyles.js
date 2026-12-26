@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 export const Box = styled.div`
   width: 100%;
@@ -94,10 +94,53 @@ export const Submit = styled.button`
   }
 `;
 
+export const Recorded = styled.div`
+  margin-top: 16px;
+  font-size: 0.875rem;
+  color: ${(props) => props.theme.colors.textMuted};
+`;
+
+export const QuestionList = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+`;
+
+export const Question = styled.button`
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: ${(props) => props.theme.colors.fillSubtle};
+  font-family: ${(props) => props.theme.fonts.main};
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-align: left;
+  color: ${(props) => props.theme.colors.text};
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      background: ${(props) => props.theme.colors.fillHover};
+    }
+  }
+
+  &[aria-pressed='true'] {
+    background: ${(props) => props.theme.colors.accent1};
+    color: ${(props) => props.theme.colors.background1};
+  }
+`;
+
 export const Message = styled.p`
   margin-top: 16px;
   font-size: 1rem;
-  color: ${(props) => props.theme.colors.textMuted};
+  color: ${(props) => props.theme.colors.textStrong};
+
+  &:empty {
+    margin: 0;
+  }
 `;
 
 export const ResultList = styled.ol`
@@ -107,7 +150,24 @@ export const ResultList = styled.ol`
   margin-top: 16px;
 `;
 
+const arrive = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+`;
+
 export const Result = styled.li`
+  animation: ${arrive} 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+
+  &:nth-child(2) {
+    animation-delay: 0.07s;
+  }
+
+  &:nth-child(3) {
+    animation-delay: 0.14s;
+  }
+
   padding: 16px;
   border-radius: 12px;
   background: ${(props) => props.theme.colors.background1};
@@ -125,6 +185,17 @@ export const ResultTitle = styled.a`
       color: ${(props) => props.theme.colors.accent1};
     }
   }
+`;
+
+export const Labelled = styled.span`
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: ${(props) => props.theme.colors.accent1};
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: ${(props) => props.theme.colors.background1};
 `;
 
 export const ResultMeta = styled.p`

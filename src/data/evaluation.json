@@ -1,0 +1,30 @@
+{
+  "recorded": "2026-10-15",
+  "questions": [
+    {"id":"q01","repo":"p-queue","question":"How do I wait until every task I added to the queue has finished?","answerable":true,"score":0.804758,"rank":null},
+    {"id":"q02","repo":"p-queue","question":"What is the difference between onEmpty and onIdle, and why do they return promises instead of events?","answerable":true,"score":0.903918,"rank":2},
+    {"id":"q03","repo":"p-queue","question":"If one task throws, does p-queue stop processing the rest of the queue?","answerable":true,"score":0.838622,"rank":null},
+    {"id":"q04","repo":"p-queue","question":"How do I run at most N tasks per second, like a rate limit, with p-queue?","answerable":true,"score":0.806882,"rank":null},
+    {"id":"q05","repo":"p-queue","question":"Can I change the concurrency of a queue after it has been created?","answerable":true,"score":0.815599,"rank":null},
+    {"id":"q06","repo":"p-queue","question":"How do I apply backpressure so the queue does not grow without bound before I add more tasks?","answerable":true,"score":0.80639,"rank":null},
+    {"id":"q07","repo":"p-queue","question":"Can I change the priority of a task that is already waiting in the queue?","answerable":true,"score":0.825948,"rank":3},
+    {"id":"q08","repo":"p-queue","question":"When I abort a task with an AbortSignal, is it removed from the queue?","answerable":true,"score":0.889874,"rank":4},
+    {"id":"q09","repo":"p-limit","question":"Can I limit the concurrency of a single function instead of wrapping every call with limit()?","answerable":true,"score":0.875689,"rank":1},
+    {"id":"q10","repo":"p-limit","question":"What happens to promises that are still waiting when I call clearQueue()?","answerable":true,"score":0.909606,"rank":1},
+    {"id":"q11","repo":"p-limit","question":"Is it safe to call the same limiter recursively from inside a limited task?","answerable":true,"score":0.819822,"rank":2},
+    {"id":"q12","repo":"p-limit","question":"Can I change the concurrency limit of a limiter at runtime?","answerable":true,"score":0.878832,"rank":1},
+    {"id":"q13","repo":"p-limit","question":"Why does p-limit v5 fail with \"Cannot resolve '#async_hooks'\" in Next.js, esbuild or tsx?","answerable":true,"score":0.877128,"rank":null},
+    {"id":"q14","repo":"p-limit","question":"Does the function passed to limit() run synchronously when there is free capacity?","answerable":true,"score":0.829478,"rank":1},
+    {"id":"q15","repo":"p-limit","question":"Is there a built-in way to map over an array with the limiter, like Promise.all with a concurrency limit?","answerable":true,"score":0.849271,"rank":3},
+    {"id":"q16","repo":"yocto-queue","question":"Is yocto-queue actually faster than using a plain array as a queue?","answerable":true,"score":0.827755,"rank":1},
+    {"id":"q17","repo":"yocto-queue","question":"Does iterating over the queue remove the items, and how do I drain it instead?","answerable":true,"score":0.885479,"rank":1},
+    {"id":"q18","repo":"yocto-queue","question":"Can I use yocto-queue from CommonJS with require, or under Jest?","answerable":true,"score":0.812626,"rank":1},
+    {"id":"q19","repo":"p-defer","question":"Is p-defer still needed now that Promise.withResolvers exists?","answerable":true,"score":0.866217,"rank":1},
+    {"id":"q20","repo":"p-defer","question":"Why does requiring p-defer v4 fail with \"Must use import to load ES Module\"?","answerable":true,"score":0.87974,"rank":1},
+    {"id":"q21","repo":"p-limit","question":"Can p-limit distribute tasks across worker threads or multiple processes?","answerable":false,"score":0.812758,"rank":null},
+    {"id":"q22","repo":"p-queue","question":"Does p-queue persist its tasks to Redis or disk so they survive a restart?","answerable":false,"score":0.796885,"rank":null},
+    {"id":"q23","repo":"yocto-queue","question":"How do I configure yocto-queue to order items by priority?","answerable":false,"score":0.701953,"rank":null},
+    {"id":"q24","repo":"p-defer","question":"How do I use p-defer together with Python's asyncio?","answerable":false,"score":0.763141,"rank":null},
+    {"id":"q25","repo":"p-queue","question":"What Kubernetes resource limits should I set for pods that run p-queue?","answerable":false,"score":0.762605,"rank":null}
+  ]
+}
