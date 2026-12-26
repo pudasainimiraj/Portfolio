@@ -6,30 +6,29 @@ import { marks } from '../../constants/marks';
 import { slug } from '../../lib/usage.mjs';
 import Blueprint from '../Blueprint/Blueprint';
 import MarkedText from '../MarkedText/MarkedText';
+import { MoumentelaScreen, OpenAqRoute, TweetSample } from '../ProjectFigure/ProjectFigure';
 import RetrievalPath from '../RetrievalPath/RetrievalPath';
 import SkillChips from '../Skill/SkillChips';
 import Threshold from '../Threshold/Threshold';
-import { Description, Grid, Links, Metric, Sources, WideCard } from './ProjectsStyles';
+import { Beside, Description, Grid, Links, Metric, Sources, Stack, WideCard } from './ProjectsStyles';
 
-const ContextTraceFigures = () => (
-  <>
-    <RetrievalPath />
-    <Threshold />
-  </>
-);
+// The picture of each project. A wide project gets the full width of the page.
+const FIGURES = {
+  Moumentela: { wide: true, Screen: MoumentelaScreen },
+  ContextTrace: { wide: true, Below: [RetrievalPath, Threshold] },
+  'OpenAQ Data Platform': { Below: [OpenAqRoute] },
+  Frameprov: { Below: [TweetSample] },
+};
 
-const FIGURES = { ContextTrace: ContextTraceFigures };
-
-// A project with steps or with a figure gets a full-width card.
 const Project = ({ project: p }) => {
-  const Figure = FIGURES[p.title];
+  const { wide, Screen, Below = [] } = FIGURES[p.title] || {};
   // The source that the visitor points at, in the text or in the list.
   const [lit, setLit] = useState('');
   const { description = [], metric = [] } = marks[p.title] || {};
   const sources = [...description, ...metric].filter((mark) => mark.href);
 
-  return (
-    <Card id={slug(p.title)} as={(p.steps || Figure) && WideCard}>
+  const text = (
+    <Stack>
       <div>
         <CardTitle>{p.title}</CardTitle>
         <Kicker>{p.tagline}</Kicker>
@@ -37,7 +36,6 @@ const Project = ({ project: p }) => {
       <Description>
         <MarkedText text={p.description} marks={description} lit={lit} onLit={setLit} />
       </Description>
-      {p.steps && <Blueprint steps={p.steps} passes={p.passes} />}
       {p.metric && (
         <Metric>
           <MarkedText text={p.metric} marks={metric} lit={lit} onLit={setLit} />
@@ -66,7 +64,23 @@ const Project = ({ project: p }) => {
           </ol>
         </Sources>
       )}
-      {Figure && <Figure />}
+    </Stack>
+  );
+
+  return (
+    <Card id={slug(p.title)} as={wide && WideCard}>
+      {Screen ? (
+        <Beside>
+          {text}
+          <Screen href={p.demo} />
+        </Beside>
+      ) : (
+        text
+      )}
+      {p.steps && <Blueprint steps={p.steps} passes={p.passes} />}
+      {Below.map((Figure, i) => (
+        <Figure key={i} />
+      ))}
       <SkillChips items={p.tags} />
       {(p.code || p.demo) && (
         <Links>

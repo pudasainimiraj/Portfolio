@@ -8,7 +8,7 @@ export const Grid = styled.div`
   gap: 24px;
 
   @media ${(props) => props.theme.breakpoints.md} {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 
@@ -16,8 +16,26 @@ export const WideCard = styled(Card)`
   grid-column: 1 / -1;
 `;
 
-export const Description = styled.p`
+export const Stack = styled.div`
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  gap: 16px;
+`;
+
+// The project text with its picture at the right, or below the text on a phone.
+export const Beside = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px 56px;
+  align-items: start;
+
+  @media ${(props) => props.theme.breakpoints.md} {
+    grid-template-columns: minmax(0, 1fr);
+  }
+`;
+
+export const Description = styled.p`
   font-size: 1rem;
   line-height: 1.6;
   color: ${(props) => props.theme.colors.textMuted};

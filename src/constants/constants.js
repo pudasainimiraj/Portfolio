@@ -51,6 +51,21 @@ export const live = {
   recorded: 'Or pick a question. These answers were recorded on 15 October 2026.',
 };
 
+// Texts of the project pictures.
+export const projectFigures = {
+  // public/images/moumentela-phone.webp, captured from the live app on 26 December 2026.
+  moumentela: 'The start page of the Moumentela app on a phone. Opens the live demo.',
+  openAq: {
+    labels: ['OpenAQ API', 'Airflow DAGs', 'Repository and unit of work', 'PostgreSQL'],
+    description:
+      'Measurements from the OpenAQ API go through Airflow DAGs and a repository and unit-of-work layer into PostgreSQL.',
+  },
+  tweets: {
+    caption: 'A sample of 100 tweets, read one by one',
+    description: 'A sample of 100 tweets on one topic. Each tweet is read in turn.',
+  },
+};
+
 // The drawing of the two paths through ContextTrace. Each label is one or two lines.
 export const retrievalPath = {
   title: 'How a comment becomes an answer',
