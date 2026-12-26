@@ -110,6 +110,39 @@ export const projects = [
         text: 'Your tap on an answer is the approval. The server checks a digest of the exact value you saw, and a database constraint rejects a confirmed fact without one. Row-level security covers all 29 tables of user data.',
       },
     ],
+    // The real routes through the steps above (0 is Queue); see docs/sequence.md in the repo.
+    passes: [
+      {
+        name: 'A question',
+        stops: [
+          { step: 0, text: 'You name a goal. The work to ask a question about it waits in the queue.' },
+          { step: 1, text: 'You open the app. Your request takes the work under a lease.' },
+          { step: 2, text: 'The workflow asks the model for a question about the goal.' },
+          { step: 3, text: 'The server checks your consent and the limits. Then the model writes the question.' },
+          { step: 5, text: 'You tap an answer. The tap confirms the fact, and the next nudge can use it.' },
+        ],
+      },
+      {
+        name: 'A draft that fails',
+        stops: [
+          { step: 0, text: 'A nudge is due. It waits in the queue.' },
+          { step: 1, text: 'Your next visit takes the work under a lease.' },
+          { step: 2, text: 'The workflow reads the facts that you confirmed.' },
+          { step: 3, text: 'The model writes one draft.' },
+          { step: 4, outcome: 'refused', text: 'The gate refuses the draft. It is stored with its reasons, and you get no nudge.' },
+        ],
+      },
+      {
+        name: 'A draft that passes',
+        stops: [
+          { step: 0, text: 'The next nudge is due. It waits in the queue.' },
+          { step: 1, text: 'Your next visit takes the work under a lease.' },
+          { step: 2, text: 'The workflow reads the facts that you confirmed.' },
+          { step: 3, text: 'The model writes one draft.' },
+          { step: 4, outcome: 'passed', text: 'The draft passes every rule, and you get the nudge.' },
+        ],
+      },
+    ],
     // Measured on 2026-12-22 on a local copy with the limits of the free plan; see docs/evidence/ig-31-2026-12-22.md in the repo.
     metric:
       'Load test: 20 new users in the same second with no errors, and 39 seconds for the slowest first question (simulated free hosting plan, stand-in model). About 600 automated tests, and CI blocks a change if any of 30 scripted AI scenarios fails.',

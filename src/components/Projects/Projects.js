@@ -2,8 +2,9 @@ import React from 'react';
 
 import { Card, CardTitle, Chip, ChipList, Container, Kicker, Section, SectionHeader, SectionText, SectionTitle, TextLink } from '../../styles/GlobalComponents';
 import { projects } from '../../constants/constants';
+import Blueprint from '../Blueprint/Blueprint';
 import Threshold from '../Threshold/Threshold';
-import { Description, Grid, Links, Metric, Step, Steps, StepsTitle, WideCard } from './ProjectsStyles';
+import { Description, Grid, Links, Metric, WideCard } from './ProjectsStyles';
 
 const FIGURES = { ContextTrace: Threshold };
 
@@ -18,19 +19,7 @@ const Project = ({ project: p }) => {
         <Kicker>{p.tagline}</Kicker>
       </div>
       <Description>{p.description}</Description>
-      {p.steps && (
-        <div>
-          <StepsTitle>How it works</StepsTitle>
-          <Steps>
-            {p.steps.map((s) => (
-              <Step key={s.name}>
-                <strong>{s.name}</strong>
-                <p>{s.text}</p>
-              </Step>
-            ))}
-          </Steps>
-        </div>
-      )}
+      {p.steps && <Blueprint steps={p.steps} passes={p.passes} />}
       {p.metric && <Metric>{p.metric}</Metric>}
       {Figure && <Figure />}
       <ChipList aria-label="Stack">

@@ -3,7 +3,11 @@ import { readFileSync } from 'node:fs';
 
 export const html = readFileSync(new URL('../out/index.html', import.meta.url), 'utf8');
 
-const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+// constants.js is an ES module in a package without "type": "module", so Node needs a data URL.
+const source = readFileSync(new URL('../src/constants/constants.js', import.meta.url), 'utf8');
+export const constants = await import(`data:text/javascript,${encodeURIComponent(source)}`);
+
+const ENTITIES ={ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 const decode = (s) =>
   s
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))

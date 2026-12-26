@@ -16,6 +16,8 @@ export default {
     fillHover: "rgba(255, 255, 255, 0.14)",
     // Input and select edges: 3.58:1 against surface (WCAG 1.4.11 needs 3:1).
     border: "rgba(255, 255, 255, 0.4)",
+    // Lines and markers in the figures: opaque, so that a line ends at the edge of its marker.
+    line: "#2A3347",
     // Marks in the figures. The pair is safe for colour-blind readers (OKLab distance 27).
     right: "#D58A1B",
     miss: "#4B8FE8",
