@@ -17,9 +17,9 @@ const Canvas = styled.canvas`
   mask-image: linear-gradient(#000 85%, transparent);
 `;
 
-// The free space around the text, the buttons and the mark, in pixels.
+// The free space around the text and the buttons, in pixels.
 const PAD = 14;
-const STREAKS = 4;
+const STREAKS = 2;
 // A streak has parts that get weaker to its end.
 const PARTS = 4;
 

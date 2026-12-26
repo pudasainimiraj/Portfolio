@@ -1,19 +1,56 @@
 import styled, { keyframes } from 'styled-components';
 
-const peek = keyframes`
-  45%, 60% { transform: translateY(-300px); }
+// The picture of a project on a flat ground. It fills its half of the window to the edge.
+export const Stage = styled.figure`
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: ${({ $note }) => ($note ? '6rem 2rem 4.5rem' : '2rem')};
+  background: ${({ theme, $ground }) => theme.colors[$ground]};
+  color: ${(props) => props.theme.colors.background1};
+
+  @media ${(props) => props.theme.breakpoints.lg} {
+    min-height: 36rem;
+    padding: 3rem 1rem ${({ $note }) => ($note ? '4.5rem' : '3rem')};
+  }
+
+  @media ${(props) => props.theme.breakpoints.sm} {
+    min-height: 30rem;
+  }
 `;
 
+export const Note = styled.figcaption`
+  position: absolute;
+  bottom: 1.5rem;
+  left: 0;
+  width: 100%;
+  padding: 0 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+`;
+
+const peek = keyframes`
+  45%, 60% { transform: translateY(calc(var(--screen) * -0.68)); }
+`;
+
+// The phone is as high as the window allows.
 export const Phone = styled.a`
-  --screen: 440px;
+  --screen: min(38rem, 62vh);
+  --screen: min(38rem, 62svh);
   display: block;
   box-sizing: content-box;
-  width: 236px;
-  max-width: calc(100% - 16px);
+  width: calc(var(--screen) * 0.536);
   height: var(--screen);
   overflow: hidden;
-  border: 8px solid ${(props) => props.theme.colors.line};
-  border-radius: 34px;
+  border: 0.5rem solid ${(props) => props.theme.colors.background1};
+  border-radius: 2.25rem;
+
+  @media ${(props) => props.theme.breakpoints.lg} {
+    --screen: min(28rem, 130vw);
+  }
 
   img {
     display: block;
@@ -37,17 +74,13 @@ export const Phone = styled.a`
 `;
 
 // A page of an app on a computer, in the frame of the phone.
-export const Page = styled.figure`
-  width: 436px;
-  max-width: 100%;
-
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 8px solid ${(props) => props.theme.colors.line};
-    border-radius: 16px;
-  }
+export const Page = styled.img`
+  display: block;
+  width: min(100%, 36rem, 66vh);
+  width: min(100%, 36rem, 66svh);
+  height: auto;
+  border: 0.5rem solid ${(props) => props.theme.colors.background1};
+  border-radius: 1rem;
 `;
 
 const travel = keyframes`

@@ -55,6 +55,7 @@ export const live = {
 export const projectFigures = {
   // public/images/moumentela-phone.webp, captured from the live app on 26 December 2026.
   moumentela: 'The start page of the Moumentela app on a phone. Opens the live demo.',
+  passages: 'Each point is one of the 1,978 passages in the evaluation index of 15 October 2026.',
   // public/images/lob-m-e-book.webp, captured on 26 December 2026 from a local run of commit 618b71b.
   lobBook: {
     description: 'The order book page of lob-m-e. It lists the best prices to buy and to sell, each with its quantity.',
@@ -309,14 +310,18 @@ export const skills = [
       'Hit@k',
       'MRR',
       'LLM APIs',
+      'LangGraph',
+      'MCP',
+      'Gemini',
+      'NLTK',
     ],
   },
   {
     group: 'Data',
-    items: ['Python', 'SQL', 'Airflow', 'Dagster', 'Databricks', 'Spark', 'Azure', 'AWS', 'Snowflake', 'PostgreSQL', 'TimescaleDB', 'Neo4j'],
+    items: ['Python', 'SQL', 'Airflow', 'Dagster', 'Databricks', 'Spark', 'Azure', 'AWS', 'Snowflake', 'PostgreSQL', 'TimescaleDB', 'Neo4j', 'Pandas', 'SQLAlchemy', 'Kafka', 'ETL', 'Data modelling', 'Azure Data Lake'],
   },
   {
     group: 'Software',
-    items: ['TypeScript', 'React', 'Next.js', 'Node.js', 'Java', 'Spring Boot', 'Docker', 'Cloudflare Workers', 'Supabase', 'Serverless CI/CD'],
+    items: ['TypeScript', 'React', 'Next.js', 'Node.js', 'Java', 'Spring Boot', 'Docker', 'Cloudflare Workers', 'Supabase', 'Serverless CI/CD', 'FastAPI', 'C++20', 'CMake', 'WebSocket', 'Tailwind CSS', 'PWA', 'pytest', 'Cloudflare Queues', 'Twitter API'],
   },
 ];

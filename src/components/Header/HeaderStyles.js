@@ -25,10 +25,9 @@ export const Bar = styled.header`
 `;
 
 export const Inner = styled.div`
-  max-width: 1152px;
   height: 100%;
-  margin: 0 auto;
-  padding: 0 32px;
+  margin: 0;
+  padding: 0 ${(props) => props.theme.gutter};
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -40,7 +39,6 @@ export const Inner = styled.div`
   }
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    padding: 0 16px;
     gap: 8px;
   }
 `;

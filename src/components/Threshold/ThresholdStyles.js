@@ -1,11 +1,8 @@
 import styled, { css, keyframes } from 'styled-components';
 
-export const Heading = styled.h4`
-  font-size: 1.125rem;
-  line-height: 1.3;
-  font-weight: 700;
-  color: ${(props) => props.theme.colors.textStrong};
-`;
+import { Pill } from '../../styles/GlobalComponents';
+
+export const Preset = Pill;
 
 export const Intro = styled.p`
   max-width: 65ch;
@@ -220,30 +217,6 @@ export const Presets = styled.div`
   margin-top: 8px;
 `;
 
-export const Preset = styled.button`
-  min-height: 40px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 999px;
-  background: ${(props) => props.theme.colors.fill};
-  font-family: ${(props) => props.theme.fonts.main};
-  font-size: 0.9375rem;
-  color: ${(props) => props.theme.colors.text};
-  cursor: pointer;
-  transition: background 0.2s ease;
-
-  @media (hover: hover) {
-    &:hover {
-      background: ${(props) => props.theme.colors.fillHover};
-    }
-  }
-
-  &[aria-pressed='true'] {
-    background: ${(props) => props.theme.colors.accent1};
-    color: ${(props) => props.theme.colors.background1};
-  }
-`;
-
 export const Counters = styled.ul`
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -323,6 +296,3 @@ export const Source = styled.p`
   }
 `;
 
-export const Figure = styled.div`
-  padding: 24px 0 8px;
-`;

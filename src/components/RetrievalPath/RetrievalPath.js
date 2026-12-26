@@ -3,7 +3,7 @@ import React, { useRef, useState } from 'react';
 import { retrievalPath } from '../../constants/constants';
 import { useEntrance } from '../../hooks/useEntrance';
 import { nearest, seeded } from '../../lib/random.mjs';
-import { Again, Figure, Head, Scene, Title } from './RetrievalPathStyles';
+import { Again, Scene } from './RetrievalPathStyles';
 
 const { labels } = retrievalPath;
 
@@ -131,18 +131,15 @@ const RetrievalPath = () => {
   const [run, setRun] = useState(0);
 
   return (
-    <Figure ref={figure}>
-      <Head>
-        <Title>{retrievalPath.title}</Title>
-        <Again type="button" onClick={() => setRun(run + 1)}>
-          {retrievalPath.again}
-        </Again>
-      </Head>
+    <div ref={figure}>
       <Scene key={run} role="img" aria-label={retrievalPath.description} data-phase={run > 0 ? 'play' : phase}>
         <Drawing {...WIDE} />
         <Drawing {...TALL} />
       </Scene>
-    </Figure>
+      <Again type="button" onClick={() => setRun(run + 1)}>
+        {retrievalPath.again}
+      </Again>
+    </div>
   );
 };
 

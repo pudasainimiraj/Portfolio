@@ -1,21 +1,21 @@
 import styled, { keyframes } from 'styled-components';
 
 export const Box = styled.div`
-  scroll-margin-top: 24px;
+  scroll-margin-top: 1.5rem;
   width: 100%;
-  padding: 24px;
+  padding: 1.5rem;
   border-radius: 16px;
   background: ${(props) => props.theme.colors.surface};
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    padding: 16px;
+    padding: 1rem;
   }
 `;
 
 export const Form = styled.form`
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0.75rem;
 `;
 
 export const Label = styled.label`
@@ -26,7 +26,7 @@ export const Label = styled.label`
 
 export const Field = styled.div`
   display: flex;
-  gap: 12px;
+  gap: 0.75rem;
 
   @media ${(props) => props.theme.breakpoints.sm} {
     flex-direction: column;
@@ -34,7 +34,7 @@ export const Field = styled.div`
 `;
 
 const control = (props) => `
-  min-height: 48px;
+  min-height: 3rem;
   padding: 0 14px;
   border-radius: 10px;
   border: 1px solid ${props.theme.colors.border};
@@ -68,7 +68,7 @@ export const Submit = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 3rem;
   padding: 0 28px;
   border: 0;
   border-radius: 999px;
@@ -94,7 +94,7 @@ export const Submit = styled.button`
 `;
 
 export const Recorded = styled.div`
-  margin-top: 16px;
+  margin-top: 1rem;
   font-size: 0.875rem;
   color: ${(props) => props.theme.colors.textMuted};
 `;
@@ -102,12 +102,12 @@ export const Recorded = styled.div`
 export const QuestionList = styled.ul`
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
 `;
 
 export const Question = styled.button`
-  min-height: 40px;
+  min-height: 2.5rem;
   padding: 8px 14px;
   border: 0;
   border-radius: 10px;
@@ -133,7 +133,7 @@ export const Question = styled.button`
 `;
 
 export const Message = styled.p`
-  margin-top: 16px;
+  margin-top: 1rem;
   font-size: 1rem;
   color: ${(props) => props.theme.colors.textStrong};
 
@@ -145,8 +145,8 @@ export const Message = styled.p`
 export const ResultList = styled.ol`
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 16px;
+  gap: 0.75rem;
+  margin-top: 1rem;
 `;
 
 const arrive = keyframes`
@@ -210,7 +210,7 @@ export const ResultText = styled.p`
 `;
 
 export const Caption = styled.p`
-  margin-top: 16px;
+  margin-top: 1rem;
   font-size: 0.875rem;
   line-height: 1.6;
   color: ${(props) => props.theme.colors.textSubtle};

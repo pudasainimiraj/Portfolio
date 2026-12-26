@@ -1,120 +1,160 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
-import { Card, CardTitle, Container, Kicker, Section, SectionHeader, SectionText, SectionTitle, TextLink } from '../../styles/GlobalComponents';
-import { projects } from '../../constants/constants';
+import { ButtonLink, ButtonLinkSecondary, Kicker, SectionText, SectionTitle } from '../../styles/GlobalComponents';
+import { projects, retrievalPath, threshold } from '../../constants/constants';
 import { marks } from '../../constants/marks';
 import { slug } from '../../lib/usage.mjs';
 import Blueprint from '../Blueprint/Blueprint';
 import MarkedText from '../MarkedText/MarkedText';
-import { LobBook, MoumentelaScreen, OpenAqRoute, TweetSample } from '../ProjectFigure/ProjectFigure';
+import { LobBook, MoumentelaScreen, OpenAqRoute, PassageIndex, TweetSample } from '../ProjectFigure/ProjectFigure';
 import RetrievalPath from '../RetrievalPath/RetrievalPath';
 import SkillChips from '../Skill/SkillChips';
 import Threshold from '../Threshold/Threshold';
-import { Beside, Description, Grid, Links, Metric, Sources, Stack, WideCard } from './ProjectsStyles';
+import { Close, Description, Links, Metric, Opening, Panel, PanelHead, Side, Sources, Split, Title, Toggle, Window, Wrap } from './ProjectsStyles';
 
-// The picture of each project. A wide project gets the full width of the page.
-const FIGURES = {
-  Moumentela: { wide: true, Screen: MoumentelaScreen },
-  ContextTrace: { wide: true, Below: [RetrievalPath, Threshold] },
-  'lob-m-e': { wide: true, Screen: LobBook },
-  'OpenAQ Data Platform': { Below: [OpenAqRoute] },
-  Frameprov: { Below: [TweetSample] },
-};
+// A project with a picture gets a full window. The others stand side by side, each with a figure.
+const PICTURES = { Moumentela: MoumentelaScreen, ContextTrace: PassageIndex, 'lob-m-e': LobBook };
+const FIGURES = { 'OpenAQ Data Platform': OpenAqRoute, Frameprov: TweetSample };
 
-const Project = ({ project: p }) => {
-  const { wide, Screen, Below = [] } = FIGURES[p.title] || {};
-  // The source that the visitor points at, in the text or in the list.
-  const [lit, setLit] = useState('');
-  const { description = [], metric = [] } = marks[p.title] || {};
-  const sources = [...description, ...metric].filter((mark) => mark.href);
+const windows = projects.reduce((list, project) => {
+  const last = list[list.length - 1];
+  if (last && !PICTURES[last[0].title] && !PICTURES[project.title]) last.push(project);
+  else list.push([project]);
+  return list;
+}, []);
 
-  const text = (
-    <Stack>
-      <div>
-        <CardTitle>{p.title}</CardTitle>
-        <Kicker>{p.tagline}</Kicker>
-      </div>
-      <Description>
-        <MarkedText text={p.description} marks={description} lit={lit} onLit={setLit} />
-      </Description>
-      {p.metric && (
-        <Metric>
-          <MarkedText text={p.metric} marks={metric} lit={lit} onLit={setLit} />
-        </Metric>
-      )}
-      {sources.length > 0 && (
-        <Sources>
-          <p>Sources</p>
-          <ol>
-            {sources.map((source) => (
-              <li key={source.href} data-lit={lit === source.href || undefined}>
-                <a
-                  href={source.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${source.file}, source of "${source.text}"`}
-                  onPointerEnter={() => setLit(source.href)}
-                  onPointerLeave={() => setLit('')}
-                  onFocus={() => setLit(source.href)}
-                  onBlur={() => setLit('')}
-                >
-                  {source.file}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </Sources>
-      )}
-    </Stack>
-  );
+const cited = ({ title }) => Object.values(marks[title] || {}).flat().filter((mark) => mark.href);
+
+const SourceList = ({ project }) => (
+  <Sources>
+    {cited(project).map(({ text, file, href }) => (
+      <li key={href}>
+        <span>{text}</span>
+        <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${file}, source of "${text}"`}>
+          {file}
+        </a>
+      </li>
+    ))}
+  </Sources>
+);
+
+// What a visitor can open below the window of a project.
+const detailsOf = (project) =>
+  [
+    project.steps && { title: 'How it works', content: <Blueprint steps={project.steps} passes={project.passes} /> },
+    project.title === 'ContextTrace' && { title: retrievalPath.title, content: <RetrievalPath /> },
+    project.title === 'ContextTrace' && { title: threshold.title, content: <Threshold /> },
+    cited(project).length > 0 && { title: 'Sources', content: <SourceList project={project} /> },
+  ]
+    .filter(Boolean)
+    .map((detail) => ({ ...detail, id: `${slug(project.title)}-${slug(detail.title)}` }));
+
+const Project = ({ project: p, open, onToggle }) => {
+  const Figure = FIGURES[p.title];
+  const figures = ((marks[p.title] || {}).metric || []).filter((mark) => !mark.href);
 
   return (
-    <Card id={slug(p.title)} as={wide && WideCard}>
-      {Screen ? (
-        <Beside>
-          {text}
-          <Screen href={p.demo} />
-        </Beside>
-      ) : (
-        text
+    <Side id={slug(p.title)}>
+      <div>
+        <Title data-small={Boolean(Figure) || undefined}>{p.title}</Title>
+        <Kicker>{p.tagline}</Kicker>
+      </div>
+      <Description>{p.description}</Description>
+      {p.metric && (
+        <Metric>
+          <MarkedText text={p.metric} marks={figures} />
+        </Metric>
       )}
-      {p.steps && <Blueprint steps={p.steps} passes={p.passes} />}
-      {Below.map((Figure, i) => (
-        <Figure key={i} />
-      ))}
+      {Figure && <Figure />}
       <SkillChips items={p.tags} />
-      {(p.code || p.demo) && (
-        <Links>
-          {p.code && (
-            <TextLink href={p.code} target="_blank" rel="noopener noreferrer" aria-label={`Code for ${p.title}`}>
-              Code
-            </TextLink>
-          )}
-          {p.demo && (
-            <TextLink href={p.demo} target="_blank" rel="noopener noreferrer" aria-label={`Live demo of ${p.title}`}>
-              Live demo
-            </TextLink>
-          )}
-        </Links>
-      )}
-    </Card>
+      <Links>
+        {p.demo && (
+          <ButtonLink href={p.demo} target="_blank" rel="noopener noreferrer" aria-label={`Live demo of ${p.title}`}>
+            Live demo
+          </ButtonLink>
+        )}
+        {p.code && (
+          <ButtonLinkSecondary href={p.code} target="_blank" rel="noopener noreferrer" aria-label={`Code for ${p.title}`}>
+            Code
+          </ButtonLinkSecondary>
+        )}
+        {detailsOf(p).map(({ id, title }) => (
+          <Toggle
+            key={id}
+            id={`${id}-toggle`}
+            type="button"
+            aria-expanded={open === id}
+            aria-controls={id}
+            onClick={() => onToggle(open === id ? '' : id)}
+          >
+            {title}
+          </Toggle>
+        ))}
+      </Links>
+    </Side>
+  );
+};
+
+// One window: the text and the picture of a project, or two small projects. The details open below
+// it, one at a time, and get the full width. All of them are in the static page; without script
+// they are open (see the style in _document.js).
+const ProjectWindow = ({ list }) => {
+  const frame = useRef(null);
+  const [open, setOpen] = useState('');
+  const Picture = PICTURES[list[0].title];
+
+  useEffect(() => {
+    if (!open) return;
+    const panel = document.getElementById(open);
+    panel.focus({ preventScroll: true });
+    panel.scrollIntoView();
+  }, [open]);
+
+  // Goes back to the project, or to the button where the project is higher than the screen.
+  const close = () => {
+    const toggle = document.getElementById(`${open}-toggle`);
+    toggle.focus({ preventScroll: true });
+    if (frame.current.firstElementChild.offsetHeight > window.innerHeight) toggle.scrollIntoView({ block: 'center' });
+    else frame.current.scrollIntoView();
+    setOpen('');
+  };
+  const onKeyDown = (event) => {
+    if (event.key === 'Escape') close();
+  };
+
+  return (
+    <Window ref={frame}>
+      <Split data-two={!Picture || undefined}>
+        {list.map((project) => (
+          <Project key={project.title} project={project} open={open} onToggle={setOpen} />
+        ))}
+        {Picture && <Picture href={list[0].demo} />}
+      </Split>
+      {list.flatMap(detailsOf).map(({ id, title, content }) => (
+        <Panel key={id} id={id} data-panel hidden={open !== id} tabIndex={-1} onKeyDown={onKeyDown}>
+          <PanelHead>
+            <h4>{title}</h4>
+            <Close type="button" onClick={close}>
+              Close
+            </Close>
+          </PanelHead>
+          {content}
+        </Panel>
+      ))}
+    </Window>
   );
 };
 
 const Projects = () => (
-  <Section id="projects">
-    <Container>
-      <SectionHeader>
-        <SectionTitle>Projects</SectionTitle>
-        <SectionText>Each project states the problem, what I built and a measured result.</SectionText>
-      </SectionHeader>
-      <Grid>
-        {projects.map((p) => (
-          <Project key={p.title} project={p} />
-        ))}
-      </Grid>
-    </Container>
-  </Section>
+  <Wrap id="projects">
+    <Opening>
+      <SectionTitle>Projects</SectionTitle>
+      <SectionText>Each project states the problem, what I built and a measured result.</SectionText>
+    </Opening>
+    {windows.map((list) => (
+      <ProjectWindow key={list[0].title} list={list} />
+    ))}
+  </Wrap>
 );
 
 export default Projects;

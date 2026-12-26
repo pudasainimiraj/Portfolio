@@ -6,7 +6,7 @@
 // The distance between two points of a line.
 export const STEP = 4;
 // The distance between two lines where nothing bends them.
-const GAP = 14;
+const GAP = 28;
 // A line goes up or down less than this from one point to the next.
 const JUMP = 100;
 
