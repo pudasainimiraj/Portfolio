@@ -3,7 +3,7 @@
 //
 // `hubs` are { id, width, height }. `skills` are { id, width, height, hubs: [id] }. The result
 // is a map from each id to the centre of its box. No two boxes overlap.
-const STEPS = 600;
+const STEPS = 300;
 const SPACE = 6;
 
 export const layoutMap = (hubs, skills, width, height) => {
@@ -30,6 +30,16 @@ export const layoutMap = (hubs, skills, width, height) => {
     boxes.push({ ...skill, x: x + Math.cos(i * 2.4) * 12, y: y + Math.sin(i * 2.4) * 12, goal: { x, y } });
   });
 
+  // True if a skill can leave a place sideways: no edge and no other place is in its way.
+  const hasRoom = (skill, place, push) => {
+    const x = skill.x + (skill.x > place.x ? push : -push);
+    if (x < skill.width / 2 || x > width - skill.width / 2) return false;
+    return hubs.every(({ id }) => {
+      const other = at[id];
+      return other === place || Math.abs(x - other.x) >= (skill.width + other.width) / 2 || Math.abs(skill.y - other.y) >= (skill.height + other.height) / 2;
+    });
+  };
+
   for (let step = 0; step < STEPS; step++) {
     const pull = 0.04 * (1 - step / STEPS);
     boxes.forEach((box) => {
@@ -37,22 +47,24 @@ export const layoutMap = (hubs, skills, width, height) => {
       box.x += (box.goal.x - box.x) * pull;
       box.y += (box.goal.y - box.y) * pull;
     });
+    // The places come first in the list, so `b` is a place only if `a` is one.
     boxes.forEach((a, i) => {
-      boxes.slice(i + 1).forEach((b) => {
+      for (let j = i + 1; j < boxes.length; j++) {
+        const b = boxes[j];
         const overlapX = (a.width + b.width) / 2 + SPACE - Math.abs(a.x - b.x);
         const overlapY = (a.height + b.height) / 2 + SPACE - Math.abs(a.y - b.y);
-        if (overlapX <= 0 || overlapY <= 0) return;
-        // Two long names on a narrow screen go apart vertically.
-        const both = a.fixed && b.fixed;
-        const axis = !both && overlapX < overlapY ? 'x' : 'y';
-        const distance = (axis === 'x' ? overlapX : overlapY) * (a[axis] < b[axis] ? 1 : -1);
-        if (a.fixed && !both) b[axis] += distance;
-        else if (b.fixed && !both) a[axis] -= distance;
-        else {
-          a[axis] -= distance / 2;
-          b[axis] += distance / 2;
+        if (overlapX > 0 && overlapY > 0) {
+          // Two places on a narrow screen go apart vertically, because their names are long.
+          const sideways = overlapX < overlapY && !b.fixed && (!a.fixed || hasRoom(b, a, overlapX));
+          const axis = sideways ? 'x' : 'y';
+          const distance = (sideways ? overlapX : overlapY) * (a[axis] < b[axis] ? 1 : -1);
+          if (a.fixed && !b.fixed) b[axis] += distance;
+          else {
+            a[axis] -= distance / 2;
+            b[axis] += distance / 2;
+          }
         }
-      });
+      }
     });
     boxes.forEach((box) => {
       box.x = Math.min(Math.max(box.x, box.width / 2), width - box.width / 2);

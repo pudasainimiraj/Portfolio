@@ -9,7 +9,8 @@ export const buildCommands = ({ site, cv, sections, projects, experience, skills
   { kind: 'Profile', name: 'LinkedIn', href: site.linkedin, external: true, first: true },
   ...projects.map((p) => ({ kind: 'Project', name: p.title, about: p.tagline, href: `#${slug(p.title)}` })),
   ...experience.map((r) => ({ kind: 'Role', name: r.company, about: r.title, href: `#${slug(r.company)}` })),
-  ...skills.flatMap((group) => group.items.map((item) => ({ kind: 'Skill', name: item, skill: item, href: '#skills' }))),
+  // The target is the answer panel, which is on the page when a skill is selected.
+  ...skills.flatMap((group) => group.items.map((item) => ({ kind: 'Skill', name: item, skill: item, href: '#used' }))),
   ...questions.map((q) => ({ kind: 'Question', name: q.question, question: q.id, href: '#ask' })),
 ];
 

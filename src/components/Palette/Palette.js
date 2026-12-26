@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 import { asset, experience, projects, sections, site, skills } from '../../constants/constants';
 import evaluation from '../../data/evaluation.json';
@@ -52,7 +53,8 @@ const Palette = ({ onClose }) => {
 
   // The link itself does the navigation, the download or the mail.
   const run = (command) => {
-    if (command.skill) setSkill(command.skill);
+    // The answer panel must be on the page before the link goes to it.
+    if (command.skill) flushSync(() => setSkill(command.skill));
     if (command.question) window.dispatchEvent(new CustomEvent('ask-question', { detail: command.question }));
     dialog.current.close();
   };

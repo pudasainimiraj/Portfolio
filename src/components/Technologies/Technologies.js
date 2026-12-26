@@ -24,7 +24,7 @@ const Used = ({ skill }) => {
   const used = usedIn(skill, places, evidence);
 
   return (
-    <Panel>
+    <Panel id="used">
       <p>{summary(skill)}</p>
       <ul>
         {used.map(({ id, name, about, proof }) => (
@@ -56,7 +56,7 @@ const Technologies = () => {
 
   return (
     <Section id="skills">
-      <Container>
+      <Container onKeyDown={onKeyDown}>
         <SectionHeader>
           <SectionTitle>Skills</SectionTitle>
           <SectionText>What I use at work and in my own projects.</SectionText>
@@ -80,7 +80,7 @@ const Technologies = () => {
         ) : (
         <Grid>
           <SkillLayers groups={skills} lifted={lifted} near={near} />
-          <Groups onKeyDown={onKeyDown}>
+          <Groups>
             {skills.map((group) => (
               <Group
                 key={group.group}

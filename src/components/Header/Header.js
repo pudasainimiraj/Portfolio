@@ -17,7 +17,7 @@ const Header = ({ active, onSearch }) => {
   }, []);
 
   return (
-    <Bar $scrolled={scrolled}>
+    <Bar data-scrolled={scrolled || undefined}>
       <Inner>
         <Link href="/" passHref>
           <Brand>

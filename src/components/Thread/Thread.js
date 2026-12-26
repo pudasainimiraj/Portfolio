@@ -92,14 +92,16 @@ const Thread = () => {
     if (!moves) return undefined;
 
     let frame = 0;
-    const onScroll = () => {
+    const onChange = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(draw);
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onChange, { passive: true });
+    window.addEventListener('resize', onChange);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scroll', onChange);
+      window.removeEventListener('resize', onChange);
     };
   }, [route, moves]);
 
@@ -107,7 +109,8 @@ const Thread = () => {
     <Drawing ref={drawing} aria-hidden="true">
       {route && (
         <>
-          <path d={`M${route.points.join('L')}`} strokeDasharray={route.length} />
+          {/* The offset hides the line until the first draw. */}
+          <path d={`M${route.points.join('L')}`} strokeDasharray={route.length} strokeDashoffset={route.length} />
           {route.knots.map(({ x, y }) => (
             <circle key={y} cx={x} cy={y} r="6" />
           ))}

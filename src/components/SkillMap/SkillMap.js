@@ -89,8 +89,10 @@ const Point = styled(Box)`
     transition: background 0.2s ease, transform 0.2s ease;
   }
 
+  /* A quiet point is small. Its colour keeps a contrast of 3:1 or more, because it is a button. */
   &[data-quiet]::before {
-    background: ${(props) => props.theme.colors.line};
+    background: ${(props) => props.theme.colors.textSubtle};
+    transform: scale(0.6);
   }
 
   &[data-quiet],
