@@ -6,11 +6,19 @@ import { marks } from '../../constants/marks';
 import { slug } from '../../lib/usage.mjs';
 import Blueprint from '../Blueprint/Blueprint';
 import MarkedText from '../MarkedText/MarkedText';
+import RetrievalPath from '../RetrievalPath/RetrievalPath';
 import SkillChips from '../Skill/SkillChips';
 import Threshold from '../Threshold/Threshold';
 import { Description, Grid, Links, Metric, Sources, WideCard } from './ProjectsStyles';
 
-const FIGURES = { ContextTrace: Threshold };
+const ContextTraceFigures = () => (
+  <>
+    <RetrievalPath />
+    <Threshold />
+  </>
+);
+
+const FIGURES = { ContextTrace: ContextTraceFigures };
 
 // A project with steps or with a figure gets a full-width card.
 const Project = ({ project: p }) => {

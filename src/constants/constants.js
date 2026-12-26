@@ -51,6 +51,23 @@ export const live = {
   recorded: 'Or pick a question. These answers were recorded on 15 October 2026.',
 };
 
+// The drawing of the two paths through ContextTrace. Each label is one or two lines.
+export const retrievalPath = {
+  title: 'How a comment becomes an answer',
+  again: 'Play again',
+  description:
+    'Index: a comment from GitHub goes through Cloudflare Queues, becomes an embedding with Workers AI, and is stored in Supabase pgvector. Ask: a question becomes an embedding with the same model, and the nearest passages come back, each with a link to its source.',
+  labels: {
+    source: ['GitHub issues and', 'pull requests'],
+    queue: ['Cloudflare Queues'],
+    embed: ['Workers AI', 'embeddings'],
+    question: ['A question'],
+    embedQuestion: ['The same', 'model'],
+    field: ['Supabase pgvector'],
+    passages: ['Passages with', 'their source'],
+  },
+};
+
 // The figure in the ContextTrace card. It reads src/data/evaluation.json.
 export const threshold = {
   title: 'When should ContextTrace refuse to answer?',
