@@ -79,7 +79,7 @@ const Questions = ({ questions, asked, onAsk }) => (
 // returns, each linked to its GitHub source. The recorded questions show the real results of the
 // evaluation run, so the box works when the service does not. Without script the form opens the
 // same search on the ContextTrace demo.
-const LiveSearch = () => {
+const LiveSearch = ({ onAnswer }) => {
   const service = useRef(null);
   // The number of the last request. A reply to an older one must not replace a newer answer.
   const turn = useRef(0);
@@ -123,6 +123,11 @@ const LiveSearch = () => {
       show({ kind: 'error', message: 'Unable to load the recorded answers. Try again.' });
     }
   };
+
+  // The hero lights the passages of the repository that the recorded question is about.
+  useEffect(() => {
+    onAnswer(state.kind === 'recorded' ? state.question : null);
+  }, [state, onAnswer]);
 
   // The command palette asks a recorded question from any place on the page.
   useEffect(() => {
@@ -224,7 +229,7 @@ const LiveSearch = () => {
       {results.length > 0 && (
         <ResultList key={state.kind === 'recorded' ? state.question.id : 'live'}>
           {results.map((r) => (
-            <Result key={r.url || r.passage_id}>
+            <Result key={r.url || r.passage_id} data-passage>
               <ResultTitle href={r.url || r.source_url} target="_blank" rel="noopener noreferrer">
                 {r.title} #{r.number}
               </ResultTitle>

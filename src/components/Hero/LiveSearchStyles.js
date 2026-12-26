@@ -175,6 +175,7 @@ export const Result = styled.li`
 `;
 
 export const ResultTitle = styled.a`
+  margin-right: 8px;
   font-size: 1rem;
   font-weight: 600;
   color: ${(props) => props.theme.colors.textStrong};
@@ -188,7 +189,6 @@ export const ResultTitle = styled.a`
 
 export const Labelled = styled.span`
   display: inline-block;
-  margin-left: 8px;
   padding: 2px 8px;
   border-radius: 6px;
   background: ${(props) => props.theme.colors.accent1};

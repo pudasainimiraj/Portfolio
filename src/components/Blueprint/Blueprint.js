@@ -3,6 +3,7 @@ import { FiChevronLeft, FiChevronRight, FiPause, FiPlay } from 'react-icons/fi';
 
 import { useEntrance } from '../../hooks/useEntrance';
 import { START, createReducer, segment } from '../../lib/route.mjs';
+import { useMotion } from '../Motion/MotionContext';
 import { Control, Controls, Dot, Head, Lines, Marker, Now, Pass, Passes, Stage, Step, Steps, Title, Wrap } from './BlueprintStyles';
 
 const DWELL = 3600;
@@ -15,6 +16,7 @@ const Blueprint = ({ steps, passes }) => {
   const dot = useRef(null);
   const travel = useRef('');
   const phase = useEntrance(wrap);
+  const { paused } = useMotion();
   const reducer = useMemo(() => createReducer(passes), [passes]);
   const [state, dispatch] = useReducer(reducer, START);
   const [onScreen, setOnScreen] = useState(false);
@@ -49,6 +51,10 @@ const Blueprint = ({ steps, passes }) => {
   useEffect(() => {
     if (phase === 'play') dispatch({ type: 'start' });
   }, [phase]);
+
+  useEffect(() => {
+    if (paused) dispatch({ type: 'pause' });
+  }, [paused]);
 
   useEffect(() => {
     if (!state.playing || !onScreen) return undefined;

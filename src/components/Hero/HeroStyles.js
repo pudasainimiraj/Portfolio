@@ -1,11 +1,20 @@
 import styled, { keyframes } from 'styled-components';
 
+import { Container } from '../../styles/GlobalComponents';
+
 export const HeroSection = styled.section`
+  position: relative;
+  overflow: hidden;
   padding: 112px 0 64px;
 
   @media ${(props) => props.theme.breakpoints.md} {
     padding: 98px 0 48px;
   }
+`;
+
+// The content stands in front of the passage field.
+export const Front = styled(Container)`
+  position: relative;
 `;
 
 // "Miraj Pudasaini" is 6.76em wide at this spacing, and "Pudasaini" is 4.33em. The name fills the
@@ -96,6 +105,13 @@ export const Actions = styled.div`
   @media ${(props) => props.theme.breakpoints.sm} {
     flex-direction: column;
   }
+`;
+
+export const Note = styled.p`
+  max-width: 48ch;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: ${(props) => props.theme.colors.textMuted};
 `;
 
 export const Tertiary = styled.p`
