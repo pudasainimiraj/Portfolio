@@ -37,7 +37,7 @@ export const Tab = styled.button`
   display: block;
   min-height: var(--tab);
   /* The five tabs share the width of the stack. */
-  margin-left: calc(var(--place) * (100% - 17rem) / 4);
+  margin-left: calc(var(--place) * max(0px, 100% - 17rem) / 4);
   padding: 0 1.5rem;
   border: 0;
   border-radius: 14px 14px 0 0;
@@ -65,7 +65,7 @@ export const Tab = styled.button`
   }
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    margin-left: calc(var(--place) * (100% - 15.5rem) / 4);
+    margin-left: calc(var(--place) * max(0px, 100% - 15.5rem) / 4);
     padding: 0 1rem;
     font-size: 1.125rem;
   }
@@ -167,6 +167,7 @@ export const Bar = styled.div`
 export const Place = styled.div`
   flex: 1;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
 
   &[hidden] {
@@ -257,6 +258,7 @@ export const Work = styled.div`
 export const Proofs = styled.ol`
   counter-reset: proof;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.625rem;
   color: ${(props) => props.theme.colors.textMuted};
 

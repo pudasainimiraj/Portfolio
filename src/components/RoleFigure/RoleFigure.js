@@ -4,8 +4,11 @@ import styled, { useTheme } from 'styled-components';
 import { useCanvas } from '../../hooks/useCanvas';
 import { FORMS, fit, project } from '../../lib/cubes.mjs';
 
+// Out of the flow: the script sets the size of the canvas from its box. If the canvas could also
+// push its box, the two would grow without end.
 const Canvas = styled.canvas`
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 `;
