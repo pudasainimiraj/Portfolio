@@ -1,61 +1,74 @@
 import styled, { keyframes } from 'styled-components';
 
-// The picture of the layers beside the groups, or above them on a phone.
-export const Grid = styled.div`
-  display: grid;
-  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
-  gap: 32px 64px;
-  align-items: start;
+import { Card, Container, SectionHeader } from '../../styles/GlobalComponents';
 
-  @media ${(props) => props.theme.breakpoints.md} {
-    grid-template-columns: minmax(0, 1fr);
+// In a wide window the title, the switch and the picture of the layers stand at the left, and the
+// three groups at the right. The map needs the full width, so it stands below the title.
+export const Layout = styled(Container)`
+  @media ${(props) => props.theme.breakpoints.wide} {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    column-gap: 5%;
+
+    > * {
+      grid-column: 1;
+    }
+
+    > [role='radiogroup'] {
+      justify-self: start;
+    }
+
+    ${SectionHeader} {
+      margin-bottom: 20px;
+    }
   }
 `;
 
-export const Views = styled.div`
-  display: inline-flex;
-  margin-bottom: 32px;
-  border-radius: 999px;
-  background: ${(props) => props.theme.colors.surface};
+// The picture of the layers above the groups. In a wide window its two parts are cells of the
+// layout above.
+export const List = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 16px;
 
-  label {
-    cursor: pointer;
-  }
-
-  input {
-    position: absolute;
-    opacity: 0;
-  }
-
-  span {
-    display: block;
-    padding: 0 20px;
-    border-radius: 999px;
-    line-height: 44px;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-
-  input:checked + span {
-    background: ${(props) => props.theme.colors.fillHover};
-    color: ${(props) => props.theme.colors.textStrong};
-  }
-
-  input:focus-visible + span {
-    outline: 2px solid ${(props) => props.theme.colors.accent1};
-    outline-offset: 2px;
+  @media ${(props) => props.theme.breakpoints.wide} {
+    display: contents;
   }
 `;
 
 export const Groups = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 16px;
+
+  @media ${(props) => props.theme.breakpoints.wide} {
+    grid-area: 1 / 2 / span 3 / auto;
+  }
 `;
 
-export const Group = styled.div`
+export const MapPlace = styled.div`
+  margin-top: 32px;
+
+  @media ${(props) => props.theme.breakpoints.wide} {
+    && {
+      grid-column: 1 / -1;
+    }
+  }
+`;
+
+export const Group = styled(Card)`
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
+`;
+
+export const Items = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 `;
 
 export const SkillButton = styled.button`
@@ -104,7 +117,7 @@ export const Panel = styled.div`
   scroll-margin-top: 140px;
   padding: 16px;
   border-radius: 12px;
-  background: ${(props) => props.theme.colors.surface};
+  background: ${(props) => props.theme.colors.background1};
   animation: ${open} 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
 
   p {
@@ -112,11 +125,18 @@ export const Panel = styled.div`
     color: ${(props) => props.theme.colors.textStrong};
   }
 
+  /* The places stand side by side where there is room, so that the panel stays low. */
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+    gap: 12px 24px;
+    margin-top: 12px;
+  }
+
   li {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    margin-top: 12px;
     font-size: 0.875rem;
     line-height: 1.5;
     color: ${(props) => props.theme.colors.textMuted};

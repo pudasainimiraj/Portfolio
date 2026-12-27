@@ -7,7 +7,7 @@ import Header from '../components/Header/Header'
 import Thread from '../components/Thread/Thread'
 import { sections } from '../constants/constants'
 import { useActiveSection } from '../hooks/useActiveSection'
-import { Main, Page } from './LayoutStyles'
+import { Main, Page, SkipLink } from './LayoutStyles'
 
 // The palette loads when the visitor opens it for the first time.
 const Palette = dynamic(() => import('../components/Palette/Palette'), { ssr: false })
@@ -30,8 +30,9 @@ export const Layout = ({children}) => {
 
   return (
     <Page>
+     <SkipLink href="#content">Skip to content</SkipLink>
      <Header active={active} onSearch={search}/>
-     <Main>
+     <Main id="content">
        {children}
        <Thread/>
      </Main>

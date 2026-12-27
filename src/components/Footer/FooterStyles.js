@@ -9,7 +9,6 @@ export const FooterGrid = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 32px;
-  max-width: 900px;
   padding: 48px 0 32px;
 
   @media ${(props) => props.theme.breakpoints.md} {

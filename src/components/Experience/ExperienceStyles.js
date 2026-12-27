@@ -1,56 +1,51 @@
 import styled from 'styled-components';
 
-import { arrived } from '../../styles/GlobalComponents';
+// All entries lie in one place, so the card keeps its height when the visitor picks another one.
+// On a phone the card is as high as the open entry.
+export const Details = styled.div`
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px 48px;
+  margin-top: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid ${(props) => props.theme.colors.line};
 
-// Below this width the text needs the full column.
-const WIDE = 'screen and (min-width: 1140px)';
+  @media ${(props) => props.theme.breakpoints.wide} {
+    grid-template-columns: minmax(0, 1fr) clamp(260px, 23vw, 460px);
+  }
+`;
 
-export const Roles = styled.div`
-  @media ${WIDE} {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 280px;
-    gap: 48px;
+export const Entry = styled.div`
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(200px, 0.42fr) minmax(0, 1fr);
+  gap: 16px 48px;
+  align-content: start;
+  /* After a jump to an entry, the road map above it is on the screen too. */
+  scroll-margin: 17rem 0 24px;
+
+  &:not([data-on]) {
+    visibility: hidden;
+  }
+
+  @media ${(props) => props.theme.breakpoints.md} {
+    grid-template-columns: minmax(0, 1fr);
+    scroll-margin-top: 24px;
+
+    &:not([data-on]) {
+      display: none;
+    }
   }
 `;
 
 export const Figure = styled.div`
-  display: none;
+  height: 15rem;
 
-  @media ${WIDE} {
-    position: sticky;
-    top: calc(50vh - 170px);
-    display: block;
-    height: 340px;
-  }
-`;
-
-export const RoleList = styled.ol`
-  display: flex;
-  flex-direction: column;
-  gap: 56px;
-
-  @media ${(props) => props.theme.breakpoints.md} {
-    gap: 40px;
-  }
-`;
-
-export const Role = styled.li`
-  ${arrived}
-  transition: background 0.2s ease, box-shadow 0.2s ease;
-
-  &[data-pointed] {
-    border-radius: 2px;
-    background: ${(props) => props.theme.colors.surface};
-    box-shadow: 0 0 0 16px ${(props) => props.theme.colors.surface};
-  }
-
-  display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: 24px 48px;
-
-  @media ${(props) => props.theme.breakpoints.md} {
-    grid-template-columns: 1fr;
-    gap: 16px;
+  @media ${(props) => props.theme.breakpoints.wide} {
+    grid-area: 1 / 2;
+    height: auto;
+    min-height: 18rem;
   }
 `;
 
@@ -61,28 +56,30 @@ export const Meta = styled.div`
 `;
 
 export const RoleTitle = styled.h3`
-  font-size: 1.5rem;
+  font-size: 1.375rem;
   line-height: 1.3;
   font-weight: 700;
+  text-wrap: balance;
   color: ${(props) => props.theme.colors.textStrong};
 `;
 
 export const Company = styled.p`
   font-size: 1rem;
   font-weight: 600;
-  color: ${(props) => props.theme.colors.accent1};
+  color: ${(props) => props.theme.colors.textStrong};
 `;
 
 export const Period = styled.p`
   font-size: 0.875rem;
-  color: ${(props) => props.theme.colors.textSubtle};
+  color: ${(props) => props.theme.colors.textMuted};
 `;
 
 export const Bullets = styled.ul`
-  max-width: 65ch;
+  max-width: 60ch;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+  margin-bottom: 14px;
 
   li {
     position: relative;
@@ -99,7 +96,7 @@ export const Bullets = styled.ul`
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: ${(props) => props.theme.colors.accent1};
+      background: ${(props) => props.theme.colors.textSubtle};
     }
 
     strong {
@@ -112,23 +109,5 @@ export const Bullets = styled.ul`
     li {
       font-size: 1.0625rem;
     }
-  }
-`;
-
-export const StackRow = styled.div`
-  margin-top: 16px;
-`;
-
-export const SubTitle = styled.h3`
-  margin: 88px 0 32px;
-  font-size: 2.25rem;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: ${(props) => props.theme.colors.textStrong};
-
-  @media ${(props) => props.theme.breakpoints.md} {
-    margin: 80px 0 24px;
-    font-size: 1.75rem;
   }
 `;

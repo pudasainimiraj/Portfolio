@@ -1,13 +1,13 @@
 import React, { useRef, useState } from 'react';
 
-import { ButtonLinkSecondary } from '../../styles/GlobalComponents';
+import { ButtonLink, ButtonLinkSecondary } from '../../styles/GlobalComponents';
 import { asset, hero, site } from '../../constants/constants';
 import { GROUPS, TOTAL } from '../../lib/passages.mjs';
 import MotionSwitch from '../Motion/MotionSwitch';
 import PassageField from '../PassageField/PassageField';
 import LiveSearch from './LiveSearch';
 import LivingName from './LivingName';
-import { Actions, Body, Columns, Front, HeroSection, Intro, Note, Sub, Tertiary, WorkLink } from './HeroStyles';
+import { Actions, Body, Columns, Front, HeroSection, Intro, Note, Sub, Tertiary } from './HeroStyles';
 
 const count = (number) => number.toLocaleString('en-GB');
 
@@ -27,7 +27,7 @@ const Hero = () => {
             <Sub>{hero.headline}</Sub>
             <Body>{hero.body}</Body>
             <Actions>
-              <WorkLink href="#projects">View work</WorkLink>
+              <ButtonLink href="#projects">View work</ButtonLink>
               <ButtonLinkSecondary href={asset(site.cv)} download>
                 Download CV
               </ButtonLinkSecondary>

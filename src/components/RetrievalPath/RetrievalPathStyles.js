@@ -1,46 +1,10 @@
 import styled, { keyframes } from 'styled-components';
 
-export const Figure = styled.div`
-  padding-top: 24px;
-`;
-
-export const Head = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin-bottom: 16px;
-`;
-
 export const Title = styled.h4`
-  font-size: 1.125rem;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
   line-height: 1.3;
-  font-weight: 700;
   color: ${(props) => props.theme.colors.textStrong};
-`;
-
-export const Again = styled.button`
-  min-height: 40px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 999px;
-  background: ${(props) => props.theme.colors.fill};
-  font-family: ${(props) => props.theme.fonts.main};
-  font-size: 0.9375rem;
-  color: ${(props) => props.theme.colors.text};
-  cursor: pointer;
-  transition: background 0.2s ease;
-
-  @media (hover: hover) {
-    &:hover {
-      background: ${(props) => props.theme.colors.fillHover};
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    display: none;
-  }
 `;
 
 const travel = keyframes`
@@ -80,6 +44,11 @@ export const Scene = styled.div`
     height: auto;
   }
 
+  /* The folder fits in the window. */
+  svg:first-child {
+    max-height: max(300px, 46vh);
+  }
+
   svg:last-child {
     display: none;
     max-width: 380px;
@@ -101,7 +70,7 @@ export const Scene = styled.div`
     font-size: 14px;
     fill: ${(props) => props.theme.colors.text};
     /* A ring in the colour of the card, so that a line behind a label does not cross its letters. */
-    stroke: ${(props) => props.theme.colors.surface};
+    stroke: var(--paper);
     stroke-width: 6px;
     paint-order: stroke;
   }

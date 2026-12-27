@@ -5,7 +5,7 @@ import { useEntrance } from '../../hooks/useEntrance';
 import { seeded } from '../../lib/random.mjs';
 import { Caption, Page, Phone, Scene, Stations } from './ProjectFigureStyles';
 
-const { lobBook, moumentela, openAq, tweets } = projectFigures;
+const { contextTrace, lobBook, moumentela, openAq, tweets } = projectFigures;
 
 // The real start page of the app. It scrolls in its frame on hover and on focus, and shows a
 // part of it one time when it comes on the screen.
@@ -19,6 +19,14 @@ export const MoumentelaScreen = ({ href }) => {
     </Phone>
   );
 };
+
+// The real search page of the app. The service gave these passages on the day of the evaluation run.
+export const ContextTraceDemo = () => (
+  <Page data-wide>
+    <img src={asset('/images/contexttrace-demo.webp')} width="1350" height="960" alt={contextTrace.description} loading="lazy" decoding="async" />
+    <Caption as="figcaption">{contextTrace.caption}</Caption>
+  </Page>
+);
 
 // The real order book page of the app. A script sent the orders.
 export const LobBook = () => (

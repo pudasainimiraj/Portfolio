@@ -44,6 +44,10 @@ const Statement = styled.p`
   letter-spacing: -0.02em;
   color: ${(props) => props.theme.colors.textStrong};
 
+  @media ${(props) => props.theme.breakpoints.wide} {
+    font-size: clamp(2.25rem, 3.2vw, 3.25rem);
+  }
+
   @media ${(props) => props.theme.breakpoints.md} {
     font-size: 1.75rem;
   }

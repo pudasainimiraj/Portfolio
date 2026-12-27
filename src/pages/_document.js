@@ -38,6 +38,13 @@ export default class MyDocument extends Document {
           <link rel="icon" href={asset('/favicon.ico')} sizes="any" />
           <link rel="apple-touch-icon" href={asset('/apple-touch-icon.png')} />
           <meta name="theme-color" content="#0F1624" />
+          {/* Without script nobody can open a folder or pick a part, so all of them are open. */}
+          <noscript>
+            <style>{`
+              [data-inside] { grid-template-rows: 1fr !important; visibility: visible !important; }
+              [data-place] { display: grid !important; visibility: visible !important; }
+            `}</style>
+          </noscript>
         </Head>
         <body>
           <Main />

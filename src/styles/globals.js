@@ -30,6 +30,9 @@ const GlobalStyles = createGlobalStyle`
     padding: 0;
   }
   html {
+    /* The text grows with the window: 16px up to 1430px, 18px at 1920px, and 22px at most. The
+       percentages keep a larger text size that the visitor set in the browser. */
+    font-size: clamp(100%, calc(62.5% + 0.42vw), 137.5%);
     scroll-behavior: smooth;
     scroll-padding-top: ${(props) => props.theme.header.desktop};
 

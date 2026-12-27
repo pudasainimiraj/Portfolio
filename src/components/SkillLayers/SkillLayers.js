@@ -19,6 +19,12 @@ const Figure = styled.div`
   @media ${(props) => props.theme.breakpoints.lg} {
     --unit: 0.86px;
   }
+
+  @media ${(props) => props.theme.breakpoints.wide} {
+    --unit: 0.066rem;
+    grid-column: 1;
+    height: calc(var(--unit) * 380);
+  }
 `;
 
 const Space = styled.div`
@@ -36,9 +42,10 @@ const Layer = styled.div`
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(3, 1fr);
-  gap: calc(var(--unit) * 8);
+  /* Room for 20 skills. */
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: calc(var(--unit) * 5);
   padding: calc(var(--unit) * 12);
   border-radius: 14px;
   background: ${(props) => props.theme.colors.surface};

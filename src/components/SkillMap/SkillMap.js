@@ -6,8 +6,10 @@ import { layoutMap } from '../../lib/layout.mjs';
 import { mapBoxes } from '../../lib/usage.mjs';
 import { useSkill } from '../Skill/SkillContext';
 
-// Below this width a skill is a point, because the names have no room.
+// Below this width a skill is a point, because the names have no room. Both sizes are for text of
+// 16 pixels, and they grow with the text.
 const SMALL = 940;
+const HEIGHT = 620;
 
 const Frame = styled.div`
   position: relative;
@@ -120,19 +122,21 @@ const Name = styled.p`
 const SkillMap = ({ skills, places }) => {
   const [skill, setSkill] = useSkill();
   const frame = useRef(null);
-  const [width, setWidth] = useState(0);
+  const [{ width, scale }, setSize] = useState({ width: 0, scale: 1 });
   const [pointed, setPointed] = useState('');
-  const small = width < SMALL;
-  const height = 620;
+  const small = width < SMALL * scale;
+  const height = Math.round(HEIGHT * scale);
 
   useEffect(() => {
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.floor(entry.contentRect.width)));
+    const observer = new ResizeObserver(([entry]) =>
+      setSize({ width: Math.floor(entry.contentRect.width), scale: parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 })
+    );
     observer.observe(frame.current);
     return () => observer.disconnect();
   }, []);
 
-  const { hubs, items } = useMemo(() => mapBoxes(skills, places, evidence, small), [skills, places, small]);
-  const at = useMemo(() => (width > 0 ? layoutMap(hubs, items, width, height) : null), [hubs, items, width]);
+  const { hubs, items } = useMemo(() => mapBoxes(skills, places, evidence, small, scale), [skills, places, small, scale]);
+  const at = useMemo(() => (width > 0 ? layoutMap(hubs, items, width, height) : null), [hubs, items, width, height]);
 
   // The point under the pointer comes first, then the selected skill.
   const focus = pointed || (skill && `skill-${skill}`);

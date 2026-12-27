@@ -3,46 +3,39 @@ import styled from 'styled-components';
 
 import { split } from '../../lib/marks.mjs';
 
-// The number of the source comes from CSS, so the sentence stays equal for a screen reader, for
-// copy and paste, and for the content lock.
+// The words are the link, but only the number of the source shows it, so the sentence stays easy
+// to read. The number comes from CSS, so the sentence stays equal for a screen reader, for copy
+// and paste, and for the content lock.
 const Citation = styled.a`
-  counter-increment: citation;
-  text-decoration: underline dotted;
-  text-decoration-color: ${(props) => props.theme.colors.textSubtle};
   text-underline-offset: 4px;
-  transition: color 0.2s ease, text-decoration-color 0.2s ease;
 
   &::after {
-    content: counter(citation);
+    content: attr(data-number);
     margin-left: 2px;
     font-size: 0.7em;
     font-weight: 600;
     vertical-align: super;
     line-height: 0;
-    color: ${(props) => props.theme.colors.accent1};
+    color: ${(props) => props.theme.colors.text};
   }
 
-  &[data-lit] {
-    color: ${(props) => props.theme.colors.textStrong};
-    text-decoration-color: ${(props) => props.theme.colors.accent1};
+  &:focus-visible {
+    text-decoration: underline;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: ${(props) => props.theme.colors.textStrong};
+      text-decoration: underline;
+    }
   }
 `;
 
-const MarkedText = ({ text, marks, lit, onLit }) =>
+const MarkedText = ({ text, marks }) =>
   split(text, marks).map((part) => {
     if (part.href) {
       return (
-        <Citation
-          key={part.text}
-          href={part.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-lit={lit === part.href || undefined}
-          onPointerEnter={() => onLit(part.href)}
-          onPointerLeave={() => onLit('')}
-          onFocus={() => onLit(part.href)}
-          onBlur={() => onLit('')}
-        >
+        <Citation key={part.text} href={part.href} data-number={part.number} title={`Source: ${part.file}`} target="_blank" rel="noopener noreferrer">
           {part.text}
         </Citation>
       );

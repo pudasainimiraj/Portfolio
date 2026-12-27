@@ -1,4 +1,4 @@
-import styled, { keyframes } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
 export const Box = styled.div`
   scroll-margin-top: 24px;
@@ -9,6 +9,18 @@ export const Box = styled.div`
 
   @media ${(props) => props.theme.breakpoints.sm} {
     padding: 16px;
+  }
+
+  /* The questions and each answer have the same height, so the box stays in its place. */
+  @media ${(props) => props.theme.breakpoints.wide} {
+    display: flex;
+    flex-direction: column;
+    min-height: 31rem;
+  }
+
+  @media ${(props) => props.theme.breakpoints.low} {
+    min-height: 27rem;
+    padding: 18px 20px;
   }
 `;
 
@@ -27,6 +39,10 @@ export const Label = styled.label`
 export const Field = styled.div`
   display: flex;
   gap: 12px;
+
+  &[hidden] {
+    display: none;
+  }
 
   @media ${(props) => props.theme.breakpoints.sm} {
     flex-direction: column;
@@ -64,6 +80,7 @@ export const Input = styled.input`
   }
 `;
 
+// The amber button of the first screen is "View work".
 export const Submit = styled.button`
   display: inline-flex;
   align-items: center;
@@ -75,8 +92,8 @@ export const Submit = styled.button`
   font-family: ${(props) => props.theme.fonts.title};
   font-size: 1rem;
   font-weight: 600;
-  color: ${(props) => props.theme.colors.background1};
-  background: ${(props) => props.theme.colors.accent1};
+  color: ${(props) => props.theme.colors.textStrong};
+  background: ${(props) => props.theme.colors.fillHover};
   cursor: pointer;
   transition: transform 0.2s ease;
 
@@ -86,7 +103,7 @@ export const Submit = styled.button`
     }
   }
 
-  &:disabled {
+  &[aria-disabled='true'] {
     opacity: 0.7;
     cursor: wait;
     transform: none;
@@ -94,23 +111,30 @@ export const Submit = styled.button`
 `;
 
 export const Recorded = styled.div`
-  margin-top: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
   font-size: 0.875rem;
   color: ${(props) => props.theme.colors.textMuted};
 `;
 
+// One list, so that five questions are one thing to look at.
 export const QuestionList = styled.ul`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex: 1;
+  display: grid;
+  gap: 2px;
   margin-top: 8px;
+  overflow: hidden;
+  border-radius: 12px;
 `;
 
 export const Question = styled.button`
-  min-height: 40px;
-  padding: 8px 14px;
+  width: 100%;
+  height: 100%;
+  min-height: 38px;
+  padding: 7px 14px;
   border: 0;
-  border-radius: 10px;
   background: ${(props) => props.theme.colors.fillSubtle};
   font-family: ${(props) => props.theme.fonts.main};
   font-size: 0.9375rem;
@@ -120,21 +144,41 @@ export const Question = styled.button`
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
 
+  @media ${(props) => props.theme.breakpoints.md} {
+    min-height: 44px;
+  }
+
   @media (hover: hover) {
     &:hover {
       background: ${(props) => props.theme.colors.fillHover};
     }
   }
 
-  &[aria-pressed='true'] {
-    background: ${(props) => props.theme.colors.accent1};
-    color: ${(props) => props.theme.colors.background1};
+  /* The list cuts off everything outside of it, so the ring is inside. */
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+`;
+
+const small = css`
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+`;
+
+export const Reply = styled.div`
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0 16px;
+
+  @media ${(props) => props.theme.breakpoints.sm} {
+    flex-wrap: wrap;
   }
 `;
 
 export const Message = styled.p`
-  margin-top: 16px;
-  font-size: 1rem;
+  ${small}
   color: ${(props) => props.theme.colors.textStrong};
 
   &:empty {
@@ -142,11 +186,31 @@ export const Message = styled.p`
   }
 `;
 
+export const Back = styled.button`
+  ${small}
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: ${(props) => props.theme.fonts.main};
+  font-weight: 600;
+  color: ${(props) => props.theme.colors.textStrong};
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+`;
+
 export const ResultList = styled.ol`
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 16px;
+  gap: 6px;
+  margin-top: 10px;
+  transition: opacity 0.2s ease;
+
+  &[aria-busy='true'] {
+    opacity: 0.5;
+  }
 `;
 
 const arrive = keyframes`
@@ -167,18 +231,38 @@ export const Result = styled.li`
     animation-delay: 0.14s;
   }
 
-  padding: 16px;
+  flex: 1;
+  padding: 9px 14px;
   border-radius: 12px;
   background: ${(props) => props.theme.colors.background1};
+  font-size: 0.9375rem;
   /* Long URLs in excerpts must wrap, or the item widens the page at 320px. */
   overflow-wrap: anywhere;
 `;
 
+export const ResultHead = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 2px 8px;
+
+  @media ${(props) => props.theme.breakpoints.lg} {
+    flex-wrap: wrap;
+  }
+`;
+
+// One line, so that all answers have the same height. The link opens the full text.
 export const ResultTitle = styled.a`
-  margin-right: 8px;
-  font-size: 1rem;
+  min-width: 0;
+  overflow: hidden;
   font-weight: 600;
+  line-height: 1.6;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: ${(props) => props.theme.colors.textStrong};
+
+  @media ${(props) => props.theme.breakpoints.lg} {
+    white-space: normal;
+  }
 
   @media (hover: hover) {
     &:hover {
@@ -188,31 +272,45 @@ export const ResultTitle = styled.a`
 `;
 
 export const Labelled = styled.span`
-  display: inline-block;
-  padding: 2px 8px;
+  flex: none;
+  padding: 0 8px;
   border-radius: 6px;
   background: ${(props) => props.theme.colors.accent1};
   font-size: 0.875rem;
   font-weight: 600;
+  line-height: 1.6;
   color: ${(props) => props.theme.colors.background1};
 `;
 
 export const ResultMeta = styled.p`
-  margin: 4px 0 8px;
+  margin-bottom: 2px;
   font-size: 0.875rem;
+  line-height: 1.5;
   color: ${(props) => props.theme.colors.textSubtle};
 `;
 
+// The start of the passage. Its title is the link to the full text.
 export const ResultText = styled.p`
-  font-size: 1rem;
-  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.45;
   color: ${(props) => props.theme.colors.textMuted};
+
+  @media ${(props) => props.theme.breakpoints.low} {
+    -webkit-line-clamp: 1;
+  }
+
+  @media ${(props) => props.theme.breakpoints.md} {
+    -webkit-line-clamp: 4;
+  }
 `;
 
 export const Caption = styled.p`
-  margin-top: 16px;
+  margin-top: 12px;
   font-size: 0.875rem;
-  line-height: 1.6;
+  line-height: 1.5;
   color: ${(props) => props.theme.colors.textSubtle};
 
   a {
