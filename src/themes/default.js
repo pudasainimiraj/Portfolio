@@ -18,13 +18,11 @@ export default {
     border: "rgba(255, 255, 255, 0.4)",
     // Lines and markers in the figures: opaque, so that a line ends at the edge of its marker.
     line: "#2A3347",
+    // The quiet cubes of the role figure.
+    cube: "#8C96AE",
     // Marks in the figures. The pair is safe for colour-blind readers (OKLab distance 27).
     right: "#D58A1B",
     miss: "#4B8FE8",
-    // The ground of the Moumentela picture, from the paper colour of the app.
-    paper: "#F3DDB9",
-    // The ground of the lob-m-e picture, the blue of its app.
-    sky: "#62B0FA",
     textMuted: "rgba(255, 255, 255, 0.72)",
     textSubtle: "rgba(255, 255, 255, 0.5)",
   },
@@ -36,11 +34,9 @@ export default {
     xl: 'screen and (max-width: 1280px)'
   },
   header: {
-    desktop: '5rem',
-    mobile: '4.375rem',
+    desktop: '85px',
+    mobile: '70px',
   },
-  // The space between the content and the edge of the window.
-  gutter: "clamp(16px, 4vw, 6rem)",
   // Height of the section bar on phones.
   dock: '60px',
 }

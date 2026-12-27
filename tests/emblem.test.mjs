@@ -16,8 +16,9 @@ test('the mark has a spoke for each question, and the length follows the score',
   assert.ok(Math.min(...marks.map(length)) > 5, 'a spoke is too short to see');
 });
 
-test('the exported page has the mark in the header', () => {
+test('the exported page has the mark in the header and in the contact band', () => {
   const marks = [...html.matchAll(/<svg[^>]*viewBox="-100 -100 200 200"[\s\S]*?<\/svg>/g)].map((m) => m[0]);
-  assert.equal(marks.length, 1);
+  assert.equal(marks.length, 2);
   assert.equal(marks[0].match(/M[-\d.,]+L/g).length, 25);
+  assert.equal(marks[1].match(/data-result=/g).length, 25);
 });

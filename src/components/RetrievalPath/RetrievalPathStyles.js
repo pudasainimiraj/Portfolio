@@ -1,6 +1,47 @@
 import styled, { keyframes } from 'styled-components';
 
-import { Pill } from '../../styles/GlobalComponents';
+export const Figure = styled.div`
+  padding-top: 24px;
+`;
+
+export const Head = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 16px;
+`;
+
+export const Title = styled.h4`
+  font-size: 1.125rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: ${(props) => props.theme.colors.textStrong};
+`;
+
+export const Again = styled.button`
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: ${(props) => props.theme.colors.fill};
+  font-family: ${(props) => props.theme.fonts.main};
+  font-size: 0.9375rem;
+  color: ${(props) => props.theme.colors.text};
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      background: ${(props) => props.theme.colors.fillHover};
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+`;
 
 const travel = keyframes`
   0% { offset-distance: 0%; opacity: 0; }
@@ -26,14 +67,6 @@ const draw = keyframes`
 
 const arrive = keyframes`
   from { opacity: 0; transform: translateX(-16px); }
-`;
-
-export const Again = styled(Pill)`
-  margin-top: 2rem;
-
-  @media (prefers-reduced-motion: reduce) {
-    display: none;
-  }
 `;
 
 // Every rule without an animation is the finished figure. It is what a visitor sees with reduced

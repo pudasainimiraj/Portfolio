@@ -4,7 +4,7 @@ import { FiChevronLeft, FiChevronRight, FiPause, FiPlay } from 'react-icons/fi';
 import { useEntrance } from '../../hooks/useEntrance';
 import { START, createReducer, segment } from '../../lib/route.mjs';
 import { useMotion } from '../Motion/MotionContext';
-import { Control, Controls, Dot, Head, Lines, Marker, Now, Pass, Passes, Stage, Step, Steps, Wrap } from './BlueprintStyles';
+import { Control, Controls, Dot, Head, Lines, Marker, Now, Pass, Passes, Stage, Step, Steps, Title, Wrap } from './BlueprintStyles';
 
 const DWELL = 3600;
 
@@ -92,6 +92,7 @@ const Blueprint = ({ steps, passes }) => {
   return (
     <Wrap ref={wrap}>
       <Head>
+        <Title>How it works</Title>
         <Controls role="group" aria-label="Walkthrough" onKeyDown={onKeyDown}>
           <Passes>
             {passes.map((pass, i) => (

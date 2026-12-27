@@ -8,18 +8,19 @@ export const FooterWrap = styled.footer`
 export const FooterGrid = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 2rem 5vw;
-  padding: 3rem 0 2rem;
+  gap: 32px;
+  max-width: 900px;
+  padding: 48px 0 32px;
 
   @media ${(props) => props.theme.breakpoints.md} {
     flex-flow: column nowrap;
-    gap: 1.5rem;
-    padding: 2rem 0 1.5rem;
+    gap: 24px;
+    padding: 32px 0 24px;
   }
 `;
 
 export const Column = styled.div`
-  flex: 1 0 12.5rem;
+  flex: 1 0 200px;
 
   @media ${(props) => props.theme.breakpoints.md} {
     flex: none;
@@ -27,7 +28,7 @@ export const Column = styled.div`
 `;
 
 export const ColumnTitle = styled.h2`
-  margin-bottom: 0.5rem;
+  margin-bottom: 8px;
   font-size: 1rem;
   font-weight: 700;
   color: ${(props) => props.theme.colors.textStrong};
@@ -35,7 +36,7 @@ export const ColumnTitle = styled.h2`
 
 export const FooterLink = styled.a`
   display: block;
-  padding: 0.375rem 0;
+  padding: 6px 0;
   overflow-wrap: break-word;
   font-size: 1rem;
   line-height: 1.5;
@@ -53,9 +54,9 @@ export const Bottom = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  min-height: 2.5rem;
-  padding-bottom: 1.5rem;
+  gap: 16px;
+  min-height: 40px;
+  margin-bottom: 24px;
   font-size: 0.875rem;
   color: ${(props) => props.theme.colors.textSubtle};
 `;

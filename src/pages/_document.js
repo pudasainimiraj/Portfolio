@@ -38,10 +38,6 @@ export default class MyDocument extends Document {
           <link rel="icon" href={asset('/favicon.ico')} sizes="any" />
           <link rel="apple-touch-icon" href={asset('/apple-touch-icon.png')} />
           <meta name="theme-color" content="#0F1624" />
-          {/* The details of the projects open with a script. Without it, all of them are open. */}
-          <noscript>
-            <style>{'[data-panel][hidden] { display: block !important; }'}</style>
-          </noscript>
         </Head>
         <body>
           <Main />

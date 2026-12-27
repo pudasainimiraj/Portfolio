@@ -1,38 +1,67 @@
 import styled from 'styled-components';
 
-import { Pill } from '../../styles/GlobalComponents';
-
-export const Wrap = styled.div``;
+export const Wrap = styled.div`
+  margin-top: 8px;
+`;
 
 export const Head = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem 2rem;
+  gap: 12px 24px;
+`;
+
+export const Title = styled.h4`
+  font-size: 1.125rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: ${(props) => props.theme.colors.textStrong};
 `;
 
 export const Controls = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 8px;
 `;
 
 export const Passes = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-right: 0.5rem;
+  gap: 8px;
+  margin-right: 8px;
 `;
 
-export const Pass = Pill;
+export const Pass = styled.button`
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: ${(props) => props.theme.colors.fill};
+  font-family: ${(props) => props.theme.fonts.main};
+  font-size: 0.9375rem;
+  color: ${(props) => props.theme.colors.text};
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      background: ${(props) => props.theme.colors.fillHover};
+    }
+  }
+
+  &[aria-pressed='true'] {
+    background: ${(props) => props.theme.colors.accent1};
+    color: ${(props) => props.theme.colors.background1};
+  }
+`;
 
 export const Control = styled.button`
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -54,9 +83,9 @@ export const Control = styled.button`
 
 export const Now = styled.p`
   min-height: 3.2em;
-  margin-top: 1.5rem;
-  font-size: 1.25rem;
-  line-height: 1.5;
+  margin-top: 16px;
+  font-size: 1.125rem;
+  line-height: 1.6;
   color: ${(props) => props.theme.colors.textStrong};
 
   @media ${(props) => props.theme.breakpoints.sm} {
@@ -67,14 +96,14 @@ export const Now = styled.p`
 
 export const Stage = styled.div`
   position: relative;
-  margin-top: 1rem;
+  margin-top: 16px;
 `;
 
 export const Steps = styled.ol`
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   /* The line between two rows runs in the row gap and at the right edge. */
-  gap: 4.5rem 4vw;
+  gap: 80px 32px;
   padding-right: 24px;
   counter-reset: step;
 
@@ -84,7 +113,7 @@ export const Steps = styled.ol`
 
   @media ${(props) => props.theme.breakpoints.md} {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 32px;
     padding-right: 0;
   }
 `;
@@ -100,16 +129,16 @@ export const Step = styled.li`
     color: ${(props) => props.theme.colors.textStrong};
   }
 
-  p {
-    max-width: 52ch;
-  }
-
   [data-live] > &[data-on] {
     color: ${(props) => props.theme.colors.textStrong};
   }
 
   @media ${(props) => props.theme.breakpoints.md} {
     padding-left: 56px;
+  }
+
+  @media ${(props) => props.theme.breakpoints.sm} {
+    font-size: 1.0625rem;
   }
 `;
 
