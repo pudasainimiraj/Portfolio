@@ -8,17 +8,19 @@ export const placesOf = (projects, experience) => [
 ];
 
 // The boxes of the map in pixels: a name for each place and for each skill, or only a point for
-// each skill on a small screen. The width follows the number of letters.
-export const mapBoxes = (skills, places, evidence, small) => {
+// each skill on a small screen. The width follows the number of letters. `scale` is the size of
+// the text: 1 is 16 pixels.
+export const mapBoxes = (skills, places, evidence, small, scale = 1) => {
   const letter = small ? 6.6 : 7.9;
+  const size = (pixels) => Math.ceil(pixels * scale);
   return {
-    hubs: places.map(({ id, name }) => ({ id, name, width: Math.ceil(name.length * letter * 1.1) + (small ? 16 : 28), height: small ? 32 : 40 })),
+    hubs: places.map(({ id, name }) => ({ id, name, width: size(name.length * letter * 1.1 + (small ? 16 : 28)), height: size(small ? 32 : 40) })),
     items: skills.map((name) => ({
       id: `skill-${name}`,
       name,
       hubs: usedIn(name, places, evidence).map((place) => place.id),
-      width: small ? 24 : Math.ceil(name.length * letter) + 24,
-      height: small ? 24 : 32,
+      width: small ? 24 : size(name.length * letter + 24),
+      height: small ? 24 : size(32),
     })),
   };
 };

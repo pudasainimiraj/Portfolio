@@ -26,6 +26,7 @@ import {
   Source,
   Table,
   Tick,
+  Tools,
 } from './ThresholdStyles';
 
 const MIN = 0.69;
@@ -185,15 +186,42 @@ const Threshold = () => {
         )}
       </Readout>
 
-      <Presets role="group" aria-label={threshold.slider}>
-        {threshold.presets.map(({ at, text }) => (
-          <Preset key={at} type="button" aria-pressed={line === at} onClick={() => sweep(at)}>
-            {text}
-          </Preset>
-        ))}
-      </Presets>
-
       <Hidden role="status">{said}</Hidden>
+      <Tools>
+        <Presets role="group" aria-label={threshold.slider}>
+          {threshold.presets.map(({ at, text }) => (
+            <Preset key={at} type="button" aria-pressed={line === at} onClick={() => sweep(at)}>
+              {text}
+            </Preset>
+          ))}
+        </Presets>
+        <Table>
+          <summary>{threshold.table}</summary>
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Question</th>
+                  <th scope="col">Repository</th>
+                  <th scope="col">Score</th>
+                  <th scope="col">Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[...sorted].reverse().map((q) => (
+                  <tr key={q.id}>
+                    <td>{q.question}</td>
+                    <td>{q.repo}</td>
+                    <td>{q.score.toFixed(3)}</td>
+                    <td>{describe(q)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Table>
+      </Tools>
+
       <Counters>
         <Counter>
           <strong>{right}</strong> of 20 get the labelled answer in the top 3
@@ -205,32 +233,6 @@ const Threshold = () => {
           <strong>{lost}</strong> of 20 with an answer are refused by mistake
         </Counter>
       </Counters>
-
-      <Table>
-        <summary>{threshold.table}</summary>
-        <div>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Question</th>
-                <th scope="col">Repository</th>
-                <th scope="col">Score</th>
-                <th scope="col">Result</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[...sorted].reverse().map((q) => (
-                <tr key={q.id}>
-                  <td>{q.question}</td>
-                  <td>{q.repo}</td>
-                  <td>{q.score.toFixed(3)}</td>
-                  <td>{describe(q)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Table>
 
       <Source>
         {threshold.source}{' '}

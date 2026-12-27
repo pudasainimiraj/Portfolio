@@ -41,20 +41,25 @@ export const hero = {
 export const live = {
   api: 'https://contexttrace.contexttrace.workers.dev',
   demo: 'https://pudasainimiraj.github.io/ContextTrace',
-  // The no-script form submits to this repository's page on the demo. With script, the list comes from the API.
-  fallbackRepo: 'openclaw/openclaw',
   placeholder: 'Why does the queue stop after one task fails?',
   caption:
     'ContextTrace is my retrieval service over GitHub issues and pull requests. Hit@3 0.65 and thread Hit@5 0.95 on a frozen 25-question set; the keyword baseline scores 0.05.',
   evaluation: 'https://github.com/pudasainimiraj/ContextTrace/blob/main/docs/EVALUATION.md',
   // The answers come from the evaluation run of that day; see src/data/recordedAnswers.json.
-  recorded: 'Or pick a question. These answers were recorded on 15 October 2026.',
+  recorded: 'These answers were recorded on 15 October 2026.',
 };
 
 // Texts of the project pictures.
 export const projectFigures = {
   // public/images/moumentela-phone.webp, captured from the live app on 26 December 2026.
   moumentela: 'The start page of the Moumentela app on a phone. Opens the live demo.',
+  // public/images/contexttrace-demo.webp, captured on 27 December 2026 from the live interface with the
+  // recorded answer q10 of src/data/recordedAnswers.json, because the service did not answer.
+  contextTrace: {
+    description:
+      'The search page of ContextTrace. Below the question stand the passages that it found, each with its thread, its author and a link to GitHub.',
+    caption: 'The search page of the app, with an answer recorded on 15 October 2026',
+  },
   // public/images/lob-m-e-book.webp, captured on 26 December 2026 from a local run of commit 618b71b.
   lobBook: {
     description: 'The order book page of lob-m-e. It lists the best prices to buy and to sell, each with its quantity.',
@@ -75,7 +80,6 @@ export const projectFigures = {
 // The drawing of the two paths through ContextTrace. Each label is one or two lines.
 export const retrievalPath = {
   title: 'How a comment becomes an answer',
-  again: 'Play again',
   description:
     'Index: a comment from GitHub goes through Cloudflare Queues, becomes an embedding with Workers AI, and is stored in Supabase pgvector. Ask: a question becomes an embedding with the same model, and the nearest passages come back, each with a link to its source.',
   labels: {
@@ -279,11 +283,18 @@ export const education = [
     degree: 'MSc Computer Science (Upper Second Class)',
     school: 'York St John University, London',
     period: '2021 – 2023',
+    // Grades, months and places: docs/cv/cv.html.
+    grade: 'Upper Second Class, 69.6%',
+    // TODO: the modules and the final project.
+    bullets: ['Awarded an Upper Second Class with 69.6%.', 'From February 2021 to February 2023, in London.'],
   },
   {
     degree: 'BSc (Hons) Computer Science (First Class)',
     school: 'University of Wolverhampton at Herald College, Kathmandu',
     period: '2017 – 2020',
+    grade: 'First Class with Honours, 75.8%',
+    // TODO: the modules and the final project.
+    bullets: ['Awarded a First Class with Honours with 75.8%.', 'From September 2017 to July 2020, in Kathmandu, Nepal.'],
   },
 ];
 
@@ -309,14 +320,57 @@ export const skills = [
       'Hit@k',
       'MRR',
       'LLM APIs',
+      'LangGraph',
+      'MCP',
+      'Gemini',
+      'NLTK',
     ],
   },
   {
     group: 'Data',
-    items: ['Python', 'SQL', 'Airflow', 'Dagster', 'Databricks', 'Spark', 'Azure', 'AWS', 'Snowflake', 'PostgreSQL', 'TimescaleDB', 'Neo4j'],
+    items: [
+      'Python',
+      'SQL',
+      'Airflow',
+      'Dagster',
+      'Databricks',
+      'Spark',
+      'Azure',
+      'AWS',
+      'Snowflake',
+      'PostgreSQL',
+      'TimescaleDB',
+      'Neo4j',
+      'Pandas',
+      'SQLAlchemy',
+      'Kafka',
+      'ETL',
+      'Data modelling',
+      'Azure Data Lake',
+    ],
   },
   {
     group: 'Software',
-    items: ['TypeScript', 'React', 'Next.js', 'Node.js', 'Java', 'Spring Boot', 'Docker', 'Cloudflare Workers', 'Supabase', 'Serverless CI/CD'],
+    items: [
+      'TypeScript',
+      'React',
+      'Next.js',
+      'Node.js',
+      'Java',
+      'Spring Boot',
+      'Docker',
+      'Cloudflare Workers',
+      'Supabase',
+      'Serverless CI/CD',
+      'FastAPI',
+      'C++20',
+      'CMake',
+      'WebSocket',
+      'Tailwind CSS',
+      'PWA',
+      'pytest',
+      'Cloudflare Queues',
+      'Twitter API',
+    ],
   },
 ];

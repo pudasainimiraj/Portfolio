@@ -1,25 +1,48 @@
 import React, { useState } from 'react';
 
-import { Container, Section, SectionHeader, SectionText, SectionTitle } from '../../styles/GlobalComponents';
+import { Card, Container, Hidden, Section, SectionHeader, SectionText, SectionTitle } from '../../styles/GlobalComponents';
 import { education, experience } from '../../constants/constants';
-import { useActiveSection } from '../../hooks/useActiveSection';
+import { useArrival } from '../../hooks/useArrival';
 import { slug } from '../../lib/usage.mjs';
 import MarkedText from '../MarkedText/MarkedText';
 import RoleFigure from '../RoleFigure/RoleFigure';
-import SkillChips from '../Skill/SkillChips';
+import SkillNames from '../Skill/SkillNames';
 import Timeline, { degreeName } from '../Timeline/Timeline';
-import { Bullets, Company, Figure, Meta, Period, Role, RoleList, RoleTitle, Roles, StackRow, SubTitle } from './ExperienceStyles';
+import { Bullets, Company, Details, Entry, Figure, Meta, Period, RoleTitle } from './ExperienceStyles';
 
-const percentages = (text) => (text.match(/\d+%/g) || []).map((figure) => ({ text: figure }));
+const percentages = (text) => (text.match(/\d+(\.\d+)?%/g) || []).map((figure) => ({ text: figure }));
 
-const roles = experience.map((role) => ({ id: slug(role.company) }));
-const placeOf = (id) => roles.findIndex((role) => role.id === id);
+const Points = ({ items }) => (
+  <Bullets>
+    {items.map((item) => (
+      <li key={item}>
+        <MarkedText text={item} marks={percentages(item)} />
+      </li>
+    ))}
+  </Bullets>
+);
 
+const roles = experience.map((role) => ({ ...role, id: slug(role.company) }));
+const degrees = education.map((entry) => ({ ...entry, id: slug(degreeName(entry.degree)) }));
+const ids = [...roles, ...degrees].map(({ id }) => id);
+
+// The road map and the details of one entry of it. The blocks take a new form for each entry, also
+// while the visitor only points at it.
 const Experience = () => {
-  const onScreen = useActiveSection(roles);
-  // The entry whose bar the visitor points at in the timeline.
+  const [selected, setSelected] = useState(ids[0]);
   const [pointed, setPointed] = useState('');
-  const pointedRole = placeOf(slug(pointed));
+
+  const show = (id, block) => {
+    setSelected(id);
+    // On a phone the entry gets its place on the page only now.
+    requestAnimationFrame(() => document.getElementById(id).scrollIntoView({ block }));
+  };
+  useArrival(ids, (id) => show(id, 'start'));
+
+  const pick = (id) => {
+    window.history.replaceState(null, '', `#${id}`);
+    show(id, 'nearest');
+  };
 
   return (
     <Section id="experience">
@@ -29,56 +52,39 @@ const Experience = () => {
           <SectionText>What I did in each role, with the outcome.</SectionText>
         </SectionHeader>
 
-        <Timeline onPoint={setPointed} />
+        <Card>
+          <Timeline selected={selected} pointed={pointed} onPoint={setPointed} onPick={pick} />
 
-        <Roles>
-          <RoleList>
-            {experience.map((role) => (
-              <Role key={`${role.title}-${role.company}`} id={slug(role.company)} data-pointed={pointed === role.company || undefined}>
+          <Details>
+            {roles.map((role) => (
+              <Entry key={role.id} id={role.id} data-place data-on={role.id === selected || undefined}>
                 <Meta>
                   <RoleTitle>{role.title}</RoleTitle>
                   <Company>{role.company}</Company>
                   <Period>{role.period}</Period>
                 </Meta>
                 <div>
-                  <Bullets>
-                    {role.bullets.map((bullet) => (
-                      <li key={bullet}>
-                        <MarkedText text={bullet} marks={percentages(bullet)} />
-                      </li>
-                    ))}
-                  </Bullets>
-                  {role.stack.length > 0 && (
-                    <StackRow>
-                      <SkillChips items={role.stack} />
-                    </StackRow>
-                  )}
+                  <Points items={role.bullets} />
+                  <SkillNames items={role.stack} />
                 </div>
-              </Role>
+              </Entry>
             ))}
-          </RoleList>
-          <Figure>
-            <RoleFigure form={pointedRole === -1 ? Math.max(placeOf(onScreen), 0) : pointedRole} />
-          </Figure>
-        </Roles>
-
-        <SubTitle>Education</SubTitle>
-        <RoleList>
-          {education.map((entry) => {
-            const name = degreeName(entry.degree);
-            return (
-              <Role key={entry.degree} id={slug(name)} data-pointed={pointed === name || undefined}>
-                <Meta>
-                  <Period>{entry.period}</Period>
-                </Meta>
+            <Hidden as="h3">Education</Hidden>
+            {degrees.map((entry) => (
+              <Entry key={entry.id} id={entry.id} data-place data-on={entry.id === selected || undefined}>
                 <Meta>
                   <RoleTitle as="h4">{entry.degree}</RoleTitle>
                   <Company>{entry.school}</Company>
+                  <Period>{entry.period}</Period>
                 </Meta>
-              </Role>
-            );
-          })}
-        </RoleList>
+                <Points items={entry.bullets} />
+              </Entry>
+            ))}
+            <Figure>
+              <RoleFigure form={ids.indexOf(pointed || selected)} />
+            </Figure>
+          </Details>
+        </Card>
       </Container>
     </Section>
   );

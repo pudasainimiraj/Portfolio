@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { split } from '../src/lib/marks.mjs';
+import { numbered, split } from '../src/lib/marks.mjs';
 import { constants, hrefs } from './page.mjs';
 
 const source = readFileSync(new URL('../src/constants/marks.js', import.meta.url), 'utf8');
@@ -18,6 +18,13 @@ test('every mark is in its sentence, in order, and the sentence stays equal', ()
     assert.deepEqual(parts.filter((p) => p.marked).map((p) => p.text), list.map((m) => m.text));
     assert.equal(parts.map((p) => p.text).join(''), text);
   }
+});
+
+test('the footnotes of a project have one row of numbers through all its texts', () => {
+  const { description, metric } = marks['lob-m-e'];
+  const [first, second] = numbered(description, metric);
+  assert.deepEqual([...first, ...second].map((m) => m.number), [1, 2, 3, 4, 5, undefined, undefined, undefined, 6, 7]);
+  assert.deepEqual(numbered(undefined, []), [[], []]);
 });
 
 test('every citation opens a file at a fixed commit, and the page has the link', () => {

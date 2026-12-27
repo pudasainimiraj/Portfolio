@@ -1,5 +1,5 @@
-// Three forms of the same 64 cubes, one for each role. A cube has a place in a grid and a tone:
-// 0 is quiet, 1 is the accent, 2 is blue. The facts are in the bullets of the role.
+// Five forms of the same 64 cubes, one for each role and one for each degree. A cube has a place in
+// a grid and a tone: 0 is quiet, 1 is the accent, 2 is blue. The facts are in the text of the entry.
 const range = (n) => Array.from({ length: n }, (_, i) => i);
 const block = (xs, ys, zs, tone) => xs.flatMap((x) => ys.flatMap((y) => zs.map((z) => ({ x, y, z, tone }))));
 
@@ -25,7 +25,26 @@ const parts = [
   ...block(range(4), range(4), [5.8], 1),
 ];
 
-export const FORMS = [lake, series, parts];
+// The MSc: a graduate's cap. The tassel goes from the button to the edge and hangs down. The part
+// for the head has only the cubes that show below the board.
+const cap = [
+  ...block([4.5], [0.5, 1.5, 2.5, 3.5, 4.5], [0, -1], 0),
+  ...block([1.5, 2.5, 3.5], [4.5], [0, -1], 0),
+  ...block(range(6), range(6), [1], 2),
+  ...block([2.5, 3.5, 4.5, 5.5], [2.5], [2], 1),
+  ...block([6.1], [2.5], [1, 0, -1, -2], 1),
+  ...block([6.1, 7.1], [2, 3], [-3], 1),
+];
+
+// The BSc: three books in a stack, with a ribbon.
+const books = [
+  ...block(range(6), range(4), [0], 2),
+  ...block(range(5).map((i) => i + 0.6), range(4).map((i) => i + 0.2), [1.2], 0),
+  ...block(range(4).map((i) => i + 0.2), range(4).map((i) => i + 0.3), [2.4], 1),
+  ...block([5.7], [1.5, 2.5], [1.2, 0.2], 1),
+];
+
+export const FORMS = [lake, series, parts, cap, books];
 
 // The isometric place of a corner, in units of one cube edge.
 export const project = ({ x, y, z }) => [(x - y) * 0.866, (x + y) * 0.5 - z];

@@ -4,26 +4,21 @@ import styled, { keyframes } from 'styled-components';
 const phone = (props) => props.theme.breakpoints.md;
 
 export const Frame = styled.div`
-  margin-bottom: 64px;
-
   @media ${phone} {
     display: grid;
     grid-template-columns: 44px repeat(2, minmax(0, 1fr));
     gap: 0 12px;
-    margin-bottom: 48px;
   }
 `;
 
 export const Lane = styled.div`
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-columns: 4.5rem minmax(0, 1fr);
   align-items: center;
-  margin-bottom: 8px;
 
   @media ${phone} {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 32px 480px;
-    margin: 0;
+    grid-template-rows: 32px 400px;
   }
 `;
 
@@ -34,7 +29,7 @@ export const LaneName = styled.p`
 
 export const Track = styled.ol`
   position: relative;
-  height: 52px;
+  height: 3rem;
   /* The arrow of the open entry ends at the margin of the page. */
   margin-right: 14px;
 
@@ -54,7 +49,7 @@ const passDown = keyframes`
   to { clip-path: inset(0 0 0 0); }
 `;
 
-export const Bar = styled.a`
+export const Bar = styled.button`
   position: absolute;
   top: 0;
   bottom: 0;
@@ -64,38 +59,47 @@ export const Bar = styled.a`
   display: flex;
   align-items: center;
   padding: 0 14px;
+  border: 0;
   border-radius: 8px;
   background: ${(props) => props.theme.colors.line};
+  font-family: inherit;
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.25;
-  white-space: nowrap;
+  text-align: left;
+  /* A long name takes two lines in a short bar. */
+  overflow-wrap: anywhere;
   color: ${(props) => props.theme.colors.textStrong};
+  cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
-
-  &[data-open] {
-    border-radius: 8px 0 0 8px;
-    background: ${(props) => props.theme.colors.accent1};
-    color: ${(props) => props.theme.colors.background1};
-  }
-
-  /* The arrow says that this entry goes on. */
-  &[data-open]::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 100%;
-    width: 14px;
-    background: inherit;
-    clip-path: polygon(0 0, 100% 50%, 0 100%);
-  }
 
   @media (hover: hover) {
     &:hover {
       background: ${(props) => props.theme.colors.textStrong};
       color: ${(props) => props.theme.colors.background1};
     }
+  }
+
+  &[data-on] {
+    background: ${(props) => props.theme.colors.accent1};
+    color: ${(props) => props.theme.colors.background1};
+  }
+
+  /* The arrow says that this entry goes on. */
+  &[data-open] {
+    border-radius: 8px 0 0 8px;
+  }
+
+  &[data-open]::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    /* One pixel lies below the bar, so that no line shows between the two. */
+    left: calc(100% - 1px);
+    width: 15px;
+    background: inherit;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
 
   [data-phase='wait'] & {
@@ -125,7 +129,6 @@ export const Bar = styled.a`
     height: calc(var(--long) - 2px);
     align-items: flex-start;
     padding: 10px 12px;
-    white-space: normal;
 
     &[data-open] {
       border-radius: 8px 8px 0 0;
@@ -147,15 +150,78 @@ export const Bar = styled.a`
   }
 `;
 
+// The space for the label between the two lanes. On a phone the details say the same.
+export const Row = styled.div`
+  height: 4.25rem;
+  margin: 0 14px 0 4.5rem;
+
+  @media ${phone} {
+    display: none;
+  }
+`;
+
+const pop = keyframes`
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+`;
+
+// The label slides along the axis. Its shift grows with its place, so it never leaves the axis.
+export const Label = styled.div`
+  position: relative;
+  top: 0.5625rem;
+  left: calc(var(--at) * 1%);
+  width: max-content;
+  max-width: 100%;
+  padding: 0.375rem 0.875rem;
+  border-radius: 10px;
+  background: ${(props) => props.theme.colors.textStrong};
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: ${(props) => props.theme.colors.background1};
+  transform: translateX(calc(var(--at) * -1%));
+  transition: left 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  div {
+    animation: ${pop} 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  strong {
+    display: block;
+  }
+
+  /* The arrow to the bar: up to the work, or down to the study. */
+  &::after {
+    content: '';
+    position: absolute;
+    left: clamp(14px, calc(var(--at) * 1%), calc(100% - 14px));
+    width: 12px;
+    height: 7px;
+    margin-left: -6px;
+    background: inherit;
+  }
+
+  &[data-lane='Work']::after {
+    bottom: 100%;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  &[data-lane='Study']::after {
+    top: 100%;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+`;
+
 export const Years = styled.div`
   position: relative;
   height: 24px;
-  margin: 4px 14px 0 72px;
+  margin: 4px 14px 0 4.5rem;
 
   @media ${phone} {
     grid-row: 1;
     grid-column: 1;
-    height: 480px;
+    height: 400px;
     margin: 32px 0 0;
   }
 `;

@@ -12,14 +12,14 @@ const places = placesOf(projects, experience);
 const all = skills.flatMap((group) => group.items);
 
 test('every skill was used in one place or more', () => {
-  assert.equal(all.length, 34);
+  assert.equal(all.length, 53);
   assert.deepEqual(all.filter((skill) => usedIn(skill, places, evidence).length === 0), []);
 });
 
 test('every hand-made proof is in the text of its project or role', () => {
   const text = (name) => {
     const project = projects.find((p) => p.title === name);
-    if (project) return [project.description, project.metric, ...(project.steps || []).map((s) => s.text)].join('\n');
+    if (project) return [project.tagline, project.description, project.metric, ...(project.steps || []).map((s) => s.text)].join('\n');
     return experience.find((r) => r.company === name).bullets.join('\n');
   };
   for (const [skill, proofs] of Object.entries(evidence)) {
@@ -28,6 +28,11 @@ test('every hand-made proof is in the text of its project or role', () => {
       if (!proof.startsWith('https://github.com/pudasainimiraj/')) assert.ok(text(name).includes(proof), `${skill}: ${proof}`);
     }
   }
+});
+
+test('every technology of a project or a role is in the skills section', () => {
+  const named = [...projects.flatMap((p) => p.tags), ...experience.flatMap((r) => r.stack)];
+  assert.deepEqual(named.filter((name) => !all.includes(name)), []);
 });
 
 test('the match is exact', () => {

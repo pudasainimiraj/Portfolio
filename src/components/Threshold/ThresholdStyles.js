@@ -1,15 +1,28 @@
 import styled, { css, keyframes } from 'styled-components';
 
+// In a wide window the three results stand beside the plot, so that the visitor sees them change
+// while the line moves.
+export const Figure = styled.div`
+  @media ${(props) => props.theme.breakpoints.wide} {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    column-gap: 2.5rem;
+
+    > * {
+      grid-column: 1;
+    }
+  }
+`;
+
 export const Heading = styled.h4`
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   line-height: 1.3;
-  font-weight: 700;
   color: ${(props) => props.theme.colors.textStrong};
 `;
 
 export const Intro = styled.p`
-  max-width: 65ch;
-  margin-top: 8px;
+  max-width: 90ch;
+  margin-top: 4px;
   color: ${(props) => props.theme.colors.textMuted};
 `;
 
@@ -17,7 +30,7 @@ export const Legend = styled.ul`
   display: flex;
   flex-wrap: wrap;
   gap: 8px 24px;
-  margin: 24px 0 16px;
+  margin: 16px 0;
   font-size: 0.875rem;
   color: ${(props) => props.theme.colors.text};
 
@@ -25,6 +38,10 @@ export const Legend = styled.ul`
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+
+  @media ${(props) => props.theme.breakpoints.wide} {
+    margin: 4px 0 0;
   }
 `;
 
@@ -201,9 +218,10 @@ export const Tick = styled.span`
   transform: translateX(-50%);
 `;
 
+// The height of the longest text at each width, so that nothing below it moves.
 export const Readout = styled.p`
-  min-height: 3.2em;
-  margin-top: 16px;
+  min-height: 1.6em;
+  margin-top: 12px;
   font-size: 0.9375rem;
   line-height: 1.6;
   color: ${(props) => props.theme.colors.text};
@@ -211,13 +229,30 @@ export const Readout = styled.p`
   span {
     color: ${(props) => props.theme.colors.textMuted};
   }
+
+  @media ${(props) => props.theme.breakpoints.xl} {
+    min-height: 3.2em;
+  }
+
+  @media ${(props) => props.theme.breakpoints.sm} {
+    min-height: 6.4em;
+  }
+`;
+
+// The three presets and the table share a line where there is room.
+export const Tools = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-top: 8px;
 `;
 
 export const Presets = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 8px;
 `;
 
 export const Preset = styled.button`
@@ -254,6 +289,14 @@ export const Counters = styled.ul`
     grid-template-columns: 1fr;
     gap: 12px;
   }
+
+  @media ${(props) => props.theme.breakpoints.wide} {
+    grid-area: 1 / 2 / span 6 / auto;
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 1.25rem;
+    margin: 0;
+  }
 `;
 
 export const Counter = styled.li`
@@ -271,7 +314,11 @@ export const Counter = styled.li`
 `;
 
 export const Table = styled.details`
-  margin-top: 24px;
+  /* The open table needs the full width. */
+  &[open] {
+    flex: 0 0 100%;
+    min-width: 0;
+  }
 
   summary {
     display: inline-block;
@@ -321,8 +368,9 @@ export const Source = styled.p`
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-`;
 
-export const Figure = styled.div`
-  padding: 24px 0 8px;
+  @media ${(props) => props.theme.breakpoints.wide} {
+    max-width: none;
+    margin-top: 0;
+  }
 `;

@@ -19,7 +19,7 @@ test(`the first load needs at most ${LIMIT_KB} KB of gzipped JavaScript`, () => 
 
 test('every image has a size, a text and at most 120 KB', () => {
   const images = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
-  assert.equal(images.length, 2);
+  assert.equal(images.length, 3);
   for (const image of images) {
     assert.match(image, /\swidth="\d+"/);
     assert.match(image, /\sheight="\d+"/);

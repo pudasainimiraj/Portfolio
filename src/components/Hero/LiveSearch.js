@@ -4,6 +4,7 @@ import { live } from '../../constants/constants';
 import evaluation from '../../data/evaluation.json';
 import { closestQuestions } from '../../lib/closest.mjs';
 import {
+  Back,
   Box,
   Caption,
   Field,
@@ -15,7 +16,9 @@ import {
   Question,
   QuestionList,
   Recorded,
+  Reply,
   Result,
+  ResultHead,
   ResultList,
   ResultMeta,
   ResultText,
@@ -63,42 +66,32 @@ const search = (repositoryId, query, mode) =>
     body: JSON.stringify({ repositoryId, query, limit: 3, ...(mode && { mode }) }),
   });
 
-const Questions = ({ questions, asked, onAsk }) => (
-  <QuestionList>
-    {questions.map((q) => (
-      <li key={q.id}>
-        <Question type="button" aria-pressed={q.id === asked} onClick={() => onAsk(q)}>
-          {q.question}
-        </Question>
-      </li>
-    ))}
-  </QuestionList>
-);
-
 // A visitor asks a question about one indexed repository and reads the passages ContextTrace
 // returns, each linked to its GitHub source. The recorded questions show the real results of the
-// evaluation run, so the box works when the service does not. Without script the form opens the
-// same search on the ContextTrace demo.
+// evaluation run. They work without the service, and the text field appears only when the service
+// answers.
 const LiveSearch = ({ onAnswer }) => {
-  const service = useRef(null);
+  const box = useRef(null);
   // The number of the last request. A reply to an older one must not replace a newer answer.
   const turn = useRef(0);
+  // The recorded question that the visitor picked last.
+  const picked = useRef('');
   const [repos, setRepos] = useState([]);
   const [repoId, setRepoId] = useState('');
   const [query, setQuery] = useState('');
   const [state, setState] = useState({ kind: 'idle' });
+  const ready = repos.length > 0;
 
   useEffect(() => {
     let active = true;
-    // An empty list means that the service does not answer.
-    service.current = call('/api/repositories')
-      .then((data) => data.repositories.filter(searchable))
-      .catch(() => []);
-    service.current.then((list) => {
-      if (!active || list.length === 0) return;
-      setRepos(list);
-      setRepoId(String(list[0].id));
-    });
+    call('/api/repositories')
+      .then((data) => {
+        const list = data.repositories.filter(searchable);
+        if (!active || list.length === 0) return;
+        setRepos(list);
+        setRepoId(String(list[0].id));
+      })
+      .catch(() => {});
     return () => {
       active = false;
     };
@@ -113,12 +106,17 @@ const LiveSearch = ({ onAnswer }) => {
     };
   };
 
+  // The last answer stays, in a weaker colour, until the next one is there.
+  const wait = (old) => ({ ...old, loading: true });
+
   const ask = async (question) => {
     const show = begin();
+    picked.current = question.id;
     setQuery(question.question);
+    show(wait);
     try {
       const { default: answers } = await import('../../data/recordedAnswers.json');
-      show({ kind: 'recorded', question, results: answers[question.id] });
+      show({ kind: 'recorded', question, asked: question.question, results: answers[question.id] });
     } catch (error) {
       show({ kind: 'error', message: 'Unable to load the recorded answers. Try again.' });
     }
@@ -139,21 +137,15 @@ const LiveSearch = ({ onAnswer }) => {
   const onSubmit = async (event) => {
     event.preventDefault();
     const q = query.trim();
-    if (!q) return;
+    if (!q || loading) return;
     const recorded = evaluation.questions.find((r) => r.question === q);
     if (recorded) {
       ask(recorded);
       return;
     }
-    const offline = { kind: 'offline', questions: closestQuestions(q, evaluation.questions) };
+    const repo = repos.find((r) => String(r.id) === repoId);
     const show = begin();
-    show({ kind: 'loading' });
-    const list = await service.current;
-    const repo = list.find((r) => String(r.id) === repoId) || list[0];
-    if (!repo) {
-      show(offline);
-      return;
-    }
+    show(wait);
     try {
       let response;
       let fallback = false;
@@ -165,43 +157,62 @@ const LiveSearch = ({ onAnswer }) => {
         response = await search(repo.id, q, 'keyword');
         fallback = true;
       }
-      show({ kind: 'done', response, fallback });
+      show({ kind: 'done', response, fallback, asked: q, repo: repo.full_name, results: response.results });
     } catch (error) {
       // A 4xx message from the API says what to change in the query.
-      show(error.status < 500 && error.message ? { kind: 'error', message: error.message } : offline);
+      show(
+        error.status < 500 && error.message
+          ? { kind: 'error', message: error.message }
+          : { kind: 'offline', close: closestQuestions(q, evaluation.questions) }
+      );
     }
   };
 
-  const loading = state.kind === 'loading';
-  const results = state.kind === 'done' ? state.response.results : state.results || [];
+  const { kind, loading, asked, results = [], close = [] } = state;
+  const answered = results.length > 0;
+
+  const back = () => {
+    begin()({ kind: 'idle' });
+    setQuery('');
+  };
+
+  // The questions and the answer share one place. When the control with the focus goes away, the
+  // focus goes to the first control of the part that takes its place.
+  useEffect(() => {
+    if (turn.current > 0 && !loading && document.activeElement === document.body) {
+      (box.current.querySelector('[data-picked]') || box.current.querySelector('[data-first]')).focus({ preventScroll: true });
+    }
+  }, [answered, loading]);
 
   const status = {
     error: () => state.message,
     offline: () =>
       `The live service does not answer right now. ${
-        state.questions.length > 0 ? 'These recorded questions are close to yours.' : 'Pick a recorded question instead.'
+        close.length > 0 ? 'These recorded questions are close to yours.' : 'Pick a recorded question instead.'
       }`,
     recorded: () => verdict(state.question),
     done: () => {
-      if (results.length === 0) return state.response.message || 'No supporting discussion was found for this query.';
-      return state.fallback ? 'Keyword matches. The semantic index is paused right now.' : `Passages found: ${results.length}.`;
+      if (!answered) return state.response.message || 'No supporting discussion was found for this query.';
+      const found = `Passages found in ${state.repo}: ${results.length}.`;
+      return state.fallback ? `${found} These are keyword matches, because the semantic index is paused right now.` : found;
     },
-  }[state.kind];
+  }[kind];
 
   return (
-    <Box id="ask" data-live data-ui>
-      <Form action={`${live.demo}/r/${live.fallbackRepo}`} method="get" onSubmit={onSubmit}>
-        <Label htmlFor="live-query">Ask ContextTrace about a repository’s issues and pull requests</Label>
-        <Field>
-          {repos.length > 0 && (
-            <Select aria-label="Repository" value={repoId} onChange={(e) => setRepoId(e.target.value)}>
-              {repos.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.full_name}
-                </option>
-              ))}
-            </Select>
-          )}
+    <Box id="ask" ref={box} data-live data-ui>
+      <Form onSubmit={onSubmit}>
+        {/* An answer has its question as the title when there is no text field that shows it. */}
+        <Label htmlFor="live-query">
+          {answered && !ready ? asked : 'Ask ContextTrace about a repository’s issues and pull requests'}
+        </Label>
+        <Field hidden={!ready}>
+          <Select aria-label="Repository" value={repoId} onChange={(e) => setRepoId(e.target.value)}>
+            {repos.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.full_name}
+              </option>
+            ))}
+          </Select>
           <Input
             id="live-query"
             name="q"
@@ -212,28 +223,34 @@ const LiveSearch = ({ onAnswer }) => {
             autoComplete="off"
             required
           />
-          <Submit type="submit" disabled={loading}>
+          <Submit type="submit" aria-disabled={loading}>
             {loading ? 'Searching…' : 'Search'}
           </Submit>
         </Field>
       </Form>
 
-      <Recorded>
-        <p id="recorded-questions">{live.recorded}</p>
-        <Questions questions={SHOWN} asked={state.kind === 'recorded' ? state.question.id : ''} onAsk={ask} />
-      </Recorded>
+      <Reply>
+        {/* Only this short text is announced; the passages are read on demand. */}
+        <Message role="status">
+          {loading ? 'Searching…' : status && `${answered && ready ? `“${asked}” ` : ''}${status()}`}
+        </Message>
+        {answered && (
+          <Back type="button" data-first onClick={back}>
+            Back to the questions
+          </Back>
+        )}
+      </Reply>
 
-      {/* Only this short text is announced; the passages are read on demand. */}
-      <Message role="status">{status ? status() : ''}</Message>
-      {state.kind === 'offline' && <Questions questions={state.questions} onAsk={ask} />}
-      {results.length > 0 && (
-        <ResultList key={state.kind === 'recorded' ? state.question.id : 'live'}>
+      {answered ? (
+        <ResultList key={asked} aria-busy={loading}>
           {results.map((r) => (
             <Result key={r.url || r.passage_id} data-passage>
-              <ResultTitle href={r.url || r.source_url} target="_blank" rel="noopener noreferrer">
-                {r.title} #{r.number}
-              </ResultTitle>
-              {r.labelled && <Labelled>Labelled answer</Labelled>}
+              <ResultHead>
+                <ResultTitle href={r.url || r.source_url} title={`${r.title} #${r.number}`} target="_blank" rel="noopener noreferrer">
+                  {r.title} #{r.number}
+                </ResultTitle>
+                {r.labelled && <Labelled>Labelled answer</Labelled>}
+              </ResultHead>
               <ResultMeta>
                 {r.locator}
                 {r.author ? `, by ${r.author}` : ''}, {r.match ? `${r.match} match` : `score ${r.score.toFixed(3)}`}
@@ -242,10 +259,31 @@ const LiveSearch = ({ onAnswer }) => {
             </Result>
           ))}
         </ResultList>
+      ) : (
+        <Recorded>
+          {close.length === 0 && (
+            <p>
+              {ready ? 'Or pick' : 'Pick'} a question. {live.recorded}
+            </p>
+          )}
+          <QuestionList>
+            {(close.length > 0 ? close : SHOWN).map((q, i) => (
+              <li key={q.id}>
+                <Question
+                  type="button"
+                  data-first={i === 0 || undefined}
+                  data-picked={q.id === picked.current || undefined}
+                  onClick={() => ask(q)}
+                >
+                  {q.question}
+                </Question>
+              </li>
+            ))}
+          </QuestionList>
+        </Recorded>
       )}
-
       <Caption>
-        {live.caption}{' '}
+        {!answered && `${live.caption} `}
         <a href={live.evaluation} target="_blank" rel="noopener noreferrer">
           Read the evaluation
         </a>{' '}

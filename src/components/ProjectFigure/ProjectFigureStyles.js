@@ -5,10 +5,11 @@ const peek = keyframes`
 `;
 
 export const Phone = styled.a`
-  --screen: 440px;
+  /* As high as an open folder allows. */
+  --screen: clamp(440px, calc(100vh - 380px), 640px);
   display: block;
   box-sizing: content-box;
-  width: 236px;
+  width: calc(var(--screen) * 0.536);
   max-width: calc(100% - 16px);
   height: var(--screen);
   overflow: hidden;
@@ -38,8 +39,12 @@ export const Phone = styled.a`
 
 // A page of an app on a computer, in the frame of the phone.
 export const Page = styled.figure`
-  width: 436px;
-  max-width: 100%;
+  /* A high picture must leave room for the rest of its folder. */
+  width: min(100%, 27rem, 48vh);
+
+  &[data-wide] {
+    width: min(100%, 44rem, 80vh);
+  }
 
   img {
     display: block;
@@ -68,6 +73,8 @@ const read = keyframes`
 // The rules without an animation are the finished figure.
 export const Scene = styled.div`
   --accent: ${(props) => props.theme.colors.accent1};
+  width: 100%;
+  max-width: 44rem;
 
   svg {
     display: block;

@@ -124,6 +124,7 @@ const PassageField = ({ asked, area }) => {
     const element = area.current;
     const { input } = scene.current;
     input.colour = colors.accent1;
+    const search = element.querySelector('[data-live]');
     const measure = () => {
       const origin = canvas.current.getBoundingClientRect();
       const text = element.querySelector('[data-text]').getBoundingClientRect();
@@ -133,7 +134,7 @@ const PassageField = ({ asked, area }) => {
         top: text.top - origin.top,
         bottom: text.bottom - origin.top,
       };
-      const panel = element.querySelector('[data-live]').getBoundingClientRect();
+      const panel = search.getBoundingClientRect();
       input.answers = [...element.querySelectorAll('[data-passage]')].map((passage) => ({
         x: panel.left - origin.left - 22,
         y: passage.getBoundingClientRect().top - origin.top + 28,
@@ -141,9 +142,10 @@ const PassageField = ({ asked, area }) => {
       input.lit = asked ? GROUPS.findIndex((group) => group.repo === asked.repo) : -1;
       redraw.current();
     };
-    // The results change the height of the hero, so their places are known after the resize.
+    // The results change the height of the search box, so their places are known after the resize.
     const observer = new ResizeObserver(measure);
     observer.observe(element);
+    observer.observe(search);
     measure();
 
     const onMove = (event) => {

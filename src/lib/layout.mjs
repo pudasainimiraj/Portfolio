@@ -5,6 +5,7 @@
 // is a map from each id to the centre of its box. No two boxes overlap.
 const STEPS = 300;
 const SPACE = 6;
+const SEEDS = 5000;
 
 export const layoutMap = (hubs, skills, width, height) => {
   const boxes = [
@@ -71,6 +72,23 @@ export const layoutMap = (hubs, skills, width, height) => {
       box.y = Math.min(Math.max(box.y, box.height / 2), height - box.height / 2);
     });
   }
+
+  // A skill can be caught between two places. It then goes to the nearest free place. The places to
+  // try lie like the seeds of a sunflower, so they cover the map evenly from near to far.
+  const isFree = (box) =>
+    box.x >= box.width / 2 &&
+    box.x <= width - box.width / 2 &&
+    box.y >= box.height / 2 &&
+    box.y <= height - box.height / 2 &&
+    boxes.every((other) => other === box || Math.abs(box.x - other.x) >= (box.width + other.width) / 2 || Math.abs(box.y - other.y) >= (box.height + other.height) / 2);
+  boxes.forEach((box) => {
+    if (box.fixed) return;
+    const { x, y } = box;
+    for (let i = 1; i <= SEEDS && !isFree(box); i++) {
+      box.x = x + Math.cos(i * 2.4) * Math.sqrt(i) * 6;
+      box.y = y + Math.sin(i * 2.4) * Math.sqrt(i) * 6;
+    }
+  });
 
   return new Map(boxes.map(({ id, x, y }) => [id, { x: Math.round(x), y: Math.round(y) }]));
 };

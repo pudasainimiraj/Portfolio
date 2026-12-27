@@ -1,13 +1,14 @@
 import dynamic from 'next/dynamic';
 import React, { useMemo, useState } from 'react';
 
-import { CardTitle, ChipList, Container, Hidden, Section, SectionHeader, SectionText, SectionTitle } from '../../styles/GlobalComponents';
+import { CardTitle, Hidden, Section, SectionHeader, SectionText, SectionTitle } from '../../styles/GlobalComponents';
 import { experience, projects, skills } from '../../constants/constants';
 import { evidence } from '../../constants/usage';
 import { neighbours, placesOf, usedIn } from '../../lib/usage.mjs';
+import Choice from '../Choice/Choice';
 import { useSkill } from '../Skill/SkillContext';
 import SkillLayers from '../SkillLayers/SkillLayers';
-import { Grid, Group, Groups, Panel, SkillButton, Views } from './TechnologiesStyles';
+import { Group, Groups, Items, Layout, List, MapPlace, Panel, SkillButton } from './TechnologiesStyles';
 
 // The map loads when the visitor opens it. The list is in the static page.
 const SkillMap = dynamic(() => import('../SkillMap/SkillMap'), { ssr: false });
@@ -56,7 +57,7 @@ const Technologies = () => {
 
   return (
     <Section id="skills">
-      <Container onKeyDown={onKeyDown}>
+      <Layout onKeyDown={onKeyDown}>
         <SectionHeader>
           <SectionTitle>Skills</SectionTitle>
           <SectionText>What I use at work and in my own projects.</SectionText>
@@ -64,48 +65,41 @@ const Technologies = () => {
         </SectionHeader>
         {/* Always on the page: a screen reader does not announce a region that arrives with its text. */}
         <Hidden role="status">{skill && summary(skill)}</Hidden>
-        <Views role="radiogroup" aria-label="View of the skills">
-          {['List', 'Map'].map((name) => (
-            <label key={name}>
-              <input type="radio" name="skill-view" checked={view === name} onChange={() => setView(name)} />
-              <span>{name}</span>
-            </label>
-          ))}
-        </Views>
+        <Choice label="View of the skills" options={['List', 'Map']} value={view} onChange={setView} />
         {view === 'Map' ? (
-          <>
+          <MapPlace>
             <SkillMap skills={all} places={places} />
             {skill && <Used skill={skill} />}
-          </>
+          </MapPlace>
         ) : (
-        <Grid>
-          <SkillLayers groups={skills} lifted={lifted} near={near} />
-          <Groups>
-            {skills.map((group) => (
-              <Group
-                key={group.group}
-                onPointerEnter={() => setLifted(group.group)}
-                onPointerLeave={() => setLifted('')}
-                onFocus={() => setLifted(group.group)}
-                onBlur={() => setLifted('')}
-              >
-                <CardTitle>{group.group}</CardTitle>
-                <ChipList>
-                  {group.items.map((item) => (
-                    <li key={item}>
-                      <SkillButton type="button" aria-pressed={item === skill} onClick={() => setSkill(item === skill ? '' : item)}>
-                        {item}
-                      </SkillButton>
-                    </li>
-                  ))}
-                </ChipList>
-                {group.items.includes(skill) && <Used skill={skill} />}
-              </Group>
-            ))}
-          </Groups>
-        </Grid>
+          <List>
+            <SkillLayers groups={skills} lifted={lifted} near={near} />
+            <Groups>
+              {skills.map((group) => (
+                <Group
+                  key={group.group}
+                  onPointerEnter={() => setLifted(group.group)}
+                  onPointerLeave={() => setLifted('')}
+                  onFocus={() => setLifted(group.group)}
+                  onBlur={() => setLifted('')}
+                >
+                  <CardTitle>{group.group}</CardTitle>
+                  <Items>
+                    {group.items.map((item) => (
+                      <li key={item}>
+                        <SkillButton type="button" aria-pressed={item === skill} onClick={() => setSkill(item === skill ? '' : item)}>
+                          {item}
+                        </SkillButton>
+                      </li>
+                    ))}
+                  </Items>
+                  {group.items.includes(skill) && <Used skill={skill} />}
+                </Group>
+              ))}
+            </Groups>
+          </List>
         )}
-      </Container>
+      </Layout>
     </Section>
   );
 };

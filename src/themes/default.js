@@ -31,7 +31,11 @@ export default {
     sm: 'screen and (max-width: 640px)',
     md: 'screen and (max-width: 768px)',
     lg: 'screen and (max-width: 1024px)',
-    xl: 'screen and (max-width: 1280px)'
+    xl: 'screen and (max-width: 1280px)',
+    // Every window that is not "lg" or smaller. Here a part of the page fits in one window.
+    wide: 'screen and (min-width: 1025px)',
+    // A wide and low window: a laptop, or a browser with many bars on a monitor.
+    low: 'screen and (min-width: 1025px) and (max-height: 940px)'
   },
   header: {
     desktop: '85px',

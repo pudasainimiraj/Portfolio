@@ -36,13 +36,18 @@ const Inner = styled.div`
 `;
 
 const Statement = styled.p`
-  max-width: 32ch;
+  max-width: 46ch;
   font-family: ${(props) => props.theme.fonts.title};
   font-size: 2.25rem;
   line-height: 1.25;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: ${(props) => props.theme.colors.textStrong};
+
+  @media ${(props) => props.theme.breakpoints.wide} {
+    /* Two lines beside the mark. */
+    font-size: clamp(1.75rem, 2.4vw, 3rem);
+  }
 
   @media ${(props) => props.theme.breakpoints.md} {
     font-size: 1.75rem;

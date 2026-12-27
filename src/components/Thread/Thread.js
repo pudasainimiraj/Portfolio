@@ -73,6 +73,8 @@ const Thread = () => {
       setRoute(drawing.current.getClientRects().length ? measure(main) : null);
     });
     observer.observe(main);
+    // The line starts at the search box. An answer changes the box, but not the height of the page.
+    observer.observe(document.getElementById('ask'));
     return () => observer.disconnect();
   }, []);
 

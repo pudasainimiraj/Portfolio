@@ -1,9 +1,9 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 
 import { retrievalPath } from '../../constants/constants';
 import { useEntrance } from '../../hooks/useEntrance';
 import { nearest, seeded } from '../../lib/random.mjs';
-import { Again, Figure, Head, Scene, Title } from './RetrievalPathStyles';
+import { Scene, Title } from './RetrievalPathStyles';
 
 const { labels } = retrievalPath;
 
@@ -124,25 +124,20 @@ const Drawing = ({ size: [width, height], places, field, index, ask, out }) => {
   );
 };
 
+// The drawing plays each time the visitor picks it, because the browser starts its animations again
+// when it comes back on the page.
 const RetrievalPath = () => {
   const figure = useRef(null);
   const phase = useEntrance(figure);
-  // A new key draws the scene again from its start.
-  const [run, setRun] = useState(0);
 
   return (
-    <Figure ref={figure}>
-      <Head>
-        <Title>{retrievalPath.title}</Title>
-        <Again type="button" onClick={() => setRun(run + 1)}>
-          {retrievalPath.again}
-        </Again>
-      </Head>
-      <Scene key={run} role="img" aria-label={retrievalPath.description} data-phase={run > 0 ? 'play' : phase}>
+    <div>
+      <Title>{retrievalPath.title}</Title>
+      <Scene ref={figure} role="img" aria-label={retrievalPath.description} data-phase={phase}>
         <Drawing {...WIDE} />
         <Drawing {...TALL} />
       </Scene>
-    </Figure>
+    </div>
   );
 };
 

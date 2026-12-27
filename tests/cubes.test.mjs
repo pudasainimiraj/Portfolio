@@ -4,8 +4,8 @@ import { test } from 'node:test';
 import { FORMS, fit, project } from '../src/lib/cubes.mjs';
 import { constants } from './page.mjs';
 
-test('there is one form for each role, and each form has the same 64 cubes', () => {
-  assert.equal(FORMS.length, constants.experience.length);
+test('there is one form for each role and each degree, and each form has the same 64 cubes', () => {
+  assert.equal(FORMS.length, constants.experience.length + constants.education.length);
   for (const form of FORMS) {
     assert.equal(form.length, 64);
     assert.equal(new Set(form.map(({ x, y, z }) => `${x},${y},${z}`)).size, 64, 'two cubes in one place');

@@ -12,15 +12,22 @@ export const Section = styled.section`
   }
 `;
 
-export const Container = styled.div`
+// The content goes from margin to margin. In a very wide window it stops at 105rem, because a longer
+// row is hard to follow.
+export const column = css`
+  --margin: clamp(32px, 5vw, 96px);
   width: 100%;
-  max-width: 1152px;
+  max-width: calc(105rem + 2 * var(--margin));
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 var(--margin);
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    padding: 0 16px;
+    --margin: 16px;
   }
+`;
+
+export const Container = styled.div`
+  ${column}
 `;
 
 // For a screen reader only.
@@ -35,11 +42,7 @@ export const Hidden = styled.p`
 
 export const SectionHeader = styled.div`
   max-width: 720px;
-  margin: 0 0 40px;
-
-  @media ${(props) => props.theme.breakpoints.md} {
-    margin-bottom: 32px;
-  }
+  margin: 0 0 28px;
 `;
 
 export const SectionTitle = styled.h2`
@@ -91,18 +94,12 @@ export const arrived = css`
 `;
 
 export const Card = styled.div`
-  ${arrived}
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  height: 100%;
-  padding: 32px;
+  padding: 1.25rem 1.5rem;
   background: ${(props) => props.theme.colors.surface};
   border-radius: 16px;
-  counter-reset: citation;
 
   @media ${(props) => props.theme.breakpoints.sm} {
-    padding: 24px;
+    padding: 1rem;
   }
 `;
 
@@ -114,30 +111,9 @@ export const CardTitle = styled.h3`
 `;
 
 export const Kicker = styled.p`
-  font-size: 0.875rem;
+  font-size: 1rem;
   line-height: 1.5;
-  color: ${(props) => props.theme.colors.accent1};
-`;
-
-export const ChipList = styled.ul`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-`;
-
-export const Chip = styled.li`
-  font-size: 0.875rem;
-  line-height: 1.2;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: ${(props) => props.theme.colors.fillSubtle};
   color: ${(props) => props.theme.colors.textMuted};
-  transition: background 0.3s ease, color 0.3s ease;
-
-  &[data-lit] {
-    background: ${(props) => props.theme.colors.accent1};
-    color: ${(props) => props.theme.colors.background1};
-  }
 `;
 
 export const TextLink = styled.a`
@@ -147,7 +123,7 @@ export const TextLink = styled.a`
   min-height: 44px;
   font-weight: 600;
   color: ${(props) => props.theme.colors.accent1};
-  /* Amber alone also marks plain text (company, tagline, metric), so links keep an underline. */
+  /* Amber also marks a measured number, so links keep an underline. */
   text-decoration: underline;
   text-underline-offset: 4px;
 `;
