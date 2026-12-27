@@ -1,0 +1,7 @@
+# Netlify builds a preview for each pull request. DigitalOcean builds the live site.
+# "npm run build" ends with "next export", so the page is in "out" and the Next.js plugin has no work.
+[build]
+  publish = "out"
+
+[build.environment]
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
