@@ -23,7 +23,7 @@ const lanes = [
     name: 'Study',
     entries: [...education].reverse().map((e) => {
       const name = degreeName(e.degree);
-      return { name, period: e.period, title: e.school, more: e.grade, ...span(studyMonths[name], FROM, TO) };
+      return { name, period: e.period, title: e.school, grade: e.grade, more: e.grade, ...span(studyMonths[name], FROM, TO) };
     }),
   },
 ].map((lane) => ({ ...lane, entries: lane.entries.map((entry) => ({ ...entry, id: slug(entry.name), lane: lane.name })) }));
@@ -37,7 +37,7 @@ const LaneRow = ({ name, entries, selected, onPoint, onPick }) => (
         <li key={entry.id}>
           <Bar
             type="button"
-            aria-label={`${entry.name}, ${entry.period}. ${entry.title}`}
+            aria-label={[entry.name, entry.period, entry.title, entry.grade].filter(Boolean).join(', ')}
             aria-expanded={entry.id === selected}
             aria-controls={entry.id}
             data-open={entry.open || undefined}

@@ -69,7 +69,9 @@ const Experience = () => {
                 </div>
               </Entry>
             ))}
-            <Hidden as="h3">Education</Hidden>
+            <Hidden as="h3" hidden={roles.some(({ id }) => id === selected)}>
+              Education
+            </Hidden>
             {degrees.map((entry) => (
               <Entry key={entry.id} id={entry.id} data-place data-on={entry.id === selected || undefined}>
                 <Meta>

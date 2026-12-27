@@ -38,6 +38,7 @@ export const Entry = styled.div`
 `;
 
 export const Figure = styled.div`
+  position: relative;
   height: 15rem;
 
   @media ${(props) => props.theme.breakpoints.wide} {

@@ -42,7 +42,7 @@ export default class MyDocument extends Document {
           <noscript>
             <style>{`
               [data-inside] { grid-template-rows: 1fr !important; visibility: visible !important; }
-              [data-place] { display: grid !important; visibility: visible !important; }
+              [data-place] { display: grid !important; grid-area: auto / 1 !important; visibility: visible !important; }
             `}</style>
           </noscript>
         </Head>

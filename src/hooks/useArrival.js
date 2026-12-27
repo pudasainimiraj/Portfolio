@@ -11,7 +11,8 @@ export const useArrival = (ids, arrive) => {
       const id = window.location.hash.slice(1);
       if (ids.includes(id)) latest.current(id);
     };
-    read();
+    // The web fonts move the page a little, so the first jump waits for them.
+    document.fonts.ready.then(read);
     window.addEventListener('hashchange', read);
     return () => window.removeEventListener('hashchange', read);
   }, [ids]);

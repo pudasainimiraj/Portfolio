@@ -220,7 +220,7 @@ export const Tick = styled.span`
 
 // The height of the longest text at each width, so that nothing below it moves.
 export const Readout = styled.p`
-  min-height: 1.6em;
+  min-height: 3.2em;
   margin-top: 12px;
   font-size: 0.9375rem;
   line-height: 1.6;
@@ -230,12 +230,16 @@ export const Readout = styled.p`
     color: ${(props) => props.theme.colors.textMuted};
   }
 
-  @media ${(props) => props.theme.breakpoints.xl} {
-    min-height: 3.2em;
+  @media screen and (min-width: 1536px) {
+    min-height: 1.6em;
   }
 
   @media ${(props) => props.theme.breakpoints.sm} {
     min-height: 6.4em;
+  }
+
+  @media screen and (max-width: 350px) {
+    min-height: 8em;
   }
 `;
 

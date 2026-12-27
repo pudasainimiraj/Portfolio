@@ -1,7 +1,8 @@
 import styled, { keyframes } from 'styled-components';
 
-// On a wide screen the time runs from left to right, on a phone from top to bottom.
-const phone = (props) => props.theme.breakpoints.md;
+// On a wide screen the time runs from left to right, on a phone from top to bottom. 48em is 768px,
+// and more when the visitor set a larger text in the browser, because the names then need the room.
+const phone = 'screen and (max-width: 48em)';
 
 export const Frame = styled.div`
   @media ${phone} {
