@@ -87,7 +87,7 @@ const Point = styled(Box)`
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: #a3a8b3;
+    background: ${(props) => props.theme.colors.textMuted};
     transition: background 0.2s ease, transform 0.2s ease;
   }
 

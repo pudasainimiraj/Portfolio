@@ -80,7 +80,7 @@ export const Input = styled.input`
   }
 `;
 
-// The amber button of the first screen is "View work".
+// The accent button of the first screen is "View work".
 export const Submit = styled.button`
   display: inline-flex;
   align-items: center;

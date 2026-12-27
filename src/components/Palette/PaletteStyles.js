@@ -15,12 +15,12 @@ export const Dialog = styled.dialog`
   border: 0;
   border-radius: 16px;
   background: ${(props) => props.theme.colors.surface};
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 24px 80px rgba(16, 45, 35, 0.3);
   color: ${(props) => props.theme.colors.text};
   animation: ${open} 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
 
   &::backdrop {
-    background: rgba(8, 12, 20, 0.72);
+    background: rgba(16, 45, 35, 0.5);
   }
 
   @media ${(props) => props.theme.breakpoints.sm} {

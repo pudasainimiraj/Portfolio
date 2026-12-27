@@ -4,27 +4,31 @@ export default {
     title: "'Space Grotesk', 'Space Grotesk Fallback', Arial, sans-serif",
     main: "'Inter', 'Inter Fallback', Arial, sans-serif",
   },
-  // One accent colour (amber). Everything else is the page navy and white at four strengths.
+  // Pale green page and one accent colour (green). Orange is only for the line and the figures: as
+  // text on a light page it must be so dark that it is brown.
   colors: {
-    text: "hsl(204,23.8%,95.9%)",
-    textStrong: "#fff",
-    background1: "#0F1624",
-    accent1: "hsl(34.9,98.6%,72.9%)",
-    surface: "#141C2E",
-    fillSubtle: "rgba(255, 255, 255, 0.06)",
-    fill: "rgba(255, 255, 255, 0.08)",
-    fillHover: "rgba(255, 255, 255, 0.14)",
-    // Input and select edges: 3.58:1 against surface (WCAG 1.4.11 needs 3:1).
-    border: "rgba(255, 255, 255, 0.4)",
+    text: "#263E33",
+    textStrong: "#102D23",
+    background1: "#ECF8EF",
+    accent1: "#1B6549",
+    surface: "#FAFEFA",
+    fillSubtle: "rgba(46, 115, 79, 0.09)",
+    fill: "rgba(46, 115, 79, 0.13)",
+    fillHover: "rgba(46, 115, 79, 0.21)",
+    // Input and select edges: 3.53:1 against surface (WCAG 1.4.11 needs 3:1).
+    border: "rgba(16, 45, 35, 0.55)",
     // Lines and markers in the figures: opaque, so that a line ends at the edge of its marker.
-    line: "#2A3347",
+    line: "#A3C2AD",
     // The quiet cubes of the role figure.
-    cube: "#8C96AE",
-    // Marks in the figures. The pair is safe for colour-blind readers (OKLab distance 27).
-    right: "#D58A1B",
-    miss: "#4B8FE8",
-    textMuted: "rgba(255, 255, 255, 0.72)",
-    textSubtle: "rgba(255, 255, 255, 0.5)",
+    cube: "#90B5A0",
+    // Marks in the figures. The pair is safe for colour-blind readers (OKLab distance 23).
+    right: "#D1741C",
+    miss: "#3677BB",
+    textMuted: "rgba(16, 45, 35, 0.8)",
+    textSubtle: "rgba(16, 45, 35, 0.68)",
+    // The page colour behind the header: at the top of the page, and during a scroll.
+    header: "rgba(236, 248, 239, 0.6)",
+    headerScrolled: "rgba(236, 248, 239, 0.92)",
   },
   // Breakpoints for responsive design
   breakpoints: {

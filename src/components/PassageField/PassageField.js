@@ -80,11 +80,11 @@ const createField = () => {
       context.clearRect(0, 0, width, height);
       points.forEach((point) => move(point, now / 1000, ms));
 
-      const { text, lit, colour } = input;
+      const { text, lit, colour, ink } = input;
       const behind = ({ px, py }) => text && px > text.left && px < text.right && py > text.top && py < text.bottom;
       const quiet = lit === -1 ? 1 : 0.55;
-      dots(context, '#fff', 0.5 * quiet, 2, (point) => point.group !== lit && !behind(point));
-      dots(context, '#fff', 0.14 * quiet, 2, (point) => point.group !== lit && behind(point));
+      dots(context, ink, 0.5 * quiet, 2, (point) => point.group !== lit && !behind(point));
+      dots(context, ink, 0.14 * quiet, 2, (point) => point.group !== lit && behind(point));
       if (lit !== -1) {
         dots(context, colour, 1, 2.6, (point) => point.group === lit && !behind(point));
         dots(context, colour, 0.35, 2.6, (point) => point.group === lit && behind(point));
@@ -124,6 +124,7 @@ const PassageField = ({ asked, area }) => {
     const element = area.current;
     const { input } = scene.current;
     input.colour = colors.accent1;
+    input.ink = colors.textStrong;
     const search = element.querySelector('[data-live]');
     const measure = () => {
       const origin = canvas.current.getBoundingClientRect();
@@ -163,7 +164,7 @@ const PassageField = ({ asked, area }) => {
       element.removeEventListener('pointermove', onMove);
       element.removeEventListener('pointerleave', onLeave);
     };
-  }, [area, asked, canvas, colors.accent1, redraw, scene]);
+  }, [area, asked, canvas, colors, redraw, scene]);
 
   return <Canvas ref={canvas} aria-hidden="true" />;
 };
