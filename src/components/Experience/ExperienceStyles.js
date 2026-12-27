@@ -7,9 +7,7 @@ export const Details = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 24px 48px;
-  margin-top: 1rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid ${(props) => props.theme.colors.line};
+  margin-top: 2rem;
 
   @media ${(props) => props.theme.breakpoints.wide} {
     grid-template-columns: minmax(0, 1fr) clamp(260px, 23vw, 460px);
