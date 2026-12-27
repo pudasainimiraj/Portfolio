@@ -147,7 +147,7 @@ export const TextLink = styled.a`
   min-height: 44px;
   font-weight: 600;
   color: ${(props) => props.theme.colors.accent1};
-  /* Amber also marks a measured number, so links keep an underline. */
+  /* The accent also marks a measured number, so links keep an underline. */
   text-decoration: underline;
   text-underline-offset: 4px;
 `;

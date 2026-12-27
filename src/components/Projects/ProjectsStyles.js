@@ -16,7 +16,7 @@ export const Stack = styled.div`
 export const Folder = styled.div`
   ${arrived}
   scroll-margin-top: 12px;
-  --paper: hsl(221.5deg 39% calc(12.9% + var(--place) * 2.4% + var(--lit, 0%)));
+  --paper: hsl(136deg 30% calc(83% + var(--place) * 2.1% + var(--lit, 0%)));
   position: relative;
   pointer-events: none;
 

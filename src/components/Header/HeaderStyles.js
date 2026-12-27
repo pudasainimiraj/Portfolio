@@ -10,7 +10,7 @@ export const Bar = styled.header`
   z-index: 10;
   padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
   height: ${(props) => props.theme.header.desktop};
-  background: rgba(15, 22, 36, 0.6);
+  background: ${(props) => props.theme.colors.header};
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   transition: background 0.2s ease;
@@ -18,7 +18,7 @@ export const Bar = styled.header`
   /* An attribute and not a prop: a prop adds a rule during the scroll, and the browser then
      computes the style of the full page again. */
   &[data-scrolled] {
-    background: rgba(15, 22, 36, 0.92);
+    background: ${(props) => props.theme.colors.headerScrolled};
   }
 
   @media ${(props) => props.theme.breakpoints.md} {
