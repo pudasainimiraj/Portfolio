@@ -20,8 +20,8 @@ export const Entry = styled.div`
   grid-template-columns: minmax(200px, 0.42fr) minmax(0, 1fr);
   gap: 16px 48px;
   align-content: start;
-  /* After a jump to an entry, the road map above it is on the screen too. */
-  scroll-margin: 17rem 0 24px;
+  /* After a jump to an entry, the road map above it is on the screen too, with place for a label. */
+  scroll-margin: 12.5rem 0 44px;
 
   &:not([data-on]) {
     visibility: hidden;

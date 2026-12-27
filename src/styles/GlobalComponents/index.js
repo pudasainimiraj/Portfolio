@@ -103,6 +103,30 @@ export const Card = styled.div`
   }
 `;
 
+// The time and the curve of a fold and of its sign.
+export const FOLD = '0.5s cubic-bezier(0.2, 0.7, 0.2, 1)';
+
+// The part of a folder or of the road map that opens. The parent has `data-open` while it is open.
+export const Inside = styled.div`
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows ${FOLD}, visibility 0s 0.5s;
+
+  [data-open] & {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+`;
+
+export const Clip = styled.div`
+  min-height: 0;
+  overflow: hidden;
+  /* A jump to an entry inside must move the page, and not the content of this box. */
+  overflow: clip;
+`;
+
 export const CardTitle = styled.h3`
   font-size: 1.5rem;
   line-height: 1.25;

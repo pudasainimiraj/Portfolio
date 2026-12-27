@@ -10,6 +10,8 @@ import FlowField from '../FlowField/FlowField';
 const Band = styled(Section)`
   position: relative;
   isolation: isolate;
+  /* The corners of the box of the mark leave the page while it turns. */
+  overflow: clip;
   padding: 96px 0;
 
   @media ${(props) => props.theme.breakpoints.md} {

@@ -1,12 +1,18 @@
 import styled, { keyframes } from 'styled-components';
 
+import { FOLD } from '../../styles/GlobalComponents';
+
 // On a wide screen the time runs from left to right, on a phone from top to bottom. 48em is 768px,
 // and more when the visitor set a larger text in the browser, because the names then need the room.
 const phone = 'screen and (max-width: 48em)';
 
 export const Frame = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* The two lanes keep the same small gap as two bars that follow each other. */
+  gap: 2px;
+
   @media ${phone} {
-    display: grid;
     grid-template-columns: 44px repeat(2, minmax(0, 1fr));
     gap: 0 12px;
   }
@@ -59,6 +65,8 @@ export const Bar = styled.button`
   width: calc(var(--long) - 2px);
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   padding: 0 14px;
   border: 0;
   border-radius: 8px;
@@ -84,6 +92,16 @@ export const Bar = styled.button`
   &[data-on] {
     background: ${(props) => props.theme.colors.accent1};
     color: ${(props) => props.theme.colors.background1};
+  }
+
+  /* The sign of the folders: this bar opens something. */
+  svg {
+    flex: none;
+    transition: transform ${FOLD};
+  }
+
+  &[data-on] svg {
+    transform: rotate(135deg);
   }
 
   /* The arrow says that this entry goes on. */
@@ -117,8 +135,17 @@ export const Bar = styled.button`
   }
 
   @media ${(props) => props.theme.breakpoints.lg} {
-    padding: 0 10px;
+    padding: 0 8px;
     font-size: 0.875rem;
+
+    /* The name needs the full width of a short bar. */
+    svg {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 12px;
+      height: 12px;
+    }
   }
 
   @media ${phone} {
@@ -151,28 +178,17 @@ export const Bar = styled.button`
   }
 `;
 
-// The space for the label between the two lanes. On a phone the details say the same.
-export const Row = styled.div`
-  height: 4.25rem;
-  margin: 0 14px 0 4.5rem;
-
-  @media ${phone} {
-    display: none;
-  }
-`;
-
-const pop = keyframes`
-  from {
-    opacity: 0;
-    transform: scale(0.92);
-  }
-`;
-
-// The label slides along the axis. Its shift grows with its place, so it never leaves the axis.
+// Only a pointer or the Tab key on a bar shows its label. The label lies over the page, above the
+// work or below the study, so the lanes keep no space for it. Its shift grows with its place, so it
+// never leaves the axis. On a phone the details say the same.
 export const Label = styled.div`
-  position: relative;
-  top: 0.5625rem;
+  position: absolute;
+  z-index: 2;
   left: calc(var(--at) * 1%);
+  /* One line, so that it does not reach the text above the card. */
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.75rem;
   width: max-content;
   max-width: 100%;
   padding: 0.375rem 0.875rem;
@@ -182,17 +198,28 @@ export const Label = styled.div`
   line-height: 1.4;
   color: ${(props) => props.theme.colors.background1};
   transform: translateX(calc(var(--at) * -1%));
-  transition: left 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s;
 
-  div {
-    animation: ${pop} 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  ${Bar}:focus-visible + & {
+    opacity: 1;
+    visibility: visible;
   }
 
-  strong {
-    display: block;
+  @media (hover: hover) {
+    ${Bar}:hover + &,
+    &:hover {
+      opacity: 1;
+      visibility: visible;
+    }
   }
 
-  /* The arrow to the bar: up to the work, or down to the study. */
+  @media ${phone} {
+    display: none;
+  }
+
+  /* The arrow to the bar. */
   &::after {
     content: '';
     position: absolute;
@@ -203,14 +230,22 @@ export const Label = styled.div`
     background: inherit;
   }
 
-  &[data-lane='Work']::after {
-    bottom: 100%;
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  &[data-lane='Work'] {
+    bottom: calc(100% + 8px);
+
+    &::after {
+      top: 100%;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
   }
 
-  &[data-lane='Study']::after {
-    top: 100%;
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  &[data-lane='Study'] {
+    top: calc(100% + 8px);
+
+    &::after {
+      bottom: 100%;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
   }
 `;
 

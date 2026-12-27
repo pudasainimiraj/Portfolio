@@ -1,8 +1,6 @@
 import styled, { keyframes } from 'styled-components';
 
-import { arrived } from '../../styles/GlobalComponents';
-
-const MOVE = '0.5s cubic-bezier(0.2, 0.7, 0.2, 1)';
+import { arrived, FOLD } from '../../styles/GlobalComponents';
 
 // Folders that stand one behind the other. The tab of a folder covers the lower edge of the folder
 // behind it.
@@ -104,29 +102,11 @@ export const Sign = styled.span`
   flex: none;
   display: grid;
   color: ${(props) => props.theme.colors.accent1};
-  transition: transform ${MOVE};
+  transition: transform ${FOLD};
 
   [data-open] & {
     transform: rotate(135deg);
   }
-`;
-
-export const Inside = styled.div`
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition: grid-template-rows ${MOVE}, visibility 0s 0.5s;
-
-  [data-open] & {
-    grid-template-rows: 1fr;
-    visibility: visible;
-    transition-delay: 0s;
-  }
-`;
-
-export const Clip = styled.div`
-  min-height: 0;
-  overflow: hidden;
 `;
 
 const pop = keyframes`

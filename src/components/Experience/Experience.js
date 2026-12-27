@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { Card, Container, Hidden, Section, SectionHeader, SectionText, SectionTitle } from '../../styles/GlobalComponents';
+import { Card, Clip, Container, Hidden, Inside, Section, SectionHeader, SectionText, SectionTitle } from '../../styles/GlobalComponents';
 import { education, experience } from '../../constants/constants';
 import { useArrival } from '../../hooks/useArrival';
 import { slug } from '../../lib/usage.mjs';
@@ -26,22 +26,29 @@ const roles = experience.map((role) => ({ ...role, id: slug(role.company) }));
 const degrees = education.map((entry) => ({ ...entry, id: slug(degreeName(entry.degree)) }));
 const ids = [...roles, ...degrees].map(({ id }) => id);
 
-// The road map and the details of one entry of it. The blocks take a new form for each entry, also
-// while the visitor only points at it.
+// The road map, and below it the details of one entry after a click. The blocks take a new form for
+// each entry, also while the visitor only points at it.
 const Experience = () => {
-  const [selected, setSelected] = useState(ids[0]);
+  const [open, setOpen] = useState(false);
+  // The entry stays while the details close. The first one is the start of the road, so the blocks
+  // move when the visitor opens a later entry.
+  const [entry, setEntry] = useState(ids[ids.length - 1]);
   const [pointed, setPointed] = useState('');
+  const selected = open ? entry : '';
 
   const show = (id, block) => {
-    setSelected(id);
+    setEntry(id);
+    setOpen(true);
     // On a phone the entry gets its place on the page only now.
     requestAnimationFrame(() => document.getElementById(id).scrollIntoView({ block }));
   };
   useArrival(ids, (id) => show(id, 'start'));
 
   const pick = (id) => {
-    window.history.replaceState(null, '', `#${id}`);
-    show(id, 'nearest');
+    const closes = id === selected;
+    window.history.replaceState(null, '', closes ? window.location.pathname + window.location.search : `#${id}`);
+    if (closes) setOpen(false);
+    else show(id, 'nearest');
   };
 
   return (
@@ -52,40 +59,44 @@ const Experience = () => {
           <SectionText>What I did in each role, with the outcome.</SectionText>
         </SectionHeader>
 
-        <Card>
-          <Timeline selected={selected} pointed={pointed} onPoint={setPointed} onPick={pick} />
+        <Card data-open={open || undefined}>
+          <Timeline selected={selected} onPoint={setPointed} onPick={pick} />
 
-          <Details>
-            {roles.map((role) => (
-              <Entry key={role.id} id={role.id} data-place data-on={role.id === selected || undefined}>
-                <Meta>
-                  <RoleTitle>{role.title}</RoleTitle>
-                  <Company>{role.company}</Company>
-                  <Period>{role.period}</Period>
-                </Meta>
-                <div>
-                  <Points items={role.bullets} />
-                  <SkillNames items={role.stack} />
-                </div>
-              </Entry>
-            ))}
-            <Hidden as="h3" hidden={roles.some(({ id }) => id === selected)}>
-              Education
-            </Hidden>
-            {degrees.map((entry) => (
-              <Entry key={entry.id} id={entry.id} data-place data-on={entry.id === selected || undefined}>
-                <Meta>
-                  <RoleTitle as="h4">{entry.degree}</RoleTitle>
-                  <Company>{entry.school}</Company>
-                  <Period>{entry.period}</Period>
-                </Meta>
-                <Points items={entry.bullets} />
-              </Entry>
-            ))}
-            <Figure>
-              <RoleFigure form={ids.indexOf(pointed || selected)} />
-            </Figure>
-          </Details>
+          <Inside data-inside>
+            <Clip>
+              <Details>
+                {roles.map((role) => (
+                  <Entry key={role.id} id={role.id} data-place data-on={role.id === entry || undefined}>
+                    <Meta>
+                      <RoleTitle>{role.title}</RoleTitle>
+                      <Company>{role.company}</Company>
+                      <Period>{role.period}</Period>
+                    </Meta>
+                    <div>
+                      <Points items={role.bullets} />
+                      <SkillNames items={role.stack} />
+                    </div>
+                  </Entry>
+                ))}
+                <Hidden as="h3" hidden={roles.some(({ id }) => id === entry)}>
+                  Education
+                </Hidden>
+                {degrees.map((degree) => (
+                  <Entry key={degree.id} id={degree.id} data-place data-on={degree.id === entry || undefined}>
+                    <Meta>
+                      <RoleTitle as="h4">{degree.degree}</RoleTitle>
+                      <Company>{degree.school}</Company>
+                      <Period>{degree.period}</Period>
+                    </Meta>
+                    <Points items={degree.bullets} />
+                  </Entry>
+                ))}
+                <Figure>
+                  <RoleFigure form={ids.indexOf(pointed || entry)} />
+                </Figure>
+              </Details>
+            </Clip>
+          </Inside>
         </Card>
       </Container>
     </Section>
