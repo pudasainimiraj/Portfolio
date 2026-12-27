@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { FiPlus } from 'react-icons/fi';
 
-import { ButtonLinkSecondary, CardTitle, Container, Kicker, Section, SectionHeader, SectionText, SectionTitle, TextLink } from '../../styles/GlobalComponents';
+import { ButtonLinkSecondary, CardTitle, Clip, Container, Inside, Kicker, Section, SectionHeader, SectionText, SectionTitle, TextLink } from '../../styles/GlobalComponents';
 import { projects } from '../../constants/constants';
 import { marks } from '../../constants/marks';
 import { useArrival } from '../../hooks/useArrival';
@@ -14,7 +14,7 @@ import { ContextTraceDemo, LobBook, MoumentelaScreen, OpenAqRoute, TweetSample }
 import RetrievalPath from '../RetrievalPath/RetrievalPath';
 import SkillNames from '../Skill/SkillNames';
 import Threshold from '../Threshold/Threshold';
-import { Bar, Clip, Description, Folder, Inside, Line, Metric, Overview, Paper, Picture, Place, Proofs, Room, Sign, Stack, Tab, Work } from './ProjectsStyles';
+import { Bar, Description, Folder, Line, Metric, Overview, Paper, Picture, Place, Proofs, Room, Sign, Stack, Tab, Work } from './ProjectsStyles';
 
 // The picture of each project, and the figures that explain it. Each figure has its own button.
 const FIGURES = {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-// The id of the last item of the list in the upper half of the screen, or '' above the first one.
+// The id of the last item of the list in the upper 40 % of the screen, or '' above the first one.
 export const useActiveSection = (list) => {
   const [active, setActive] = useState('');
 
@@ -12,7 +12,7 @@ export const useActiveSection = (list) => {
         const last = list.filter(({ id }) => onScreen.has(id)).pop();
         setActive(last ? last.id : '');
       },
-      { rootMargin: '0px 0px -55% 0px' }
+      { rootMargin: '0px 0px -60% 0px' }
     );
     list.forEach(({ id }) => {
       const element = document.getElementById(id);

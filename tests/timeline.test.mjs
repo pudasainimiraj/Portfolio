@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { month, span, years } from '../src/lib/timeline.mjs';
-import { constants, ids } from './page.mjs';
+import { constants, html, ids } from './page.mjs';
 
 const from = month('July 2017');
 const to = month('2026-12') + 1;
@@ -32,6 +32,11 @@ test('each bar starts and ends in the correct month', () => {
 
 test('the axis has one label for each year', () => {
   assert.deepEqual(years(from, to), [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]);
+});
+
+test('the details of the road map are closed until a click', () => {
+  const map = html.slice(html.indexOf('id="experience"'), html.indexOf('id="contact"'));
+  assert.deepEqual(map.match(/aria-expanded="\w+"/g), Array(5).fill('aria-expanded="false"'));
 });
 
 test('every bar has its entry on the page, and the years agree with the text', () => {

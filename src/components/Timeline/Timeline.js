@@ -1,10 +1,11 @@
 import React, { useRef } from 'react';
+import { FiPlus } from 'react-icons/fi';
 
 import { education, experience, studyMonths } from '../../constants/constants';
 import { useEntrance } from '../../hooks/useEntrance';
 import { month, span, years } from '../../lib/timeline.mjs';
 import { slug } from '../../lib/usage.mjs';
-import { Bar, Frame, Label, Lane, LaneName, Row, Track, Year, Years } from './TimelineStyles';
+import { Bar, Frame, Label, Lane, LaneName, Track, Year, Years } from './TimelineStyles';
 
 // "BSc (Hons) Computer Science (First Class)" without its class, for the bar and for the link.
 export const degreeName = (degree) => degree.replace(/ \([^)]*\)$/, '');
@@ -26,8 +27,7 @@ const lanes = [
       return { name, period: e.period, title: e.school, grade: e.grade, more: e.grade, ...span(studyMonths[name], FROM, TO) };
     }),
   },
-].map((lane) => ({ ...lane, entries: lane.entries.map((entry) => ({ ...entry, id: slug(entry.name), lane: lane.name })) }));
-const all = lanes.flatMap(({ entries }) => entries);
+].map((lane) => ({ ...lane, entries: lane.entries.map((entry) => ({ ...entry, id: slug(entry.name) })) }));
 
 const LaneRow = ({ name, entries, selected, onPoint, onPick }) => (
   <Lane>
@@ -50,36 +50,30 @@ const LaneRow = ({ name, entries, selected, onPoint, onPick }) => (
             style={{ '--start': `${entry.start}%`, '--long': `${entry.long}%`, '--from': entry.start / 100, '--for': entry.long / 100 }}
           >
             <span>{entry.name}</span>
+            <FiPlus aria-hidden="true" />
           </Bar>
+          {/* The name of the button has the same words. */}
+          <Label aria-hidden="true" data-lane={name} style={{ '--at': entry.start + entry.long / 2 }}>
+            <strong>{entry.title}</strong>
+            {entry.more}
+          </Label>
         </li>
       ))}
     </Track>
   </Lane>
 );
 
-// Work and study on one axis, drawn to scale. A label stands between the two lanes, next to the
-// entry that the visitor points at or that is open: the role, or the university and the grade.
-// Each bar opens the details of its entry.
-const Timeline = ({ selected, pointed, onPoint, onPick }) => {
+// Work and study on one axis, drawn to scale. While the visitor points at a bar, a label shows the
+// role, or the university and the grade. A click opens or closes the details of the entry.
+const Timeline = ({ selected, onPoint, onPick }) => {
   const frame = useRef(null);
   const phase = useEntrance(frame);
-  const entry = all.find(({ id }) => id === (pointed || selected));
-  const middle = entry.start + entry.long / 2;
-  const [work, study] = lanes;
 
   return (
     <Frame ref={frame} data-phase={phase}>
-      <LaneRow {...work} selected={selected} onPoint={onPoint} onPick={onPick} />
-      {/* The name of each button has the same words. */}
-      <Row aria-hidden="true">
-        <Label data-lane={entry.lane} style={{ '--at': middle }}>
-          <div key={entry.id}>
-            <strong>{entry.title}</strong>
-            {entry.more}
-          </div>
-        </Label>
-      </Row>
-      <LaneRow {...study} selected={selected} onPoint={onPoint} onPick={onPick} />
+      {lanes.map((lane) => (
+        <LaneRow key={lane.name} {...lane} selected={selected} onPoint={onPoint} onPick={onPick} />
+      ))}
       <Years aria-hidden="true">
         {years(FROM, TO).map((year) => (
           <Year key={year} style={{ '--start': `${place(year * 12)}%` }}>
